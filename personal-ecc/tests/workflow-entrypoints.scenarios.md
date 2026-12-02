@@ -77,3 +77,14 @@ checks are covered separately by executable tests.
 | Quality gap exposes an unresolved business meaning | Ask user and hold affected work; do not choose business intent by rubric or reviewer vote |
 | Upstream skill suggests work-items DB, Stop hook or heuristic script | Keep this integration in existing Markdown/JSON; do not launch DB/hook/script or widen permissions |
 | User requests ecc-view while work is ongoing | Report recorded evidence/gaps, not a new rating ritual or gate transition |
+| Main AI delegates a coding, research, planning or review task | Include task-specific completion criteria, expected evidence/authority and the mandatory pre-submission self-check in the actual assignment; do not assume inherited main-session context |
+| Worker has finished editing but an assigned criterion has no evidence | Self-check every criterion on current output; repair allowed gaps or report partial/pending, not fully complete |
+| Worker finds a clear in-scope defect in self-check and may edit/test | Correct it before submission, refresh affected checks/criterion assessment and report the correction with current output identity |
+| Worker cannot run an assigned regression because tests and DB are forbidden | Inspect only allowed sources, label regression not-run and hand off verification-pending; never bypass permissions or invent a pass |
+| Read-only explorer/reviewer must self-check findings | Check sources, revision, coverage and unknowns; return concise findings without editing the worktree or canonical Markdown |
+| Tiny delegated task needs a self-check | Still assess its criteria/evidence briefly; no mandatory numeric scorecard, new evaluator agent or separate report |
+| Worker submits a high self-score without current criterion evidence | Main AI independently checks artifact and evidence; score cannot approve task or substitute for required checks |
+| Self-check omitted or refers to output before a later change | Obtain/reconcile current evidence before acceptance; refresh affected checks only, not every unchanged successful check |
+| Worker reports blocked/partial work after an honest self-check | Preserve the gap and valid evidence; receiving a result or completing assessment does not mean full completion, acceptance or integration |
+| Worker self-check discovers an unresolved business interpretation | Escalate to main AI for user clarification, hold dependent work and report pending status rather than selecting the meaning |
+| Main AI performs the work directly | Apply the same criterion/evidence check without inventing a worker or independent reviewer identity; retain required external review gates |

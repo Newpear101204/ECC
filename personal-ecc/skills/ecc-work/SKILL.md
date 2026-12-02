@@ -103,13 +103,25 @@ decision as technical or use technical autonomy to bypass DB/execution limits.
    verify packet/baseline/ownership before assigning an actual agent. Native tool
    availability alone is not a process adapter or a sandbox.
    Include expected outputs/checks, input versions and recovery/stop conditions
-   in each assignment. Normalize submissions to status/summary/artifacts/next_actions
+   in each assignment, with an explicit task-specific definition of completion.
+   Require every worker to follow the shared quality contract's mandatory
+   pre-submission self-check: compare each criterion with current evidence, perform
+   only allowed checks, correct in-scope gaps and recheck changed output, then return
+   a compact evidence/gap/correction summary. Include this instruction or an
+   accessible required reference in the actual handoff; do not assume inheritance.
+   Read-only workers check their findings without editing files. Pending/blocked
+   handoffs are valid reports, not claims of full completion or self-acceptance.
+   Normalize submissions to status/summary/artifacts/next_actions
    without changing host tool schemas or replacing the managed submission contract.
    For failure/timeout, inspect what actually changed before an authorized retry;
    preserve attempt evidence and stop unproductive loops. Ask only about unresolved
    business intent or missing authority, not ordinary engineering choices.
 6. Review submissions against acceptance criteria and actual evidence, bound to
    task/attempt/revision/output hash. Respect accepted versus integrated gates.
+   Inspect worker self-checks and actual artifacts independently; reconcile missing
+   or stale evidence before acceptance. Self-checks never replace main-AI/reviewer
+   evaluation or allow workers to approve themselves. Keep required failed/unrun
+   checks pending and route corrections without unnecessarily rerunning valid checks.
    Missing checks stay not-run. Never manufacture approval or worker identities.
    Pass existing-flow preservation criteria and affected consumers to workers and
    reviewers. Compare the actual diff with the impact assessment; newly touched

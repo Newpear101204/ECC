@@ -153,7 +153,11 @@ agents. Honor explicit "no agents", "plan only", and concurrency preferences.
 For ecc-work/ecc-plan, apply
 `personal-ecc/references/work-quality-contract.md`: map criteria to completion
 evidence before work, use narrow assignment/result/recovery contracts, then main-AI
-self-evaluation before delivery. Substantial work considers five axes; tiny tasks
+self-evaluation before delivery. Every delegated worker must receive explicit
+completion criteria and perform the contract's mandatory self-check before
+submission: current criterion/evidence gaps, allowed checks, corrections/rechecks
+and honest pending status. Main-AI/reviewer acceptance remains separate and
+independent; workers never approve themselves. Substantial work considers five axes; tiny tasks
 use a brief evidence/gap check. Keep results in the existing feature Markdown.
 Self-ratings never replace tests/review or advance acceptance/integration gates.
 This is a personal adaptation of agent-harness-construction and agent-self-evaluation,

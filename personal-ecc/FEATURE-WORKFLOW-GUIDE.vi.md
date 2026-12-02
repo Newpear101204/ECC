@@ -561,28 +561,43 @@ Không truy cập DB/MCP DB, không migration/seed/API thật; không test/commi
 ngoài quyền đã cấp. Không đổi HEAD, tự commit hoặc tích hợp code trong worker tree.
 
 Nếu cần sửa ngoài scope hoặc contract có vấn đề, trả blocker cho AI chính.
-Kết quả phải nêu thay đổi, AC đã đáp ứng, evidence, checks đã chạy/chưa chạy.
+Định nghĩa hoàn thành: đủ từng AC và điều kiện giữ luồng cũ được giao, đúng scope,
+có artifact hiện tại và evidence cho các kiểm tra bắt buộc, không giấu phần thiếu.
+Trước khi nộp, bắt buộc tự đối chiếu từng AC với đầu ra mới nhất; thực hiện các
+kiểm tra được phép, tự sửa thiếu sót trong scope rồi kiểm tra lại phần đã đổi.
+Không tự chạy test/app/DB ngoài quyền để hoàn tất self-check.
+Kết quả phải nêu AC và evidence/gap tương ứng, checks passed/failed/not-run/blocked,
+revision đã kiểm tra, phần tự sửa, hạn chế và bước tiếp theo. Nếu còn thiếu kiểm
+chứng bắt buộc, ghi chờ kiểm chứng; không báo hoàn thành đầy đủ hay tự approve.
 Trả result JSON đúng runId/taskId/attemptId; lưu ngoài worktree theo đường dẫn được giao.
+Giữ schema hiện có; tóm tắt self-check trong summary/checks hoặc handoff được phép.
 ```
 
 Với explorer/reviewer, bổ sung “chỉ đọc; không tạo/sửa file trong worktree”.
+Self-check vẫn bắt buộc cho phạm vi khảo sát/review: kiểm tra nguồn, revision,
+độ phủ câu hỏi và phần chưa biết; không tự chuyển thành sửa code hoặc chạy app.
+AI chính kiểm định artifact và evidence độc lập sau khi nhận; nếu thiếu hoặc cũ
+thì yêu cầu bổ sung/đối chiếu trước acceptance, không tin chỉ dựa vào worker nói done.
 Đừng tạo agent bằng cách chạy tùy ý `codex exec` rồi cho rằng đã có sandbox.
 `run --execute` đang bị chặn có chủ đích; không dùng test harness để vượt chặn.
 
 ### 7.3. Thu result
 
-Ví dụ result chưa chạy test, lưu ở `$RunDir/BE-01-1.result.json`:
+Mẫu result chờ kiểm chứng, lưu ở `$RunDir/BE-01-1.result.json`. Đây không phải kết
+quả chạy thật: thay mọi chỗ trong ngoặc vuông và đường dẫn artifact bằng bằng chứng
+thực tế; AC trong summary phải khớp đủ tiêu chí của packet, không chỉ hai AC ví dụ.
+Giữ đúng schema; dùng summary cho đánh giá tiêu chí, phần sửa, hạn chế và bước tiếp.
 
 ```json
 {
   "runId": "exam-registration",
   "taskId": "BE-01",
   "attemptId": "BE-01-1",
-  "summary": "Implemented the approved backend flow; tests written, not executed",
+  "summary": "Verification pending. Self-check on baseline [actual SHA] plus current diff [actual output identity]: AC1 [assigned behavior] -> [actual source/contract evidence; runtime not verified]; AC2 [preservation criterion] -> [actual evidence or explicit gap]. Corrections: [actual fixes and affected rechecks, or none]. Limitations: required backend-unit not run; no full-completion/acceptance claim. Next: authorized user runs the specified regression on this output; main AI independently reviews artifact and evidence.",
   "checks": [
-    { "name": "backend-unit", "status": "not-run", "evidence": "Execution not authorized; test cases prepared" }
+    { "name": "backend-unit", "status": "not-run", "evidence": "Test execution not authorized. Required check: [verified command/target], expected: [observable outcomes]. Checked output for source assessment only: [actual SHA plus diff identity]. Observed runtime result: none. No DB/app/test was executed." }
   ],
-  "artifacts": []
+  "artifacts": ["owned/path/to/changed-file"]
 }
 ```
 
@@ -811,6 +826,13 @@ revision, command, phạm vi và hạn chế. Không tự commit/push/deploy.
 ```
 
 ### 10.2.1. AI chính tự kiểm tra đầu ra trước bàn giao
+
+Quy trình có ba lớp: AI chính định nghĩa hoàn thành trước giao việc → mỗi worker
+tự kiểm tra/sửa trong quyền trước submission → AI chính/reviewer kiểm định độc lập.
+Sau đó AI chính còn tự kiểm tra bản bàn giao chung như dưới đây. Với worker có đầu
+ra đáng kể, xem năm trục trong phạm vi task; việc nhỏ chỉ cần evidence/gap ngắn,
+không thêm bảng điểm hoặc báo cáo riêng. Self-check là đánh giá thật, không có nghĩa
+mọi tiêu chí đều passed và không mở gate acceptance/integration.
 
 ecc-work tích hợp agent-self-evaluation theo mức độ công việc. Việc nhỏ chỉ cần
 kiểm tra evidence/phần thiếu ngắn trong file tính năng, không thêm agent hay bảng

@@ -36,6 +36,9 @@ Use [the quality contract](work-quality-contract.md) to establish completion
 evidence before each assignment and safe retry/stop conditions. Evaluate only the
 current authorized stage before delivery; final self-evaluation is reflective,
 not another mandatory reviewer agent, numeric gate or permission to start checks.
+Every worker must first self-check its own assigned output and return current
+criterion/evidence gaps and corrections under that contract. Main-AI or independent
+review follows submission; this is not self-acceptance or a new managed state.
 Do not automatically start formal bug review, tests, app execution or publication
 outside the user's established authority. Independent parallel review does not
 replace final analysis of interactions across integrated changes. If a reviewer

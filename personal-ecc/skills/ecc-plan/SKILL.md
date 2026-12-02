@@ -180,11 +180,16 @@ launcher. Public process launch is disabled: `run --execute` fails closed pendin
 a verified no-DB sandbox adapter. Plan an authorized manual packet handoff instead
 of promising automatic native-agent or Codex-process dispatch.
 
-Plan the handoff as submission -> evidence/acceptance review -> acceptance ->
+Plan the handoff as worker self-check -> submission -> independent evidence/acceptance review -> acceptance ->
 integration where required. Pin review to attempt, output revision, and output
 hash; a worker's exit code or summary is not acceptance. Define the integrator and
 unresolved decisions without promising automatic merges. Preserve user-owned test
 execution and bug-stage boundaries. New run tasks default to database `none`.
+Require an explicit completion definition and the pre-submission self-check from
+`personal-ecc/references/work-quality-contract.md` in actual worker assignments:
+criterion/evidence assessment, authorized checks, in-scope correction/recheck,
+and remaining gaps. Partial/pending results cannot claim full completion. This
+plans a worker obligation; plan-only mode does not dispatch or execute those checks.
 JSON state is distinct from application databases and existing ECC SQLite stores.
 Do not start workers, create worktrees, commit, deploy, or perform DB operations
 merely because their steps appear in the plan.
