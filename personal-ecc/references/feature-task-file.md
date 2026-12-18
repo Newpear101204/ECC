@@ -126,11 +126,19 @@ Updated: <date/time>; Stage: <actual stage>; Canonical file: <relative path>
 ## Decisions, Open Questions and Permissions
 <Settled business answers, engineering choices, blockers and action limits>
 ## Existing Flow, Impact and Implementation
-<Source paths/symbols, old consumers, preservation criteria and technical approach>
+<Source milestone and complexity when planning, pattern paths/lines, old consumers,
+preservation criteria, approved changes, risks, mitigations and technical approach>
 ## Tasks and Actual Progress
-<Dependencies, owners/attempts if relevant, status, outputs and remaining work>
+<Changes, files, dependencies and checks. For substantial work include phase,
+mode and reason, prerequisites and proposed owners separately from actual
+assignments, attempts, status, outputs and remaining work>
 ## Validation and Review
-<Criteria/check/expected result/authority mapping; actual commands/revisions/results,
+<For material risks record scope reviewer or direct fallback, uncovered outcomes
+and resolutions. Criteria/check/expected result/authority mapping; include the
+failure, required vs exercised path, substitutes and observable assertion.
+For material risks include reviewer identity or limitation, findings and resolution,
+faulty/correct revisions and observed assertion or detection gap.
+Actual commands/revisions/results,
 unrun checks, review/recovery findings and right-sized final quality check>
 ## Repository, Transfer and Resume
 <Repo/branch/commit, relevant pending diff/files/assets/run state and availability>

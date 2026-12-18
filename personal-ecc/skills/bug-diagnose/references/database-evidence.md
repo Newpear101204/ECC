@@ -4,45 +4,10 @@ Use this reference when an investigation, impact assessment, fix iteration, or
 review depends on stored data. Database evidence supplements source analysis;
 it does not replace explaining the causal mechanism or prove that an API ran.
 
-The hypothesis-driven reads and causal diagnosis below apply to reported bugs.
-For feature development, BA/approved requirements define desired behavior and code
-defines the existing flow. Beta rows may have been manually edited and must not
-define business rules or expected assertions. Use the feature sections in
-`ecc-plan`, `tdd-workflow`, and `verification-loop`: source/config/enum/migration/
-seed/test/docs first, DB only for a named unresolved fact or a bounded observation
-of an already authorized run. The connection, safe-read, and mutation boundaries
-in this reference apply to both modes; do not turn feature work into a bug
-investigation merely because a beta record differs from the intended contract.
-
-## Select the Environment Before Access
-
-First establish from explicit user context or nonsecret project connection
-evidence that the affected application uses this configured pair. Do not select
-these databases for an unrelated project just because its bug is called live or
-beta. If the application-to-MCP mapping is unknown, resolve it before querying.
-For the user's application confirmed to use these connections:
-
-| User-established environment | MCP server | Data permission |
-|---|---|---|
-| live / production | `mysql_live` | Read only, always |
-| beta / the application's beta testing environment | `mysql_beta` | Read only by default |
-| Missing or conflicting environment | None selected | Resolve before querying |
-
-Reuse an explicit environment for the same bug across stages and feedback.
-Re-evaluate when the user changes the environment or starts another bug. Do not
-assume every unrelated staging/test project belongs to this beta connection.
-Use available project context to match the application and model connection;
-if it conflicts with the chosen environment, resolve the mismatch first.
-Do not guess from record IDs, table names, or whichever MCP happens to respond.
-Ask a focused environment question only when existing context cannot resolve it.
-
-Discover the tools actually available in the current session and their declared
-capabilities. A config entry is not proof a server is connected or callable.
-Names such as `show_tables`, `describe_table`, and `execute_query` are examples,
-not guarantees. If the selected server is unavailable or denies access, report
-the exact capability gap and continue independent source analysis. Never fall
-back from live to beta, or vice versa. Do not read credentials, edit MCP settings,
-or use a shell/direct driver/API to bypass a missing or read-only MCP capability.
+Before inspection or a requested beta operation read the shared checkout's
+[database policy](../../../references/database-policy.md) for connection selection,
+mutation limits and the separate feature rules. Keep the established target.
+The following hypothesis-driven procedure applies only to authorized bug stages.
 
 ## Decide Whether Data Is Needed
 
@@ -129,31 +94,3 @@ can differ from incident data; separate observation from historical inference.
 State exactly which boundaries remain unobserved when access, build, timing, or
 evidence is missing. Use suspected/insufficient-evidence conclusions as needed.
 Neither existing rows nor post-fix reads establish that the patched API worked.
-
-## Data Mutation Boundaries
-
-Live data is strictly read only, even if the user requests a write. This includes
-indirect writes through APIs, scripts, jobs, procedures, or transactions later
-rolled back. Do not propose a different access path to evade this rule.
-
-Beta `INSERT`, `UPDATE`, or `DELETE` requires a proactive, explicit user request
-for that operation, a clear target/scope and intended values, plus an available
-authorized write-capable tool. "Fix the beta bug", approval of a code plan, or
-permission to diagnose/test does not authorize data writes. A proposed data repair
-in a plan is not execution permission. Intake/planning/review do not become write
-stages; treat an explicitly requested beta data operation as separately authorized
-work without silently advancing the bug workflow.
-
-Before an authorized beta write, read the target/preconditions and bound the
-expected affected rows. Resolve missing action, predicate, values, or scope before
-mutation. Use supported transactions/conditional predicates and recovery measures
-appropriate to the operation. Check affected-row counts and read back only the
-relevant result. Stop on precondition drift, unexpected scope/counts, or uncertain
-outcomes; do not automatically retry a potentially completed write. Preserve
-original incident evidence separately from any user-authorized altered state.
-
-An explicit request does not create tool capability: if `execute_query` is read
-only, report that limitation without bypassing it. Do not change credentials,
-permissions, schema, or run migrations under permission for record-level DML.
-Skill instructions govern agent behavior, not DB grants; technical read-only
-enforcement must come from the configured server and database account.

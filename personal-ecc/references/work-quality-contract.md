@@ -30,75 +30,17 @@ a machine validator for every business feature or call a specialized adapter-doc
 validator a general correctness checker. Static inspection, user-run observations,
 executed tests and review findings are different evidence types; label them.
 
-## 2. Shape Each Assignment and Submission
+For feature plans and tests use [feature verification](feature-verification.md)
+when transformations, downstream effects or material risks are involved.
+For a small local change an assertion on the observable outcome can suffice.
+For DB-dependent work follow [database policy](database-policy.md).
 
-Before delegating, specify task/attempt, pinned input/contract versions, owner,
-owned paths/baseline, dependency gates, expected outputs, criterion/check mapping,
-permitted actions and escalation/stop conditions. Direct work uses the same essentials
-without fake worker identities or extra JSON state solely for ceremony.
+## 2. Assign and verify work
 
-Every assignment must state its definition of completion: all assigned criteria
-and preservation constraints covered, current artifacts available, required checks
-supported by evidence, and no undisclosed gap. Include the pre-submission procedure
-below in the worker's actual instructions, or provide an accessible canonical
-reference and explicitly require it. Do not assume a worker inherits this file.
-Scale to its stage: research needs sourced findings and unknowns; implementation
-needs the agreed behavior and authorized validation; review needs findings against
-the assigned revision/criteria. Do not require application execution for research.
-
-Keep a compact result summary with:
-
-- `status`: success, warning or error, with the actual task-stage meaning.
-- `summary`: what happened, what remains and the evidence behind material claims.
-- `artifacts`: real changed paths/output references and checked revision/output
-  identity; do not point only to a log unavailable on the destination machine.
-- `next_actions`: the next eligible step, missing evidence or a concrete blocker.
-
-These are normalized handoff fields, not changes to host tool schemas. Preserve
-raw tool evidence where relevant; do not invent fields, native receipts or live
-agent status. Existing managed submissions still use their real required schema
-and checked worktree fingerprint. Success/exit zero/done means neither acceptance
-nor integration. Verify current artifacts and required criteria/checks against
-evidence; only then use legitimate existing review/gate transitions.
-
-### Mandatory Worker Self-Check Before Submission
-
-Every delegated worker (including read-only explorers, planners and reviewers)
-must check its own assigned output before handing it back:
-
-1. Compare the latest artifact/diff/findings with every assigned criterion,
-   contract version, owned scope and relevant old-flow preservation constraint.
-   Cite concrete output/evidence or identify the gap; writing code is not proof
-   that the requested behavior works. Inspect for unintended changes.
-2. Perform only the checks permitted for that assignment. Report passed, failed,
-   not-run or blocked checks with their source, expected/observed result and checked
-   revision/output identity. Source inspection is not an executed test; old results
-   do not verify a later changed output. No DB/app/test/browser permission is added.
-3. Correct supported in-scope deficiencies before submission, then refresh affected
-   checks and the criterion assessment. If evidence is missing, a technical attempt
-   stalls, authority is absent or business intent is unresolved, use the recovery
-   rules rather than guessing, expanding scope or looping indefinitely. Escalate
-   business questions to the main AI; it asks the user.
-4. Return a compact criterion-to-evidence/gap summary, corrections made, remaining
-   limitations and next actions, tied to the submitted output. A tiny task may use
-   a few sentences; substantive output also considers the five quality axes below
-   within its assigned scope, without a mandatory numeric scorecard or new report.
-
-A worker may hand off partial/blocked work or implemented-but-verification-pending
-work. It must not claim full completion while a required criterion/check remains
-failed or unverified. Self-check completion means the assessment was performed,
-not that every criterion passed. Report facts in the existing summary/checks/
-artifacts or authorized handoff, not invented native/JSON fields or runtime states.
-Read-only workers return findings; only the main AI updates the feature Markdown.
-
-The main AI must inspect both the actual output and this evidence independently
-before accepting it, or obtain an independent reviewer as required. A missing or
-stale self-check requires reconciliation/supplementation, not acceptance from a
-worker's confidence or score. Keep received, worker-assessed, accepted and integrated
-distinct; worker-assessed is descriptive, not a new managed state or self-approval.
-Do not repeat unchanged successful checks just for ceremony; refresh those affected
-by a changed output or unresolved evidence. Direct main-AI execution uses the same
-criterion check before handoff without pretending it had a separate worker review.
+Before delegating read the assignment and mandatory worker self-check sections
+of [phase coordination](phase-coordination.md). Include that procedure in every
+handoff. Workers never approve themselves. Direct work checks its own criteria
+and evidence without inventing a separate reviewer.
 
 ## 3. Recover Safely
 

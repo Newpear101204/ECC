@@ -1,0 +1,7 @@
+# Native Windows. Install the local launcher first. Do not copy real .env files.
+scripts:
+  setup: |
+    "%USERPROFILE%\.personal-ecc\worktree-db\worktree-db.cmd" setup
+  archive: |
+    "%USERPROFILE%\.personal-ecc\worktree-db\worktree-db.cmd" archive
+setupAgentStartupPolicy: wait-for-setup

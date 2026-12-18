@@ -36,7 +36,7 @@ global `AGENTS.override.md` blocks setup until its precedence is resolved.
 
 ## Customize
 
-Follow the [personal skill authoring policy](instructions.md#authoring-personal-ecc-skills)
+Follow the [personal skill authoring policy](#authoring-personal-ecc-skills)
 when adding workflows. It keeps canonical sources and registration inside this
 overlay instead of modifying upstream catalogs or package/install configuration.
 
@@ -123,6 +123,10 @@ not a claim that live behavior or production permissions have been tested.
 
 ## Database Context in Feature Work
 
+The [worktree DB manager](worktree-db/README.md) supports opt-in Laragon
+worktrees and a separate Docker pilot. It exercises synthetic fixtures without
+an application and does not provision databases during ECC setup.
+
 For features, approved BA requirements define desired behavior and source code
 defines the current flow. Beta records may have been edited manually; do not use
 them to infer business rules, redesign code, or set expected test assertions.
@@ -133,7 +137,8 @@ Verification may also correlate a precise DB observation with an authorized run;
 a row already in the desired state does not prove that run happened or passed.
 The existing live/beta access boundaries remain unchanged.
 
-These rules live directly in personal `ecc-plan` and the existing upstream
+The personal [database policy](references/database-policy.md) is shared by
+feature and bug workflows. Related safeguards also exist in upstream
 `skills/tdd-workflow/SKILL.md` and `skills/verification-loop/SKILL.md`. Their existing
 `.agents/skills/` projections contain the same added sections for Codex discovery.
 This explicitly authorized upstream customization may need manual merging after
@@ -204,6 +209,11 @@ Worker self-check never replaces review or authorizes extra execution. Substanti
 axes; tiny work stays brief. Keep evidence and limitations in the same feature
 Markdown. Scores never satisfy review/test gates, and this does not enable ECC's
 DB-backed work-items flow, evaluator scripts, hooks or a background scheduler.
+
+Read [feature verification](references/feature-verification.md) for material
+risks and data transformations. [Phase coordination](references/phase-coordination.md)
+owns assignment, mandatory worker self-check and managed handoffs. Use the
+[feature task file](references/feature-task-file.md) as the single template.
 
 Vietnamese operator documents: [implementation report](ORCHESTRATION-REPORT.vi.md)
 and [new-feature walkthrough](FEATURE-WORKFLOW-GUIDE.vi.md). The walkthrough starts
@@ -361,3 +371,38 @@ This setup ports personal instructions, selected skills, and rule selection. It
 does not provision MCP servers, external tools, hook settings, or credentials.
 Those remain machine-specific. Existing personal Telegram guidance is preserved;
 the installer does not send messages or alter notification hooks.
+
+## Authoring Personal ECC Skills
+
+Apply this policy when creating or modifying a personal skill or workflow for
+this ECC fork, including requests made while working in another project. Resolve
+paths against the shared ECC checkout identified by the global bootstrap, not
+the current working directory. This policy does not relocate unrelated project
+skills or contributions the user explicitly intends for upstream.
+
+- Keep the canonical personal skill at `personal-ecc/skills/<skill-name>/SKILL.md`.
+  Put its UI metadata at `agents/openai.yaml` within that skill folder; keep any
+  necessary scripts, references, or assets with the skill. Use English for these files.
+- Add a new skill name once to `personal-ecc/profile.json`, preserving existing
+  entries. Keep workflow routing in `personal-ecc/instructions.md` and documentation/
+  tests under `personal-ecc/`. Personal rule overrides belong in `personal-ecc/rules/`.
+- For personal customizations, this folder is the canonical source. Do not add
+  personal entries or copies to upstream `skills/`, `.agents/skills/`, `commands/`,
+  rules, catalogs, install manifests, `package.json`, `.gitignore`, or project
+  `AGENTS.md` files merely to register or expose the skill. Reuse upstream content
+  read-only where useful instead of changing its distribution machinery.
+- If a necessary implementation truly requires an upstream-owned edit, first
+  explain the requirement, affected files, merge-maintenance cost, and available
+  overlay alternative. Obtain explicit authorization if the existing request
+  does not already cover that upstream change; do not silently expand scope.
+- Check for existing skill names and destinations before replacing content.
+  Preserve unrelated changes and machine-local configuration. Keep usernames,
+  drive letters, credentials, and generated installation state out of tracked sources.
+- Validate the skill metadata and selected profile, check the diff, and use
+  `node personal-ecc/setup.js` to expose newly selected skills on the current
+  machine. Respect runtime write permissions and existing installation conflicts.
+  Other machines need the same setup command after pulling new profile entries;
+  content changes to existing linked skills need only a pull and a new session.
+- Before committing, verify that personal changes remain under `personal-ecc/`
+  unless an upstream edit was explicitly authorized. Do not commit or push solely
+  because a skill was created; follow the user's requested delivery scope.

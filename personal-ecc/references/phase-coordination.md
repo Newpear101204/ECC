@@ -1,7 +1,9 @@
 # Phase-Aware Coordination
 
-Apply to substantial multi-stage work handled through ecc-work or an approved
-ecc-plan. Small clear changes stay lightweight. The main AI remains the active
+Use the phase sections for substantial multi-stage work. Read Managed parallel
+work only for parallel planning or execution. For every delegated task, including
+read-only assignments, read Shape Each Assignment and Submission through the end.
+Small direct changes stay lightweight. The main AI remains the active
 coordinator; this does not enable an independent scheduler or background workers.
 
 ## Scope the Mode to Current Work
@@ -117,3 +119,136 @@ continuing. Do not assume that a Markdown copy transfers code or native sessions
 ecc-view returns a concise chat snapshot. Do not start a dashboard server, create
 display-only event files, or manufacture history. Keep execution state needed for
 actual scheduling, dependency gates, review and recovery; those remain unchanged.
+
+## Managed parallel work only
+
+For eligible parallel work, read `skills/team-agent-orchestration/SKILL.md` and
+use the explicit JSON-run runtime in `scripts/orchestrate.js`. Shape task IDs,
+dependency gates, source/acceptance references, input versions, ownership, allowed
+actions, and expected outputs before dispatch. Choose an explicit concurrency
+budget from useful independent tasks, actual free host slots, user preferences,
+and CPU/RAM/I/O costs of local commands. There is no fixed three-worker default or
+ECC eight-worker ceiling. Host/tool limits remain binding; queue and refill ready
+work rather than claiming unavailable workers or violating dependencies.
+Unmanaged read-only explorers may share a checkout. The managed `prepare` handoff
+creates an isolated worktree/task packet for every task kind from a verified
+baseline. Native subagents do not provide that isolation by merely being spawned;
+the main agent assigns an authorized agent to the packet and owns collection and
+serialized integration. Native agent permissions are not a separate OS sandbox.
+Verify the packet, baseline and ownership before assignment. Keep read-only
+workers read-only. Retain plan versions, real tool references and retry history.
+Report whether progress comes from the plan or managed execution receipts.
+
+The new runtime persists explicit JSON run files and does not open, initialize,
+migrate, or mutate the existing ECC SQLite stores. Database access for orchestrated
+tasks is constrained to `none` by the current managed-worker contract. Do not query
+MCP databases, run seeds/migrations, or replay database-writing APIs in those
+workers. This implementation limit is not a blanket ban on all future main-agent
+DB evidence gathering. Outside managed workers, the [database policy](database-policy.md)
+applies when the task permits it. A task-specific ban on all DB interaction takes
+precedence everywhere; do not move a forbidden action to the main agent to bypass it.
+Keep application/test execution, commit, push, and deployment within separately
+established authority. Public `run` is preview-only: `run --execute` fails closed
+until a verified no-DB filesystem/network sandbox adapter exists. No real Codex
+process or arbitrary wrapper is launched by this CLI. Scheduler execution is
+restricted to explicit Node-test fake-worker harnesses, not a production entry.
+Use manual `prepare`/`submit` handoffs for authorized agents in the meantime;
+those agents must obey the no-DB contract in their normal permission context.
+Neither handoff preparation nor a scheduling preview authorizes a later bug stage.
+
+Agent process completion is only submission. Accept output against its acceptance
+criteria and actual evidence, bound to task, attempt, revision, and output hash.
+An independent reviewer identity may record that decision; automatic reviewer
+agents are not implied. Distinguish accepted artifacts from integrated code when
+unlocking dependencies. Revisions changed after review need fresh evaluation.
+Report milestones, published tool activity, blockers, and evidence rather than
+invented progress percentages or private reasoning. Preserve state on interruption;
+do not replay completed or uncertain work on resume. Pausing/cancellation and
+explicit retry/reconciliation must preserve prior attempts and user-stage stops.
+
+Before dispatch, define each task's stable ID, goal/source requirements, kind,
+owned paths, acceptance criteria, baseline, versioned input artifacts, validation,
+and permitted actions. The runtime represents dependencies as
+`{ "taskId": "T1", "gate": "accepted" }` or `"gate": "integrated"`:
+accepted research/contract artifacts may unblock planning, while a code consumer
+may require its predecessor's code to be integrated into its starting baseline.
+Keep the dependency graph acyclic. Never construct worker launch commands from
+untrusted requirements. Define the integrator and preserve unresolved decisions.
+Plan-only work describes handoffs without dispatch or execution.
+
+## Shape Each Assignment and Submission
+
+Before delegating, specify task/attempt, pinned input/contract versions, owner,
+owned paths/baseline, dependency gates, expected outputs, criterion/check mapping,
+permitted actions and escalation/stop conditions. Direct work uses the same essentials
+without fake worker identities or extra JSON state solely for ceremony.
+
+For initial feature scope review, the assignment criteria describe the **review
+output**. Require independently derived outcomes, supporting source or contract
+evidence, proposed checks and unknowns. Self-check against the original request
+and those duties. Keep the planner's proposed feature criteria out of this
+assignment, including attachments and inherited history. Follow "Scope review
+before implementation" in `feature-verification.md` for isolation and comparison.
+
+Every assignment must state its definition of completion: all assigned criteria
+and preservation constraints covered, current artifacts available, required checks
+supported by evidence, and no undisclosed gap. Include the pre-submission procedure
+below in the worker's actual instructions, or provide an accessible canonical
+reference and explicitly require it. Do not assume a worker inherits this file.
+Scale to its stage: research needs sourced findings and unknowns; implementation
+needs the agreed behavior and authorized validation; review needs findings against
+the assigned revision/criteria. Do not require application execution for research.
+
+Keep a compact result summary with:
+
+- `status`: success, warning or error, with the actual task-stage meaning.
+- `summary`: what happened, what remains and the evidence behind material claims.
+- `artifacts`: real changed paths/output references and checked revision/output
+  identity; do not point only to a log unavailable on the destination machine.
+- `next_actions`: the next eligible step, missing evidence or a concrete blocker.
+
+These are normalized handoff fields, not changes to host tool schemas. Preserve
+raw tool evidence where relevant; do not invent fields, native receipts or live
+agent status. Existing managed submissions still use their real required schema
+and checked worktree fingerprint. Success/exit zero/done means neither acceptance
+nor integration. Verify current artifacts and required criteria/checks against
+evidence; only then use legitimate existing review/gate transitions.
+
+### Mandatory Worker Self-Check Before Submission
+
+Every delegated worker (including read-only explorers, planners and reviewers)
+must check its own assigned output before handing it back:
+
+1. Compare the latest artifact/diff/findings with every assigned criterion,
+   contract version, owned scope and relevant old-flow preservation constraint.
+   Cite concrete output/evidence or identify the gap; writing code is not proof
+   that the requested behavior works. Inspect for unintended changes.
+2. Perform only the checks permitted for that assignment. Report passed, failed,
+   not-run or blocked checks with their source, expected/observed result and checked
+   revision/output identity. Source inspection is not an executed test; old results
+   do not verify a later changed output. No DB/app/test/browser permission is added.
+3. Correct supported in-scope deficiencies before submission, then refresh affected
+   checks and the criterion assessment. If evidence is missing, a technical attempt
+   stalls, authority is absent or business intent is unresolved, use the recovery
+   rules rather than guessing, expanding scope or looping indefinitely. Escalate
+   business questions to the main AI; it asks the user.
+4. Return a compact criterion-to-evidence/gap summary, corrections made, remaining
+   limitations and next actions, tied to the submitted output. A tiny task may use
+   a few sentences; substantive output also considers the five quality axes below
+   within its assigned scope, without a mandatory numeric scorecard or new report.
+
+A worker may hand off partial/blocked work or implemented-but-verification-pending
+work. It must not claim full completion while a required criterion/check remains
+failed or unverified. Self-check completion means the assessment was performed,
+not that every criterion passed. Report facts in the existing summary/checks/
+artifacts or authorized handoff, not invented native/JSON fields or runtime states.
+Read-only workers return findings; only the main AI updates the feature Markdown.
+
+The main AI must inspect both the actual output and this evidence independently
+before accepting it, or obtain an independent reviewer as required. A missing or
+stale self-check requires reconciliation/supplementation, not acceptance from a
+worker's confidence or score. Keep received, worker-assessed, accepted and integrated
+distinct; worker-assessed is descriptive, not a new managed state or self-approval.
+Do not repeat unchanged successful checks just for ceremony; refresh those affected
+by a changed output or unresolved evidence. Direct main-AI execution uses the same
+criterion check before handoff without pretending it had a separate worker review.
