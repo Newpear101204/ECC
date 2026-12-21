@@ -53,14 +53,20 @@ stage instead. Resolve the names below under `personal-ecc/references/`.
 4. Approval of the identified plan authorizes implementation within existing
    permissions. Do not ask for repeated approval or DB reminders.
 
+On first relevant implementation in any trusted Git project or new worktree
+use [project verification](references/projects.md). Discover the affected
+package before edits, recheck changed setup, capture a safe baseline and
+compare on the integrated revision. Reuse reviewed profiles where applicable.
+For unsupported projects continue safe project-specific checks. Plan-only
+and execution limits still apply. No project setup or authority is implied.
+
 ## Coordinate the current phase
 
-Choose direct work for small clear changes and a brief sequential plan for
-dependencies. For substantial multi-stage work read the phase assessment
-sections of `phase-coordination.md`. At each material transition and when
-inputs or capacity change, name the phase, tasks, dependencies, mode and
-concrete reason. Reassess independent work and refill eligible slots when
-useful and permitted. Explain actual limits when tools or slots are unavailable.
+Use the lightest sufficient mode. For isolated edits use the compact record
+in `feature-task-file.md` and a focused check unless project rules require
+more. Reassess on shared consumers, data boundaries or changed capacity.
+For substantial phases use the assessment and reporting rules in
+`phase-coordination.md`. Refill eligible slots when useful and permitted.
 
 Before any delegation, read the assignment and worker self-check sections of
 `phase-coordination.md`. Give each worker task-specific criteria, constraints,
@@ -91,10 +97,16 @@ integration distinct. No detached work or fabricated progress.
   and regression checks for newly affected paths. Review actual artifacts and
   evidence for the current revision. Correct in-scope gaps and refresh affected
   checks and reviews. Never infer success from exit status or worker confidence.
-- Apply recovery and final evaluation in `work-quality-contract.md` for the
-  authorized stage. Distinguish implementation, passing checks, demonstrated
-  detection and independent review. Keep failed, blocked or unrun requirements
-  visible. State missing evidence and next safe checks.
+- On failed checks, review findings or interrupted feature recovery, use
+  [bounded recovery](references/recovery.md) and the current task record.
+  Triage before editing, act only within authority and recheck affected outcomes.
+  Apply final evaluation in `work-quality-contract.md`. Before
+  substantive feature handoff follow its **Recorded evidence check**.
+  Separate implementation, passing checks, demonstrated detection and independent
+  review. Report remaining gaps and next safe checks.
+- For a demonstrated recurring or consequential workflow failure, retain one
+  sanitized finding in the existing record per [evaluation](references/evaluation.md).
+  No routine scorecard, automatic collection or shared changes.
 - Update the same feature file at milestones and before stopping. Report mode,
   results and blockers briefly. Follow bootstrap supervision rules on interruption.
   Resume by reconciling actual state before retrying uncertain effects.

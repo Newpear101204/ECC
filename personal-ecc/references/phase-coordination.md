@@ -53,17 +53,9 @@ independent: verify contracts, shared files, outputs and integration prerequisit
 
 ## Explain Sequential Work Precisely
 
-At phase changes, briefly report:
-
-- Current phase and the actual tasks/groups being considered.
-- Mode and concrete reason: missing output, shared contract/file, same integration
-  target, no independent scope, unavailable agent slots or local resource limits.
-- Which work is independently ready, who will handle it and what gate opens next.
-
-Example: "Planning consolidation is sequential because the API contract is not
-settled. After it is fixed, UI A and UI B have separate ownership and can run
-in parallel. Each can enter review when its own output is ready; integration
-into the shared feature branch is serialized."
+At a material phase change summarize once in the existing update: ready work
+and owner, mode and concrete reason, blocker or next gate. Reuse the last
+assessment while dependencies, scope, permissions and capacity remain stable.
 
 If no parallel split is useful, state why; do not invent workers to satisfy a
 count. If it is useful and supported, the main AI dispatches the eligible work

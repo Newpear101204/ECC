@@ -20,9 +20,7 @@ outcome, action authority and actual evidence status. Keep this in the canonical
 feature Markdown; one sentence may suffice for a tiny change. Criteria come from
 settled requirements, not the implementation's current output or sampled beta rows.
 
-| Criterion | Expected artifact/behavior | Check and expected outcome | Authority | Actual evidence/gap |
-|---|---|---|---|---|
-| AC identifier | Concrete output including applicable old-flow preservation | Known test/source/contract/inspection; success condition | Allowed, user-owned or blocked | Planned/not-run, passed, failed or unverified; revision/source |
+Keep agreed IDs in the plan even when results change.
 
 Plan-only work defines future implementation checks without executing them. Review
 the plan itself for coverage and unresolved decisions at that stage. Do not invent
@@ -35,6 +33,13 @@ when transformations, downstream effects or material risks are involved.
 For a small local change an assertion on the observable outcome can suffice.
 For DB-dependent work follow [database policy](database-policy.md).
 
+## Recorded evidence check
+
+For substantive feature implementation use the [table and read-only CLI](../skills/ecc-work/references/completion.md)
+when preparing evidence and before handoff. Skip for tiny edits, plans, status
+and bug stages. Preserve legacy files with manual reconciliation. Disclose
+unavailable checks. A structural pass cannot establish business correctness.
+
 ## 2. Assign and verify work
 
 Before delegating read the assignment and mandatory worker self-check sections
@@ -44,7 +49,10 @@ and evidence without inventing a separate reviewer.
 
 ## 3. Recover Safely
 
-At a failure, record the observed error, a bounded cause/hypothesis, what may have
+For authorized feature repairs use [bounded recovery](../skills/ecc-work/references/recovery.md)
+on demand. Preserve independent bug-stage limits. Classify material failures
+by likely cause (scope, workflow, project,
+environment, authority or unknown). Record the observation, what may have
 changed, the next discriminating action and the stop condition in the same task
 file or required execution state. Never record an untested hypothesis as fact.
 

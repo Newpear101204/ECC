@@ -115,6 +115,13 @@ does not enable a dashboard, require agents for small work or authorize publicat
 
 ## Compact Structure
 
+For an isolated edit combine applicable facts in one paragraph: repo/branch/commit
+and pending diff, approved change and caller, preserved behavior, direct owner,
+permitted check and result or gap, limits and next step. No extra checklist,
+agent or score solely for reporting. For substantive implementation use the
+quality contract's evidence table instead of duplicate verification rows.
+Keep one current table. Summarize past stages and retries in history.
+
 Adapt or combine headings while retaining the applicable information above:
 
 ```markdown

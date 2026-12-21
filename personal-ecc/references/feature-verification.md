@@ -38,8 +38,12 @@ and at the consumer. Ask what could go wrong while every listed check passes.
 Add missing criteria and assertions before coding. Record corrections or why
 an apparent gap does not apply. Keep inaccessible paths and blocked checks
 visible. Hold only work that depends on unresolved business decisions.
-Repeat for changed paths in the actual diff before accepting the result.
-This scope check does not replace review of the resulting tests.
+When reporting the plan, distinguish required outcomes from optional design
+changes. Do not assume a consumer rewrite. Give implementers and later test
+reviewers the reconciled criteria. State which diff changes reopen scope,
+including newly reached consumers. Repeat scope review for changed paths in
+the actual diff before acceptance. Review the resulting tests separately.
+Keep unrelated local edits focused.
 
 ## Feature checks across transformations
 
