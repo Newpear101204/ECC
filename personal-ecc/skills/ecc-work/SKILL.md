@@ -34,6 +34,9 @@ do not require repeated bootstrap or approval for decisions already settled.
 Read the current `personal-ecc/instructions.md` and applicable project rules
 once. Reuse them within the session. For bugs follow the requested controlled
 stage instead. Resolve the names below under `personal-ecc/references/`.
+For issue or workspace requests apply the bootstrap's [optional integration](../../integrations/README.md)
+once. Preserve the selected work item, workspace receipts and checked results
+in the same feature record. Reconcile every affected repo before handoff.
 
 1. Establish the requested result, approved requirements, existing implementation,
    constraints and authorized stage. For every feature follow

@@ -57,6 +57,11 @@ uses `ecc-view` for a chat snapshot. No universal /view command is installed.
 The dashboard remains deferred. Do not start its server, use observe-init,
 record display-only events or enable the legacy pane without explicit request.
 
+- For an explicitly requested issue, external workspace or integrated handoff,
+  the main AI first applies `personal-ecc/integrations/README.md` from this
+  checkout. Respect named workflows and narrower stages. Otherwise choose
+  by business intent. One main AI selects direct A or supervised C, retaining
+  authority and evidence across workspaces. Skip this layer for ordinary work.
 - Start or continue development via `ecc-work`. For general implementation
   planning use `ecc-plan`. Follow its Existing-Flow Impact before feature edits.
   Every feature, even small/direct or plan-only, requires one portable Markdown

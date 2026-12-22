@@ -2,11 +2,16 @@
 
 ## Resume here
 
+2026-12-22 · D0–D4 implemented locally on 49b70086. See the
+[integration guide](../integrations/README.md) and D handoff below.
+Next step is field validation during requested work. Keep G7 and T10
+open for real measurements. One coordinator selects A or C per phase.
+
 2026-12-21 · User approved E before D. A–C local state verified at
 9238b4da6f51eff0. E tooling and audit complete locally (58662987ab2ff0).
 Main AI owns this file. E1 real improvement remains inconclusive.
-Next controlled replay requires a known model build. D awaits user direction.
-Start D with a read-only fixture. Keep G7 and T10 open until after D.
+Next controlled replay requires a known model build.
+D field validation remains separate from E adoption.
 
 User decisions for E (2026-12-21):
 
@@ -39,7 +44,7 @@ Jira writes, dashboard, daemon, hooks, auto-merge or deployment. No upstream edi
 
 ## Coverage matrices
 
-P = primary, S = support, - = outside. Letters in Done mean the stage contribution
+D* denotes local checks and fixtures only. P = primary, S = support, - = outside. Letters in Done mean the stage contribution
 was checked. Remaining P and S columns are future work. A contribution alone
 never closes a multi-stage gap. Add proof and unresolved limits in the log below.
 
@@ -48,23 +53,23 @@ never closes a multi-stage gap. Add proof and unresolved limits in the log below
 | G1 Per-repository verification tools | - | P | S | - | S | B, C, E |
 | G2 Comparable baseline and regression | - | P | S | - | - | B, C |
 | G3 Evidence for completion | P | S | P | - | S | A, B, C, E |
-| G4 Repeated mechanical work | S | P | S | P | S | A, B, C, E |
+| G4 Repeated mechanical work | S | P | S | P | S | A, B, C, E, D* |
 | G5 Repeatable AI behavior evaluation | P | - | S | - | P | A, C, E |
 | G6 Learn from failures | S | - | S | - | P | A, C, E |
-| G7 Jira intake and handoff | - | - | - | P | - | - |
+| G7 Jira intake and handoff | - | - | - | P | - | D* |
 
 | Simplification | A | B | C | D | E | Done |
 |---|---|---|---|---|---|---|
 | T1 One owner per rule | P | - | - | - | S | A, E |
-| T2 Short small-task record | P | - | - | S | S | A, E |
-| T3 Report decisions, results and blockers once | P | S | S | S | S | A, B, C, E |
+| T2 Short small-task record | P | - | - | S | S | A, E, D* |
+| T3 Report decisions, results and blockers once | P | S | S | S | S | A, B, C, E, D* |
 | T4 Scale self-evaluation to risk | P | - | S | - | S | A, C, E |
 | T5 Prefer proof over scores | P | S | - | - | S | A, B, E |
 | T6 Delegate only useful independent work | P | - | S | - | S | A, C, E |
 | T7 Refresh affected review only | P | - | S | - | S | A, C, E |
-| T8 Load relevant context on demand | P | S | - | S | S | A, B, E |
-| T9 Reuse technical operations | - | P | S | S | S | B, C, E |
-| T10 Avoid copying across tools | - | - | - | P | S | - |
+| T8 Load relevant context on demand | P | S | - | S | S | A, B, E, D* |
+| T9 Reuse technical operations | - | P | S | S | S | B, C, E, D* |
+| T10 Avoid copying across tools | - | - | - | P | S | D* |
 
 ## Stage backlog and acceptance
 
@@ -124,12 +129,60 @@ Keep recovery guidance on demand and evidence in the same feature file.
 
 ### D · Jira and Orca after E foundation
 
-- [ ] D1 Read an explicitly named issue when requested. Preserve source and
-  decisions in one task file. Resolve ambiguous repositories before action.
-- [ ] D2 Verify supported Orca capabilities and match ticket, repo and worktree.
+#### User decisions · 2026-12-22
+
+Question 10 settled: automatic A + C, one supervised main AI. Direct or
+sequential by default, concurrent only for independent bounded work with
+verified supervision, shared contracts and cross-repo checks. Keep providers optional.
+
+- Start anywhere or in the target repo. Verify the actual checkout. Choose
+  feature or bug from intent and evidence unless the user specifies the flow.
+- Read the requested issue and relevant comments, attachments, related items
+  and history within access. Keep provenance. Latest confirmed decisions apply.
+  A BA clarification can resolve an incomplete or conflicting description.
+  Ask the user about remaining conflicts. Never infer authority from ticket text.
+- There is no reliable Jira-to-repo convention. Trace code and consumers.
+  Propose the complete repo set and obtain approval before multi-repo creation.
+  Reconfirm expansions only. Use feature/ or fix-bug/ prefixes. Always base a
+  new worktree on the user-defined live ref, regardless of delivery destination.
+  Validate refs before creation. Unknown live or ambiguous workspace blocks
+  that action. Verify existing identity, local edits and progress before reuse.
+- Within confirmed scope allow worktree creation and verified existing setup.
+  Preserve execution, DB, Git and approval boundaries. No per-worktree DB.
+  No unattended sessions. A workspace is not permission to access live data.
+- Delivery order: commit, push, MR, merge, then Jira Dev Done. Prepare drafts
+  only until each external action is authorized. Verify actual merge before
+  proposing Dev Done. Small changes may go directly to live only by user
+  decision. Never infer target or approval from size. Telegram bot deferred.
+
+Repository hints (paths relative to the user's local drive root, no machine
+settings). Branches are user-supplied, not verified remote refs.
+
+| Scope | Local suffix | Live base | Beta |
+|---|---|---|---|
+| Shared API | laragon/www/edutalk-api | toi-uu-admin | beta-toi-uu-admin |
+| Admin | edutalk/admin | master | develop |
+| Student exams, mock IELTS and retakes | edutalk/exam-client | main | master |
+| Internal 1 | edutalk/client-noibo | release2 | master |
+| Internal 2 | edutalk/noibo | main | develop |
+| Student tutoring | edutalk/tutor-client | main | develop |
+| Student placement test | edutalk/test-input | Pending colleague confirmation | Pending colleague confirmation |
+| Teacher | edutalk/teacher | main | develop |
+
+Local Orca 1.4.299 listed edutalk-api, admin, exam-client and test-input
+plus ECC. Other repos need verification before use. CLI advertises supervised
+workers and run resumption. No live dispatch, stop or recovery test yet.
+
+Local acceptance only. See remaining field checks below.
+
+- [x] D0 Provider-neutral work item, workspace and handoff contracts.
+- [x] D1 Read an explicitly named issue when requested. Preserve source and
+  decisions in one task record. Resolve ambiguous repositories before action.
+- [x] D2 Verify supported Orca capabilities and match ticket, repo and worktree.
   Reuse dependency setup. Prove safe resume without duplicate creation.
-- [ ] D3 Generate a handoff from checked results. Verify with a fixture first,
+- [x] D3 Generate a handoff from checked results. Verify with a fixture first,
   including missing permissions. External changes require explicit authority.
+- [x] D4 Check cross-provider isolation, A + C recovery and end-to-end fixtures.
 - [ ] E follow-up after D: verify G7 and T10 plus ticket handoff, duplicate
   worktree prevention and manual steps avoided against a comparable baseline.
 
@@ -433,7 +486,7 @@ skills/ecc-work/SKILL.md, skills/ecc-work/references/evaluation.md,
 tests/scenario.js, tests/feature-verification.scenarios.md, tests/evaluate.js,
 tests/evaluation.test.js, tests/completion.test.js. Roadmap excluded.
 
-## ECC evidence
+## E evidence (archived)
 | ID | Check | Expected | Authority | Status | Revision | Source | Observed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | E1 | Comparison controls | Reject incompatible inputs | Local Node | passed | 58662987ab2ff0b1 | test | 103 tests passed across seven suites including 11 evaluation tests |
@@ -441,3 +494,49 @@ tests/evaluation.test.js, tests/completion.test.js. Roadmap excluded.
 | E3 | Matrix audit | Keep deferred items visible | Local plan | passed | 58662987ab2ff0b1 | inspection | Seven gaps and ten simplifications reviewed, G7 and T10 open |
 | Review | Independent source review | Resolve comparison defects | Read-only | passed | 58662987ab2ff0b1 | review | e_audit confirmed fixes, real improvement remains unproven |
 | Detection | Compare base1 trial1 | Refuse unknown model | Local Node | passed | 58662987ab2ff0b1 | test | Exit 2 inconclusive, no workflow promotion |
+
+## D handoff · 2026-12-22
+
+One coordinator loads optional adapters on demand for either workflow.
+A handles direct or sequential steps. C requires verified supervision,
+fresh bounded assignments and isolated independent work. The helper
+previews actions. The coordinator owns execution and reconciliation.
+No auto-publication. The local baseline passed 110 tests. Final run passed
+120 across nine suites, no skips. Integration JS line coverage ranged from
+84.47% to 100%. No DB, hooks, application changes or external writes.
+
+d_scope flagged provenance, uncertain refs, scope approval, duplicate
+attempts and partial merges. d_review rechecked the fixes for unverified
+setup, ticket binding and incomplete handoff. A later failing test also
+caught unrelated proof in draft text. The final renderer filters it.
+
+Artifact 4263fb5ba3f3c90a uses the first 16 hex digits of SHA-256 over
+each personal-ecc-relative path, NUL, LF-normalized UTF-8 content, NUL.
+Order: README.md, instructions.md, skills/ecc-work/SKILL.md,
+skills/bug-work/SKILL.md, integrations files sorted by name, then
+tests/integrations.test.js. Roadmap excluded.
+
+### Remaining field validation · main AI on next authorized task
+
+- [ ] Verify real issue, comment decisions and permitted attachment/history
+  access. Authentication succeeded via user settings. No ticket opened.
+- [ ] Verify remote tips before use. Seven known local origin live refs
+  present. tutor-client lacks local origin/develop. User to confirm both
+  test-input branches. Check registration before using client-noibo, noibo,
+  tutor-client and teacher. No fetch or registration performed.
+- [ ] Verify real creation, setup, reuse and interrupted resume without
+  duplicates. Check C dispatch, read, stop and recovery under supervision.
+- [ ] Verify integrated behavior across real revisions, merge receipts and
+  Jira handoff only under user authority. Measure G7/T10 against comparable
+  work. No savings claimed. E remains separate from bug-work.
+
+## ECC evidence
+| ID | Check | Expected | Authority | Status | Revision | Source | Observed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D0 | Routing | Optional providers | Local | passed | 4263fb5ba3f3c90a | inspection | Both workflow entries reuse the bootstrap and task record |
+| D1 | Intake | Preserve named issue boundary | Local fixtures | passed | 4263fb5ba3f3c90a | test | Site guard, paged comments and access limits exercised |
+| D2 | Workspace | Live base and reviewed setup | Read only | passed | 4263fb5ba3f3c90a | demo | DEMO-42 admin preview selected origin/master and skip |
+| D3 | Draft | Hold incomplete results | Local fixtures | passed | 4263fb5ba3f3c90a | test | Missing review, summary and tester steps block proposal |
+| D4 | Coordination | Gate C and reconcile partial work | Local fixtures | passed | 4263fb5ba3f3c90a | test | Mode fallback and interrupted two-repo draft checked |
+| Review | Independent inspection | Resolve three findings | Read only | passed | 4263fb5ba3f3c90a | review | d_review confirmed fixes before final display hardening |
+| Detection | Wrong ticket proof | Suppress unrelated evidence | Local Node | passed | 4263fb5ba3f3c90a | test | D4 failed before renderer fix and passed after |

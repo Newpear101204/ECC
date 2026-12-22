@@ -36,6 +36,12 @@ global `AGENTS.override.md` blocks setup until its precedence is resolved.
 
 ## Customize
 
+For named tickets and cross-repository work see the optional
+[integration guide](integrations/README.md). Ask from any project, e.g.
+`$ecc-work Handle DEMO-42`, `$bug-work Diagnose DEMO-42 only`, or
+`Handle DEMO-42` for intent-based routing. No provider setup is required
+for ordinary local work. Worktree setup and Git/Jira writes have separate gates.
+
 Follow the [personal skill authoring policy](#authoring-personal-ecc-skills)
 when adding workflows. It keeps canonical sources and registration inside this
 overlay instead of modifying upstream catalogs or package/install configuration.
