@@ -85,15 +85,36 @@ function advance(previous, rev, event, note) {
   return { ...state, action: 'check-evidence' };
 }
 
-function histories(markdown) {
-  const lines = visibleLines(markdown);
-  const heading = '## ECC recovery';
-  const start = lines.indexOf(heading);
+function looksLikeEvent(line, states, evidenceIds) {
+  if (!/^[-*+]\s/.test(line)) return false;
+  const [id, rev, event, note] = line.slice(2).split('|', 4).map((part) => part.trim());
+  if (!event || !validId(id) || !validId(rev)) return false;
+  if (/^open:\d/i.test(event)) return true;
+  // Without a log, reserve only possible in-flight attempts for evidenced IDs.
+  if (!states.has(id)) {
+    return note !== undefined && evidenceIds.has(id) && /^(?:started|uncertain)$/i.test(event);
+  }
+  // A planning "ready" outside the log cannot authorize a repair.
+  return /^(?:started|changed|verified|uncertain|blocked|reconciled|stalled)$/i.test(event);
+}
+
+function histories(markdown, evidenceIds = new Set()) {
   const states = new Map();
-  if (start === -1) return states;
-  requireFact(start === lines.lastIndexOf(heading));
-  for (const line of lines.slice(start + 1)) {
-    if (/^#{1,2} /.test(line)) break;
+  const outside = [];
+  let seen = false;
+  let active = false;
+  for (const line of visibleLines(markdown)) {
+    if (/^#{1,6}\s*ECC\s+recovery\b/i.test(line)) {
+      requireFact(!seen && line === '## ECC recovery');
+      seen = true;
+      active = true;
+      continue;
+    }
+    if (/^#{1,2}\s/.test(line)) active = false;
+    if (!active) {
+      if (line) outside.push(line);
+      continue;
+    }
     if (!line) continue;
     const parts = line
       .slice(2)
@@ -105,7 +126,8 @@ function histories(markdown) {
     requireFact(state.review !== id);
     states.set(id, state);
   }
-  requireFact(states.size);
+  requireFact(!seen || states.size);
+  requireFact(!outside.some((line) => looksLikeEvent(line, states, evidenceIds)));
   return states;
 }
 
@@ -126,7 +148,7 @@ function next(markdown, id, revision, confirmed = false) {
 function gaps(markdown, rows, revision) {
   const issues = [];
   const index = new Map(rows.map((r) => [r[0], r]));
-  for (const [id, state] of histories(markdown)) {
+  for (const [id, state] of histories(markdown, new Set(index.keys()))) {
     if (state.rev !== revision || state.action !== 'check-evidence')
       issues.push(id + ' recovery unresolved or stale');
     if (!['test', 'demo'].includes(index.get(id)?.[6]))

@@ -26,8 +26,13 @@ node personal-ecc/skills/ecc-work/scripts/completion.js "path/to/task.md" revisi
 
 For an active [recovery](recovery.md), include its affected IDs and required
 review IDs in this check. Resolve every open attempt first. Preserve the exact
-`## ECC recovery` heading in the feature file. Inspect current test assertions,
-real run results and reviewer independence outside the structural check.
+`## ECC recovery` heading in the feature file. Keep status in event notes.
+Modified recovery headings and detached log entries block completion. Outside
+that section reserve four-field bullets with `started` or `uncertain` for
+in-flight attempts on evidence IDs. Put examples in fenced code blocks. Cross-check
+known attempts against the record, since deleted history cannot be inferred.
+Inspect current test assertions, real run results and reviewer independence
+outside the structural check.
 
 Only `passed` with matching revision, source (test, inspection, demo, review or
 user) and concrete observed result counts structurally. Keep failed, blocked

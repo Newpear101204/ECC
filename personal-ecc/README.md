@@ -48,10 +48,26 @@ overlay instead of modifying upstream catalogs or package/install configuration.
 | `personal-ecc/rules/` (optional) | Personal rule overrides using the upstream directory layout | No; open a new session |
 | Upstream `rules/` | Shared base rules updated from upstream | No; open a new session |
 
-The profile selects `ecc-work`, `ecc-view`, `ecc-plan`, `ecc-project-rules`,
+The profile selects `ecc-work`, `ecc-view`, `ecc-plan`, `ecc-project-rules`, `bug-work`,
 `bug-intake`, `bug-diagnose`, `bug-plan`, `bug-fix`, and `bug-review`. Skill names
 resolve under `personal-ecc/skills/`. Removing a name from the profile does not
 delete an existing installed link; retire that link explicitly if needed.
+
+### Coordinated bug work
+
+Use [`$bug-work`](skills/bug-work/SKILL.md) to handle a defect through
+diagnosis, impact, plan approval, reproduction, repair, verification, review
+and handoff. Examples:
+
+- `$bug-work Diagnose this failed export only.`
+- `$bug-work Plan a correction for duplicated reminders. Stop before edits.`
+- `$bug-work Handle this crash.` Expect a plan first, then approve the fix.
+  By default you run checks. Full bug-work includes a request for read-only
+  review after you confirm the current patch, unless you exclude review.
+- `$bug-work Diagnose and fix this crash now. Run only the offline parser test.`
+  This authorizes scoped editing and that test. Other execution stays restricted.
+
+### Standalone bug stages
 
 Use `$bug-intake` with a tester report to normalize the available evidence,
 identify blocking gaps, and propose impact/severity for review. It stops at

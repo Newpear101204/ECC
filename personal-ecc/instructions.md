@@ -69,7 +69,12 @@ record display-only events or enable the legacy pane without explicit request.
   Reassess the lightest sufficient mode each phase. Before delegating use
   `personal-ecc/references/phase-coordination.md` for assignment, mandatory
   worker self-check and independent acceptance. Never let workers self-approve.
-- Use the requested bug stage below instead of the general feature workflow.
+- Route `bug-work`, requests to handle a defect end to end, and general bug
+  reports seeking resolution to `personal-ecc/skills/bug-work/SKILL.md`.
+  Explicit single-stage requests (including natural language) stay standalone.
+  A new desired behavior belongs to ecc-work. Clarify disputed intent.
+  Never collect phase E findings or trigger E from bug handling.
+  Use the requested bug stage below instead of the general feature workflow.
   Route separately authorized broader work without unnecessary stage approvals.
 
 ## Supervision
@@ -102,6 +107,12 @@ from code. DB is last-resort context for a named gap or bounded observation
 of an authorized run. Never treat beta rows as expected results.
 
 ## Controlled bug stages
+
+Only bug-work coordinates the methods below within its explicit scope and
+approval gates. Its internal checkpoints do not launch standalone commands.
+Full bug-work requests include read-only review after user confirmation of
+the current patch unless excluded. Standalone fixes never imply review.
+The following stop rules apply when calling any stage on its own.
 
 Preserve the environment across stages. The user owns application and test
 execution by default. No automatic stage transitions, commits, publication or

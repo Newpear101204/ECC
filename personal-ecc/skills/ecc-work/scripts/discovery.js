@@ -104,6 +104,16 @@ function metadata(root, files) {
   };
 }
 
+function childManifest(root, file) {
+  if (/\/(package\.json|composer\.json|pyproject\.toml)$/.test(file)) return true;
+  if (!/\/setup\.(cfg|py)$/.test(file) || !regular(root, file)) return false;
+  // Ignore test helpers and linter-only configs. Never import setup.py.
+  const source = fs.readFileSync(path.join(root, file), 'utf8');
+  return file.endsWith('.py')
+    ? /^\s*(?:[\w.]+\.)?setup\s*\(/m.test(source)
+    : /^\s*\[(?:metadata|options(?:\.[\w.]+)?)\]\s*$/im.test(source);
+}
+
 function discover(root) {
   const top = fs.realpathSync(git(root, 'rev-parse', '--show-toplevel').trim());
   const common = fs.realpathSync(path.resolve(root, git(root, 'rev-parse', '--git-common-dir').trim()));
@@ -115,12 +125,15 @@ function discover(root) {
     );
   const files = uniq(
     paths.filter(
-      (f) => !f.includes('/') && (Object.hasOwn(locks, f) || configPattern.test(f)) && regular(root, f),
+      (f) =>
+        !f.includes('/') &&
+        (Object.hasOwn(locks, f) || configPattern.test(f) || f === 'setup.py') &&
+        regular(root, f),
     ),
   );
   const packages = uniq(
     paths
-      .filter((f) => /\/(package\.json|composer\.json|pyproject\.toml)$/.test(f))
+      .filter((f) => childManifest(root, f))
       .map((f) => path.posix.dirname(f)),
   );
   const tests = uniq(

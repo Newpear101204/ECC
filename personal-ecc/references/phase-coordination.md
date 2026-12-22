@@ -170,10 +170,53 @@ Plan-only work describes handoffs without dispatch or execution.
 
 ## Shape Each Assignment and Submission
 
-Before delegating, specify task/attempt, pinned input/contract versions, owner,
-owned paths/baseline, dependency gates, expected outputs, criterion/check mapping,
-permitted actions and escalation/stop conditions. Direct work uses the same essentials
-without fake worker identities or extra JSON state solely for ceremony.
+### Fresh context for every subagent
+
+In ecc-work and bug-work the main AI holds the full task, reconciles
+cross-cutting effects and owns final acceptance. For every new subagent,
+including read-only roles and nested assignments when authorized, start
+without inherited conversation by default. On Codex explicitly pass
+`fork_turns="none"` to spawn_agent. On other hosts select the equivalent
+isolated conversation. This neither grants delegation nor isolates files.
+Respect direct mode, stage gates, managed worktrees and existing permissions.
+
+Before dispatch check the actual history setting, message, attachments,
+linked files and managed packet for unrelated context, secrets and reviewer
+bias. Send relevant original requirements and settled decisions, including
+every dependency needed for correctness. Never paste the entire thread as
+a workaround. Give scoped source access or sanitized extracts. If a dependency
+is missing, pause that part and ask the main AI for the specific fact or
+scope change. Reconcile new impacts across assignments before acceptance.
+
+Reuse a worker only for the same role and scope with compatible context.
+Send version changes and invalidate affected evidence. Start fresh for
+unrelated work, changed roles or a reviewer exposed to excluded material.
+If isolation is unsupported or uncertain, prefer a separate clean session
+or work directly. Only inherit history for a specific technical dependency
+that cannot be supplied separately, when permitted and safe. Record the
+reason and limits in the existing handoff. Convenience is insufficient.
+Never use this exception for blind analysis. If isolation cannot be established,
+disclose the gap and keep required independent discovery pending.
+
+### What to send
+
+Cover seven facts in the assignment itself or its scoped packet. A compact
+message suffices. No additional template, file or agent is required.
+
+1. Objective: task, attempt, role, owner and expected output.
+2. Business context: relevant request or symptom, expected behavior and decisions.
+3. Scope: pinned baseline, readable sources, owned write paths or read-only.
+4. Constraints: permitted actions, environment, prohibitions and stop conditions.
+5. Contract: versioned inputs, dependencies, caller expectations and invariants.
+6. Completion: observable criteria and checks for this role, including self-check.
+7. Evidence: current artifacts, expected vs observed results, sources and gaps.
+
+Explorers return traces and competing explanations. Implementers receive
+the agreed boundary and preservation checks. Patch reviewers receive the
+requirements, baseline, actual diff and check evidence. They must verify
+claims themselves. For blind bug analysis withhold proposed causes and fixes
+and ask for discriminating observations. Direct work uses the same essentials
+without fake worker identities or extra JSON state.
 
 For initial feature scope review, the assignment criteria describe the **review
 output**. Require independently derived outcomes, supporting source or contract

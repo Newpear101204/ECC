@@ -74,6 +74,21 @@ test('discovery does not execute package scripts, custom tests or empty projects
   assert.equal(capture(root, 'invalid', 'node', 'bad.cjs').status, 2);
 });
 
+test('separate legacy Python packages without executing setup or hiding config-only suites', (t) => {
+  const { root, write, doctor } = fixture(t);
+  write('one/setup.py', "raise RuntimeError('never run setup')\nsetuptools.setup(name='one')");
+  write('two/setup.cfg', '[metadata]\nname = demo\n[options]\npackages = find:\n');
+  write('three/setup.cfg', '[flake8]\nmax-line-length = 88\n');
+  write('tests/setup.py', 'def setup():\n    pass');
+  for (const dir of ['one', 'two', 'three', 'tests']) write(dir + '/test_case.py', '');
+  const inventory = doctor();
+  assert.deepEqual(inventory.packages, ['one', 'two']);
+  assert.deepEqual(inventory.tests, ['tests/test_case.py', 'three/test_case.py']);
+  const child = doctor(path.join(root, 'one'));
+  assert.deepEqual(child.tests, ['test_case.py']);
+  assert.ok(child.files.includes('setup.py'));
+});
+
 test('new repo, independent worktree, regression and dependency drift', (t) => {
   const { base, root, write, doctor, git, capture, run, commit } = fixture(t);
   const file = 'test/unit.test.cjs';

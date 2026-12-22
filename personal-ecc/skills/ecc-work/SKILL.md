@@ -62,17 +62,27 @@ and execution limits still apply. No project setup or authority is implied.
 
 ## Coordinate the current phase
 
-Use the lightest sufficient mode. For isolated edits use the compact record
-in `feature-task-file.md` and a focused check unless project rules require
-more. Reassess on shared consumers, data boundaries or changed capacity.
+Choose for correctness, preservation and evidence first. Optimize tokens
+only among equally reliable options. For isolated edits use the compact
+record in `feature-task-file.md` and a focused observable check unless project
+rules require more. Reassess on shared consumers, data boundaries or changed capacity.
 For substantial phases use the assessment and reporting rules in
 `phase-coordination.md`. Refill eligible slots when useful and permitted.
 
-Before any delegation, read the assignment and worker self-check sections of
-`phase-coordination.md`. Give each worker task-specific criteria, constraints,
-expected evidence, allowed actions and that self-check procedure. For initial
-scope review use the review duties there and withhold the planner's draft.
-For eligible parallel work follow its managed section and
+Delegate for distinct expertise, independent scrutiny or useful parallel work.
+Default every subagent to a fresh context. Before dispatch apply the
+[shared assignment and self-check rules](../../references/phase-coordination.md#fresh-context-for-every-subagent)
+through the end of that reference. Provide the seven task-specific facts
+and explicitly require the worker self-check. Reuse unchanged references
+within the same session. Summarize large tool output only after checking for
+errors, skipped cases, changed inputs and unexpected effects.
+
+For material initial scope review require a fresh session without planning
+history. Exclude the draft and draft-bearing task
+file. Request independently derived outcomes, consumers, failure cases and
+unknowns. Record the first findings and reconcile per `feature-verification.md`.
+If isolation failed, use its fresh-review or disclosed fallback procedure.
+For eligible parallel work follow the managed section of `phase-coordination.md` and
 `skills/team-agent-orchestration/SKILL.md` from the shared root.
 The main AI owns the run, packets, dispatch, collection, independent decisions
 and serialized integration. Preserve the absolute run path and portable
@@ -95,8 +105,12 @@ integration distinct. No detached work or fabricated progress.
   those tests and continue safe checks.
 - Compare the actual diff with the impact assessment. Extend consumer analysis
   and regression checks for newly affected paths. Review actual artifacts and
-  evidence for the current revision. Correct in-scope gaps and refresh affected
-  checks and reviews. Never infer success from exit status or worker confidence.
+  evidence for the current revision. When an input changes, identify which
+  checks, detection claims and independent reviews expired. Refresh those
+  on the integrated change. For detection compare the same discriminating
+  assertion on faulty and current behavior under comparable conditions when
+  authorized. Keep missing proof pending. Never infer success from exit
+  status or worker confidence.
 - On failed checks, review findings or interrupted feature recovery, use
   [bounded recovery](references/recovery.md) and the current task record.
   Triage before editing, act only within authority and recheck affected outcomes.

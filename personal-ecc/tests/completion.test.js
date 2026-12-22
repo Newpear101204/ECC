@@ -67,6 +67,12 @@ test('CLI is read-only and distinguishes missing file, gap and recorded pass', t
   assert.equal(ok.status, 0);
   assert.match(ok.stdout, /structure only/i);
   assert.equal(fs.readFileSync(file, 'utf8'), record);
+  const paused = record + '\n## ECC recovery (paused)\n- OLD | rev-2 | open:1 | regression';
+  fs.writeFileSync(file, paused);
+  const hold = run('rev-2', 'OLD', 'NEW');
+  assert.equal(hold.status, 1);
+  assert.match(hold.stdout, /invalid recovery history/i);
+  assert.equal(fs.readFileSync(file, 'utf8'), paused);
 });
 
 test('all blind cases exclude rubrics and include prerequisites', () => {

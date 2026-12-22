@@ -171,3 +171,33 @@ test('legacy prose and code examples impose no new recovery log', () => {
       .length,
   );
 });
+
+test('misplaced recovery records block both handoff and a new repair', () => {
+  const done = log(ready, attempt, changed, verified);
+  for (const text of [
+    log(ready, attempt).replace('## ECC recovery', '## ECC recovery (paused)'),
+    log().replace('## ECC recovery', '### ecc Recovery'),
+    log().replace('## ECC recovery', '## Progress'),
+    done + '\n## Notes\n' + attempt,
+    done + '\n## ECC recovery (pending)',
+    start + '\n' + done,
+    log(ready) + '\n## Next\n' + attempt,
+    '## Progress\n' + attempt,
+  ]) {
+    const doc = record(text);
+    assert.ok(check(doc, 'v2', ['AC1', 'R1']).length, text);
+    assert.throws(() => next(doc, 'AC1', 'v1', true), undefined, text);
+  }
+});
+
+test('non-recovery Markdown stays usable alongside a completed repair', () => {
+  assert.equal(decide(log() + '\n## Notes\n' + ready), 'investigate');
+  const notes = ['## Notes', '- code | owner | test | ok', '- Design notes | main AI | ready',
+    '- AC1 | v3 | ready | implementation queued',
+    '- UI | v1 | ready | implementation queued', '- UI | v1 | ready',
+    'Mention ECC recovery here.',
+    '```md', '## ECC recovery (paused)', attempt, '```'].join('\n');
+  for (const doc of [notes, log(ready, attempt, changed, verified) + '\n' + notes]) {
+    assert.deepEqual(check(record(doc).replaceAll('\n', '\r\n'), 'v2', ['AC1', 'R1']), []);
+  }
+});

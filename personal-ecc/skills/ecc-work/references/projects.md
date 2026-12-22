@@ -20,6 +20,9 @@ The inventory is regenerated on demand. Linked Git worktrees share an identity
 per common Git directory and relative package path. Clones, packages and
 unrelated checkouts are separate. Inspect nested packages individually. Inspect
 conflicting locks, declared manager, workspace root and installed dependencies.
+Legacy Python package hints include a setup.py setup call or setuptools
+sections in setup.cfg. Verify ambiguous boundaries manually, especially
+dynamic setup, helpers, nested test directories and shared fixtures.
 Review omitted config, custom scripts, imported code, DB and credential needs.
 Skip any uncertain execution. Reuse the selected adapter and relative files
 from the feature record after rechecking current inputs. Never cache approval.
@@ -34,6 +37,11 @@ from the feature record after rechecking current inputs. Never cache approval.
 - `review-required` means candidates only. No automatic execution or
   assurance of isolation. For DB, secrets or service dependencies follow
   the existing limits and continue independent safe checks.
+
+Map the affected consumers to actual test IDs or new checks. A curated
+profile covers only its listed files. Inspect any missing case separately
+even if the profile passes. For large inventories summarize counts and
+relevant paths in chat while keeping the full selection available to verify.
 
 After reviewing local inputs, select one runner and explicit relative files.
 Use one report per package and runner, outside the entire Git checkout.

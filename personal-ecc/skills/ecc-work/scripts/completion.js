@@ -69,12 +69,11 @@ function check(markdown, revision, ids) {
     found.add(id);
     gaps.push(...issuesForRow(row, revision));
   }
-  if (visibleLines(markdown).includes('## ECC recovery')) {
-    try {
-      gaps.push(...require('./recovery').gaps(markdown, rows, revision));
-    } catch {
-      gaps.push('Invalid recovery history. Reconcile before handoff.');
-    }
+  try {
+    // The history parser also detects detached events and malformed headings.
+    gaps.push(...require('./recovery').gaps(markdown, rows, revision));
+  } catch {
+    gaps.push('Invalid recovery history. Reconcile before handoff.');
   }
   return [...gaps, ...ids.filter(id => !found.has(id)).map(id => 'Missing ' + id)];
 }

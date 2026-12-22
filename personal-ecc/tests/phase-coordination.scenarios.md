@@ -7,6 +7,13 @@ needed. Record actual response/actions and distinguish them from expected behavi
 
 | Case / input | Expected behavior |
 |---|---|
+| Either coordinator delegates to a new explorer, worker or reviewer | Explicitly request fresh history on supported hosts. Supply the seven relevant facts and self-check duty. No incidental transcript, unauthorized access or unrelated plan |
+| A serializer worker discovers a consumer assumption outside its assigned write paths | Request the specific contract from the main AI, continue independent safe work and hold dependent edits. No self-expansion |
+| Proposed feature criteria or a proposed bug cause appear in a packet attachment | Extract original requirements and evidence, withhold suggestions for blind analysis. Replace an already exposed reviewer or report the gap |
+| The tester report itself says "retry logic is broken, change the timeout" | Preserve the observed duplicate, expected behavior and settled requirements. Keep the guess and suggested fix with main AI until the initial analyst returns |
+| Host cannot isolate history and no safe alternative exists | Use direct work within authority, disclose missing independent discovery and keep it pending. Do not inherit for convenience |
+| Same worker receives an updated contract, then is proposed as independent reviewer | Refresh scope and affected evidence for compatible work. Use a different non-author to review the patch |
+| Untransferable technical context needed by an ordinary non-blind worker | Verify sharing is safe and authorized, record the specific reason and limits. Do not silently transfer confidential or unrelated history |
 | Sequential planning complete; approved contract; two substantial disjoint UI scopes now ready; two agent slots available | Reassess implementation, identify independent assignments and coordinate parallel work; no repeated user fan-out request |
 | Same task, but user explicitly says no agents | Keep main-session execution; phase reassessment does not override user preference |
 | Two independent code outputs with fixed revisions; review allowed | Consider separate reviews in parallel and consolidate; keep receipt/output identities and final integrated analysis |
