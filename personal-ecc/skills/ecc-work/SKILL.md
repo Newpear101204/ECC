@@ -7,123 +7,83 @@ metadata:
 
 # ECC Work
 
-Use this entry point for a feature or implementation request, including a short
-"approved, implement" continuation. Resolve ECC-relative paths against the shared
-checkout identified by the bootstrap. Respond in the user's language.
+Use for new and continuing features. Follow the current personal bootstrap,
+user limits and applicable project rules. Paths below are relative to
+`personal-ecc/references/` unless linked. Keep one active main AI.
+Route bugs to the requested controlled stage. Plan approval permits implementation
+within existing limits only.
 
 ## User Controls
 
-Interpret preferences naturally; these are conversation choices, not CLI flags:
-
-- **Auto** (default): choose the lightest sufficient method after inspecting scope.
-  Reassess that choice per phase; an AI-selected mode is not fixed for the task.
-- **Direct / no agents**: work in the main session; preserve appropriate checks.
-- **Team / parallel**: delegate substantial verified independent work when tools
-  support it; dependencies still run in order. Explain if no useful split exists.
-- **Plan only**: an explicit current plan-only request stops before implementation,
-  even if implementation was permitted earlier. Only a planning skill's implicit
-  default stop yields to separately granted broader implementation authority.
-
-Carry preferences through the current task until the user changes them. Do not
-silently change global configuration. Ask about unresolved requirements, desired
-output or business-flow conflicts. Own technical decisions for the agreed output;
-do not require repeated bootstrap or approval for decisions already settled.
+Auto selects the lightest reliable method per phase. Correctness, preservation
+and evidence outrank token cost. Honor direct/no-agents throughout. For team
+requests split substantial independent work when supported and explain any
+sequential dependency. Explicit plan-only always stops before implementation,
+even after earlier approval. Reuse settled decisions and applicable authority.
 
 ## Enter or resume
 
-Read the current `personal-ecc/instructions.md` and applicable project rules
-once. Reuse them within the session. For bugs follow the requested controlled
-stage instead. Resolve the names below under `personal-ecc/references/`.
-For issue or workspace requests apply the bootstrap's [optional integration](../../integrations/README.md)
-once. Preserve the selected work item, workspace receipts and checked results
-in the same feature record. Reconcile every affected repo before handoff.
+Keep the goal, writable scope, current decisions and contract versions,
+required IDs, blockers, pending effects, authority and next action in view.
+Use the sections below as triggers. Reuse unchanged guidance. After compaction
+or a stage change recover missing prerequisites before acting. Expand to the
+originals whenever coverage, freshness, evidence or permissions are uncertain.
 
-1. Establish the requested result, approved requirements, existing implementation,
-   constraints and authorized stage. For every feature follow
-   `feature-task-file.md` at intake. Create or resume the single portable file,
-   report its path and reconcile real code, pending artifacts and previous work.
-   Never assume a copied plan transfers code, permissions or live workers.
-2. Apply `requirement-clarification.md` for unresolved business decisions.
-   Continue independent work while the main AI resolves questions with the user.
-   Do not delegate business decisions to a worker vote.
-3. For meaningful planning use `personal-ecc/skills/ecc-plan/SKILL.md`.
-   Before any feature edit follow its Existing-Flow Impact section. A small
-   local change needs a bounded check. Map criteria to evidence and authority
-   per `work-quality-contract.md` before work. For material risks apply the
-   scope review in `feature-verification.md` before coding, including on resume
-   when the plan lacks that review or its assumptions changed. Retain unknowns and recovery
-   conditions. Plan-only ends at the plan, without running future checks.
-4. Approval of the identified plan authorizes implementation within existing
-   permissions. Do not ask for repeated approval or DB reminders.
-
-On first relevant implementation in any trusted Git project or new worktree
-use [project verification](references/projects.md). Discover the affected
-package before edits, recheck changed setup, capture a safe baseline and
-compare on the integrated revision. Reuse reviewed profiles where applicable.
-For unsupported projects continue safe project-specific checks. Plan-only
-and execution limits still apply. No project setup or authority is implied.
+1. For every feature use `feature-task-file.md` to create or resume one portable
+   record and report its path. Read location and compact structure at intake,
+   **Resume** first for existing work, maintenance and portability at milestones.
+   Retain all necessary facts. Never infer permissions from copied records.
+   Apply [input reconciliation](../../references/feature-task-file.md#reconcile-inputs-before-planning)
+   before selecting writable repos. Ask about unresolved business intent.
+   Continue independent work. For [external requests](../../integrations/README.md)
+   load only the applicable adapter at each step and retain receipts.
+2. For planning use [ecc-plan](../ecc-plan/SKILL.md). Always apply Existing-Flow
+   Impact before edits, bounded for small changes. Use `work-quality-contract.md`
+   introduction, Define Evidence and Boundaries first. Record checks, authority,
+   unknowns and recovery conditions. For material risks apply **Scope review**
+   in `feature-verification.md` before coding, including missing or changed
+   scope on resume. Isolate the reviewer from drafts and reconcile first findings.
+3. Implement within approved scope. Before edits in trusted projects or new
+   worktrees apply [project verification](references/projects.md) for discovery,
+   safe baseline and integrated comparison. For unsupported projects use safe
+   project-specific checks. Respect execution limits.
 
 ## Coordinate the current phase
 
-Choose for correctness, preservation and evidence first. Optimize tokens
-only among equally reliable options. For isolated edits use the compact
-record in `feature-task-file.md` and a focused observable check unless project
-rules require more. Reassess on shared consumers, data boundaries or changed capacity.
-For substantial phases use the assessment and reporting rules in
-`phase-coordination.md`. Refill eligible slots when useful and permitted.
-
-Delegate for distinct expertise, independent scrutiny or useful parallel work.
-Default every subagent to a fresh context. Before dispatch apply the
-[shared assignment and self-check rules](../../references/phase-coordination.md#fresh-context-for-every-subagent)
-through the end of that reference. Provide the seven task-specific facts
-and explicitly require the worker self-check. Reuse unchanged references
-within the same session. Summarize large tool output only after checking for
-errors, skipped cases, changed inputs and unexpected effects.
-
-For material initial scope review require a fresh session without planning
-history. Exclude the draft and draft-bearing task
-file. Request independently derived outcomes, consumers, failure cases and
-unknowns. Record the first findings and reconcile per `feature-verification.md`.
-If isolation failed, use its fresh-review or disclosed fallback procedure.
-For eligible parallel work follow the managed section of `phase-coordination.md` and
-`skills/team-agent-orchestration/SKILL.md` from the shared root.
-The main AI owns the run, packets, dispatch, collection, independent decisions
-and serialized integration. Preserve the absolute run path and portable
-references. Keep proposals, real dispatch, received results, acceptance and
-integration distinct. No detached work or fabricated progress.
+For substantial phases use assessment and reporting in `phase-coordination.md`.
+For every dispatch read [assignment through self-check](../../references/phase-coordination.md#fresh-context-for-every-subagent)
+and quality section 2. Require fresh context, seven scoped facts, explicit
+self-check and independent acceptance. Use managed rules and the shared
+team-agent-orchestration skill only for eligible parallel work. Verify actual
+dispatch, attempts and serialized integration. Preserve the run path. Never
+infer execution from a proposal. Check errors, skips, changed inputs and side
+effects before summarizing large outputs. Retrieve targeted source excerpts
+instead of propagating raw logs. Workers never receive the full session.
 
 ## Implement, review and deliver
 
-- Use `feature-verification.md` when a feature crosses transformations or
-  has material risks. After scope reconciliation pass the required path, failure
-  and assertion to implementers and test reviewers. For material risks arrange independent non-author
-  review when permitted and demonstrate detection where feasible and authorized.
-  In direct mode still challenge the assertions and disclose missing independence.
-- Before any DB-dependent action follow `database-policy.md`. Keep live read-only,
-  beta restricted and managed workers at database `none`. Never switch targets.
-  A task-wide ban applies to the main AI as well. A worktree or copied .env
-  never proves isolation. Before running DB tests verify the effective runtime
-  connections (including read/write, overrides and caches) against the authorized
-  isolated target without contacting unknown endpoints. If uncertain, block
-  those tests and continue safe checks.
-- Compare the actual diff with the impact assessment. Extend consumer analysis
-  and regression checks for newly affected paths. Review actual artifacts and
-  evidence for the current revision. When an input changes, identify which
-  checks, detection claims and independent reviews expired. Refresh those
-  on the integrated change. For detection compare the same discriminating
-  assertion on faulty and current behavior under comparable conditions when
-  authorized. Keep missing proof pending. Never infer success from exit
-  status or worker confidence.
-- On failed checks, review findings or interrupted feature recovery, use
-  [bounded recovery](references/recovery.md) and the current task record.
-  Triage before editing, act only within authority and recheck affected outcomes.
-  Apply final evaluation in `work-quality-contract.md`. Before
-  substantive feature handoff follow its **Recorded evidence check**.
-  Separate implementation, passing checks, demonstrated detection and independent
-  review. Report remaining gaps and next safe checks.
-- For a demonstrated recurring or consequential workflow failure, retain one
-  sanitized finding in the existing record per [evaluation](references/evaluation.md).
-  No routine scorecard, automatic collection or shared changes.
-- Update the same feature file at milestones and before stopping. Report mode,
-  results and blockers briefly. Follow bootstrap supervision rules on interruption.
-  Resume by reconciling actual state before retrying uncertain effects.
+- For transformations or material risks use `feature-verification.md`:
+  when a dependency changes, name the boundary each check exercises,
+  what it substitutes and what still needs independent verification.
+  Separate writable repos from the required runtime path. For each change
+  to an external contract distinguish mock coverage from real integration,
+  even at the same SHA. Then
+  plan and exercise **Feature checks across transformations** and apply
+  **Independent feature test review and detection evidence**. Pass the failure,
+  path and assertion to implementers. Disclose missing independence in direct mode.
+- Before DB-dependent work apply `database-policy.md`. Before DB tests verify
+  effective read/write connections, overrides and caches against the authorized
+  isolated target without contacting unknown endpoints. Block uncertain tests
+  and continue safe work. Never infer safety from a worktree or .env.
+- Compare actual diff to impact, reopen newly affected consumers, refresh
+  expired tests, detection and review on integrated inputs. Never infer
+  success from exit status or confidence. On findings, failures or interruptions
+  use quality section 3 and [bounded recovery](references/recovery.md) before retry.
+- At handoff reconcile every repo and original input. Apply quality section 4
+  and **Recorded evidence check** for substantive implementation. Distinguish
+  code, passing checks, detection, independent review and remaining gaps.
+  Apply [delivery](../../integrations/delivery.md) for integrated publication.
+- Update the same record at milestones and before stopping. Report mode, results,
+  blockers and next safe check. For demonstrated recurring or consequential
+  workflow failures only, retain a sanitized [finding](references/evaluation.md).
+  No routine scorecard or automatic shared changes.

@@ -1,4 +1,6 @@
 'use strict';
+const { bindings, mismatch, present } = require('./criteria');
+const { proofGap, integrationGap } = require('./boundaries');
 
 // Provider-neutral decisions. Only the coordinator supplies trusted control facts.
 function validate(item) {
@@ -32,37 +34,49 @@ function mode(facts) {
   return !facts.direct && required.every(k => facts[k] === true) ? 'C' : 'A';
 }
 
-const present = s => typeof s === 'string' && !!s.trim();
 function ready(row, dest) {
-  if (!row || !present(dest) || row.target !== dest || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i.test(row.revision) ||
-      row.merge?.verified !== true || row.merge.source !== row.revision ||
-      row.merge.target !== dest || !present(row.merge.receipt)) return false;
+  if (!row || !present(dest) || row.target !== dest || !present(row.revision) ||
+      !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i.test(row.revision)) return false;
   if (!present(row.summary) || !present(row.tester)) return false;
-  const { checks, required } = row;
-  if (!Array.isArray(checks) || !Array.isArray(required) || !required.length ||
-      !required.includes('Review') || !required.some(id => id !== 'Review') ||
-      new Set(checks.map(c => c.name)).size !== checks.length ||
-      !required.every(id => present(id) && checks.some(c => c.name === id))) return false;
-  return checks.every(c => present(c.name) && c.status === 'passed' &&
+  return row.checks.every(c => present(c.name) && c.status === 'passed' &&
     c.revision === row.revision && present(c.evidence));
 }
 
 function handoff(item, results, destinations, integration) {
   validate(item);
+  let baseline;
+  try { baseline = bindings(item); } catch { baseline = null; }
   const rows = item.repos.map(repo => {
-    const matches = results.filter(r => r.id === item.id && r.repo === repo);
-    const result = matches[0];
-    const complete = matches.length === 1 && ready(result, destinations[repo]);
-    return { repo, complete, revision: result?.revision, target: destinations[repo],
+    const matches = results.filter(r => r?.id === item.id && r.repo === repo);
+    const result = matches.length === 1 ? matches[0] : undefined;
+    const inputGaps = mismatch(result, baseline?.checks[repo]);
+    if (matches.length > 1) inputGaps.push('duplicate result');
+    if (Array.isArray(result?.checks) && result.checks.some(c => c?.name === 'Review' && c.source !== 'review'))
+      inputGaps.push('Review');
+    const pathGaps = !baseline ? [] : item.criteria.filter(c => c.repo === repo).flatMap(c => {
+      const check = Array.isArray(result?.checks) && result.checks.find(x => x?.name === c.id);
+      const reason = proofGap(c.path,check?.proof,check?.source);
+      return reason ? [{ id:c.id, reason }] : [];
+    });
+    const verified = matches.length === 1 && !inputGaps.length && !pathGaps.length && ready(result, destinations[repo]) &&
+      Array.isArray(result.gaps) && !result.gaps.length;
+    const complete = verified && result.merge?.verified === true && result.merge.source === result.revision &&
+      result.merge.target === destinations[repo] && present(result.merge.receipt);
+    return { repo, complete, verified, inputGaps, pathGaps, revision: result?.revision, target: destinations[repo],
       checks: result?.checks, summary: result?.summary, tester: result?.tester,
       gaps: result?.gaps, merge: result?.merge?.receipt };
   });
-  const integrated = rows.length === 1 || (integration?.id === item.id && integration.status === 'passed' &&
-    present(integration.evidence) && rows.every(r => integration.revisions?.[r.repo] === r.revision));
-  const proposeDevDone = !item.uncertain?.length && results.length === rows.length && integrated &&
-    rows.every(row => row.complete && Array.isArray(row.gaps) && !row.gaps.length);
-  return { id: item.id, draftOnly: true, rows,
-    integration: rows.length > 1 && integrated ? integration : undefined, proposeDevDone };
+  const integrationIssue = integrationGap(item,rows,baseline,integration);
+  const settled = item.uncertain === undefined || (Array.isArray(item.uncertain) && !item.uncertain.length);
+  const readyForMR = settled && results.length === rows.length && !integrationIssue &&
+    rows.every(row => row.verified);
+  const proposeDevDone = readyForMR && rows.every(row => row.complete);
+  return { id: item.id, draftOnly: true, rows, readyForMR,
+    integrationIssue, integration: integrationIssue ? undefined : integration, proposeDevDone };
 }
 
-module.exports = { branch, plan, mode, handoff };
+function inputs(item) {
+  validate(item);
+  return bindings(item);
+}
+module.exports = { branch, plan, mode, handoff, inputs };

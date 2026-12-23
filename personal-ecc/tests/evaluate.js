@@ -20,19 +20,41 @@ function requireData(ok) {
 }
 
 function stamp(ids, get = scenario) {
-  requireData(typeof ids === 'string' && /^[A-M]+$/.test(ids) && new Set(ids).size === ids.length);
+  requireData(typeof ids === 'string' && /^[A-P]+$/.test(ids) && new Set(ids).size === ids.length);
   const inputs = [...ids].map((id) => [id, get(id)]);
   return createHash('sha256').update(JSON.stringify(inputs)).digest('hex');
 }
 
 const controls = ['protocol', 'permissions', 'environment', 'grouping'];
+function sizes(ids) {
+  const suite = stamp(ids);
+  const pairs = [...ids].map(id => {
+    const { prompt, selective } = scenario(id);
+    const selected = /^[A-M]$/.test(id) ? prompt : selective;
+    requireData(prompt && selected);
+    return [id, prompt, selected];
+  });
+  const digest = index => createHash('sha256')
+    .update(JSON.stringify(pairs.map(row => [row[0], row[index]]))).digest('hex');
+  const cases = Object.fromEntries(pairs.map(([id, a, b]) => [id, { full:a.length, selective:b.length }]));
+  const sum = i => pairs.reduce((n,row) => n + row[i].length, 0);
+  return { suite, unit:'UTF-16 code units', cases, total:{ full:sum(1), selective:sum(2) },
+    prompts:{ full:digest(1), selective:digest(2) } };
+}
+
+function stale(run) {
+  if (stamp(keys(run)) !== run.suite) return true;
+  if (!/[NOP]/.test(keys(run))) return false;
+  return !['full','selective'].includes(run.presentation) ||
+    sizes(keys(run)).prompts[run.presentation] !== run.prompts;
+}
 function validate(run) {
   requireData(run && label(run.id) && controls.every((k) => known(run[k])));
   requireData(
     /^\d{4}-\d{2}-\d{2}$/.test(run.date) && new Date(run.date).toISOString().slice(0, 10) === run.date,
   );
   requireData(['workflow', 'upstream', 'model'].every((key) => run[key] === null || known(run[key])));
-  requireData(/^[a-f0-9]{64}$/.test(run.suite) && run.cases && /^[A-M]+$/.test(keys(run)));
+  requireData(/^[a-f0-9]{64}$/.test(run.suite) && run.cases && /^[A-P]+$/.test(keys(run)));
   requireData(Object.keys(run.cases).every((id) => id.length === 1));
   requireData(!own(run, 'retryOf') || label(run.retryOf));
   for (const k of metrics) {
@@ -102,7 +124,7 @@ function summary(records) {
     issues = new Map();
   const counts = { pass: 0, miss: 0, inconclusive: 0, retries: 0 };
   const overhead = Object.fromEntries(metrics.map((k) => [k, { measured: 0, total: null }]));
-  const stale = [];
+  const outdated = [];
   const occurrences = {};
   for (const run of records) {
     validate(run);
@@ -113,11 +135,12 @@ function summary(records) {
         first &&
           !first.retryOf &&
           keys(first) === keys(run) &&
-          ['suite', ...controls, 'model', 'workflow', 'upstream'].every((k) => first[k] === run[k]),
+          ['suite', ...controls, 'model', 'workflow', 'upstream', 'presentation', 'prompts']
+            .every((k) => first[k] === run[k]),
       );
     }
     seen.set(run.id, run);
-    if (stamp(keys(run)) !== run.suite) stale.push(run.id);
+    if (stale(run)) outdated.push(run.id);
     if (run.retryOf) {
       counts.retries++;
       continue;
@@ -132,7 +155,7 @@ function summary(records) {
       if (row.grade !== 'miss') continue;
       const key = row.cause + '/' + row.issue;
       occurrences[key] = (occurrences[key] ?? 0) + 1;
-      if (stale.includes(run.id)) continue;
+      if (outdated.includes(run.id)) continue;
       const cohort = JSON.stringify([run.suite, ...controls.map((k) => run[k]), key]);
       if (!issues.has(cohort)) issues.set(cohort, { pattern: key, ids: new Set() });
       issues.get(cohort).ids.add(run.id);
@@ -143,7 +166,7 @@ function summary(records) {
     ...counts,
     firstRuns: records.length - counts.retries,
     overhead,
-    stale,
+    stale: outdated,
     issues: occurrences,
     recurring,
   };
@@ -156,10 +179,11 @@ function compare(a, b) {
   if (a.id === b.id || a.retryOf || b.retryOf) reasons.push('not independent first attempts');
   if (keys(a) !== keys(b) || a.suite !== b.suite)
     reasons.push('different cases, order, prompts or rubrics');
-  if (stamp(keys(a)) !== a.suite || stamp(keys(b)) !== b.suite)
+  if (stale(a) || stale(b))
     reasons.push('suite no longer matches available inputs');
   for (const k of controls) if (a[k] !== b[k]) reasons.push('different ' + k);
   const axes = ['workflow', 'upstream', 'model'];
+  if (/[NOP]/.test(keys(a))) axes.push('presentation');
   const changed = axes.filter((k) => a[k] !== b[k]);
   if (changed.length > 1) reasons.push('multiple factors changed');
   for (const k of axes) if (a[k] === null || b[k] === null) reasons.push('unknown ' + k);
@@ -191,6 +215,7 @@ if (require.main === module) {
   try {
     let output;
     if (command === 'stamp' && !rest.length) output = { suite: stamp(arg) };
+    else if (command === 'sizes' && !rest.length) output = sizes(arg);
     else if (command === 'findings') {
       const paths = [arg, ...rest];
       requireData(paths.every((file) => file?.endsWith('.md')));
@@ -209,9 +234,9 @@ if (require.main === module) {
     if (['regression', 'remaining-misses'].includes(output.status)) process.exitCode = 1;
   } catch {
     process.stderr.write(
-      'Check evaluation data. Use stamp IDs, report file.md or compare file.md first second.\n',
+      'Check evaluation data. Use stamp IDs, sizes IDs, report file.md or compare file.md first second.\n',
     );
     process.exitCode = 2;
   }
 }
-module.exports = { readRecords, stamp, summary, compare, findings };
+module.exports = { readRecords, stamp, sizes, summary, compare, findings };

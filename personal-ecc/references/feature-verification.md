@@ -52,6 +52,29 @@ direct work. Keep the following details in the existing criterion rows or short
 prose. One check may cover several risks. For a local change with no relevant
 boundary, a focused assertion on the observable result can suffice.
 
+**F5.** Before writing tests, derive the smallest required path from the
+approved outcome and risk with the scope reviewer when applicable. Keep it
+in the same criterion. Separate write ownership from dependencies. Reconcile
+actual components in order, replacements, final assertion, environment and
+run receipt for each observation. Inspect the real setup for intercepts,
+caches, fakes or disconnected runs before trusting a reported pass. A label
+or digest cannot verify truth. Never concatenate isolated runs to claim a
+single interaction. Keep narrower proof and block only the unsupported
+claim and dependent delivery. Do not weaken criteria to match available access.
+
+| Claim | Sufficient path example | Insufficient alone |
+|---|---|---|
+| Render supplied receipt | UI renders fixture exactly | Fixture existence |
+| BE v3 preserves code through UI | Actual approved API v3 response through FE to displayed code | Intercepted browser route |
+| Stored payload reaches sender | Writer, matching isolated MySQL, fresh reader, sender arguments | Cached model or write success |
+| Scheduled effect | Queue, worker, observed handler result | Enqueue receipt |
+| Export compatibility | Generated artifact read by intended consumer | Export button or request |
+
+After a dependency change recheck its affected path, versions and review.
+When live integration is outside the agreed claim, identify it as unverified
+without imposing extra infrastructure. Accept authorized peer evidence only
+after inspecting its provenance and matching the actual required path.
+
 1. **Trace before choosing tests.** Follow representative inputs through actual
    writers, transformations, storage or transport, readers and downstream consumers
    to the affected observable result. Include delayed work and old stored inputs

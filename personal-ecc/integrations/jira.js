@@ -82,7 +82,40 @@ async function readIssue(site, input, get) {
   };
 }
 
-async function main(input) {
+// Bound text entering one tool response. A cursor is tied to the full visible snapshot.
+function windowFor(issue, cursor) {
+  const { description, comments, attachments = [], related = [], ...meta } = issue;
+  const version = require('node:crypto').createHash('sha256').update(JSON.stringify(issue)).digest('hex');
+  const rows = [{ id: 'description', updated: issue.source.updated, text: description ?? '' },
+    ...comments, ...attachments.map(a => ({ kind: 'attachment', id: a.id, read: false, text: a.name })),
+    ...related.map(text => ({ kind: 'related', text }))];
+  const match = cursor === undefined ? [null, version, '0', '0'] :
+    /^([a-f0-9]{64})[.](\d+)[.](\d+)$/.exec(cursor);
+  if (!match || match[1] !== version) throw Error('Restart changed intake');
+  let index = Number(match[2]), offset = Number(match[3]), left = 6000;
+  if (!rows[index] || offset > rows[index].text.length) throw Error('Invalid offset');
+  const page = { ...(cursor ? { id: issue.id, source: issue.source, gaps: issue.gaps } : meta),
+    version, parts: [] };
+  const parts = page.parts;
+  const fits = part => JSON.stringify({ ...page, parts: [...parts, part] }).length <= 11800;
+  while (index < rows.length && left > 0 && parts.length < 25) {
+    const { text, ...origin } = rows[index];
+    if (typeof text !== 'string') throw Error('Unreadable Jira field');
+    let chunk = text.slice(offset, offset + left);
+    if (!fits({ ...origin, offset, text: chunk }) && parts.length) break;
+    while (!fits({ ...origin, offset, text: chunk })) {
+      if (chunk.length < 2) throw Error('Oversized Jira metadata');
+      chunk = chunk.slice(0, Math.floor(chunk.length / 2));
+    }
+    parts.push({ ...origin, offset, text: chunk });
+    left -= chunk.length;
+    offset += chunk.length;
+    if (offset === text.length) { index++; offset = 0; }
+  }
+  return { ...page, next: index < rows.length ? [version,index,offset].join('.') : null };
+}
+
+async function main(input, cursor) {
   const site = process.env.JIRA_URL;
   const get = reader(site, process.env.JIRA_PERSONAL_TOKEN);
   if (input === '--check') {
@@ -92,12 +125,12 @@ async function main(input) {
     return;
   }
   const data = await readIssue(site, input, get);
-  console.log(JSON.stringify(data));
+  console.log(JSON.stringify(windowFor(data, cursor)));
   if (data.gaps.length) process.exitCode = 2;
 }
 
-if (require.main === module) main(process.argv[2]).catch(() => {
+if (require.main === module) main(process.argv[2], process.argv[3]).catch(() => {
   console.error('Unable to verify Jira input, authentication or response. No redirect followed.');
   process.exitCode = 2;
 });
-module.exports = { issueKey, readIssue, reader };
+module.exports = { issueKey, readIssue, reader, windowFor };

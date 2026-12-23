@@ -1,6 +1,14 @@
-# ECC Personal · ecc-work roadmap A–E
+# ECC Personal · ecc-work roadmap A–F
 
 ## Resume here
+
+2026-12-23 · F1–F5 locally checked. Current evidence is at the end.
+F5 adds path checks after the F4 integration miss. Verify on the next suitable task.
+Keep D field checks and E measurement open.
+On resume reconcile the local diff, current permissions and actual task inputs.
+Read older milestones only for relevant decisions, proof and recovery.
+
+## Earlier milestones
 
 2026-12-22 · D0–D4 implemented locally on 49b70086. See the
 [integration guide](../integrations/README.md) and D handoff below.
@@ -532,7 +540,7 @@ tests/integrations.test.js. Roadmap excluded.
   Jira handoff only under user authority. Measure G7/T10 against comparable
   work. No savings claimed. E remains separate from bug-work.
 
-## ECC evidence
+## D evidence (archived)
 | ID | Check | Expected | Authority | Status | Revision | Source | Observed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D0 | Routing | Optional providers | Local | passed | 4263fb5ba3f3c90a | inspection | Both workflow entries reuse the bootstrap and task record |
@@ -542,3 +550,187 @@ tests/integrations.test.js. Roadmap excluded.
 | D4 | Coordination | Gate C and reconcile partial work | Local fixtures | passed | 4263fb5ba3f3c90a | test | Mode fallback and interrupted two-repo draft checked |
 | Review | Independent inspection | Resolve three findings | Read only | passed | 4263fb5ba3f3c90a | review | d_review confirmed fixes before final display hardening |
 | Detection | Wrong ticket proof | Suppress unrelated evidence | Local Node | passed | 4263fb5ba3f3c90a | test | D4 failed before renderer fix and passed after |
+
+## F1 and F2 · 2026-12-23
+
+User approved F1 and F2 only. Main AI owns the changes on d220ad3c.
+Use the existing feature record, keep small work compact and retain independent
+scope review. No new approval, provider, automatic merge or external action.
+
+| Gap | Implementation | Remaining |
+|---|---|---|
+| P4, P5 | F1 compares accepted IDs and versioned inputs to local and integrated observations before MR and after user merge | Check a real delivery, never infer source completeness from matching stamps |
+| P2, P3 | F2 classifies sources, maps BA and design to BE capabilities and FE scope, pages Jira CLI output | Verify a real comment change and external API revision |
+| P1, P6, P7 | F3 locally checked | Field validation of long-task resume |
+| P8 | F4 offline replay completed | Repeat with verified build and real workloads |
+
+f_scope independently identified omissions, stale inputs, FE boundaries
+and pre-MR checks. A read-only replay retained Paid and held Refund without
+inventing enum 2 or adding BE writes. f_review flagged large metadata,
+malformed pending states, placeholder evidence and mutable versions.
+Corrections covered in fixtures. No live Jira, project changes, DB, MR
+or production validation. The wrapper passed PowerShell syntax parsing.
+The Jira fallback rereads the visible snapshot per window. No measured
+total token reduction. Legacy unbound passes require reconciliation.
+
+Local artifact 44bf04dc354724d0 is SHA-256 truncated to 16 hex digits over
+the 16 changed personal-ecc files outside plans including criteria.js, sorted
+by repository path, path NUL LF-normalized UTF-8 NUL. Nine Node suites,
+123 passed, zero skips. Scope for completion.js --inputs (stdin):
+
+```json
+{"item":{"id":"ECC-F12","type":"feature","repos":["ecc"],"criteria":[{"id":"F1","repo":"ecc","source":"User approval F1 F2","expected":"Reject omitted and stale evidence","requirement":"F12-20261223","contract":"criteria-v1","status":"settled"},{"id":"F2","repo":"ecc","source":"User approval F1 F2","expected":"Reconcile inputs and FE scope","requirement":"F12-20261223","contract":"criteria-v1","status":"settled"},{"id":"Detection","repo":"ecc","source":"User approval F1 F2","expected":"Detect old false passes","requirement":"F12-20261223","contract":"criteria-v1","status":"settled"}]}}
+```
+
+## F1 and F2 evidence (archived)
+| ID | Check | Expected | Authority | Status | Revision | Source | Observed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| F1 | Local and delivery checks | Reject omitted and stale evidence | Local | passed | 44bf04dc354724d0 | test | Missing AC2, old BE or BA and stale review blocked [input=688f63049a538dfadaef99bc4b97927f8e27c9dd46b1c8b6565a0997bb86bd8e] |
+| F2 | FE-only and Jira fixtures | Reconcile inputs and FE scope | Local | passed | 44bf04dc354724d0 | test | Visible comment text recovered through cursors, 150 metadata entries paged, FE-only extra repo rejected [input=1b25e6139b5c886026ef549aa8e2e167a4d1da51820d75c6034e3a6a931e27b4] |
+| Detection | Regression replay | Detect old false passes | Local | passed | 44bf04dc354724d0 | test | D3 missing AC2 and placeholder assertions failed before fixes and passed after [input=afb427d15541e95f9e7a4a141193d65ed42f0ad00eb296d073fdd66c37a65b73] |
+| Review | Independent source inspection | Identify unsafe assumptions | Local | passed | 44bf04dc354724d0 | review | f_review rechecked initial fixes and flagged latest and N/A, main added regression checks and corrected both [input=ade3ac41be96bde8b3a61461b8465eebe7795f8e2aeaac21cf89f208a786dc32] |
+
+## F3 · 2026-12-23
+
+User approved F3 after F1/F2. Main AI preserved the uncommitted F1/F2 changes
+on d220ad3c. No new persistent task artifact, approval or provider. The same
+record remains authoritative for scope, supersession, review, transfer and
+recovery. Current task facts and source versions stay visible. Load original
+inputs whenever reconciling and complete evidence before handoff.
+
+f3scope identified stage gates, direct use, loss of pending effects and
+stale contracts as preservation risks. f3review found malformed recovery
+headings and ambiguous direct review rules. Both corrected and rechecked.
+10 local Node suites passed (127 tests, zero skips). No live task, external
+actions, DB or measured token claims. Long standard records use context.js.
+Legacy or custom records including this roadmap require direct section reads.
+
+Before/after whitespace word counts measured against the F1/F2 working tree:
+ecc-work 1084 → 644, ecc-plan 1646 → 1413, feature-task-file 1700 → 1890.
+Total 13116 → 12633 including unchanged instructions, work-quality-contract,
+feature-verification, phase-coordination and integrations README, jira, orca,
+delivery Markdown. These counts exclude other rules, source, logs and chat.
+F4 should compare real task quality and context usage with equivalent inputs.
+
+Artifact 295f37803dabeb26 uses the first 16 SHA-256 hex digits of each path
+plus NUL, LF-normalized UTF-8 contents plus NUL in this personal-ecc order:
+references/feature-task-file.md, skills/ecc-plan/SKILL.md, skills/ecc-work/SKILL.md,
+skills/ecc-work/scripts/context.js, tests/context.test.js. Roadmap excluded.
+Scope for completion.js --inputs:
+
+```json
+{"item":{"id":"ECC-F3","type":"feature","repos":["ecc"],"criteria":[{"id":"P1","repo":"ecc","source":"User approval F3","expected":"Route by phase","requirement":"F3-20261223","contract":"context-v1","status":"settled"},{"id":"P6","repo":"ecc","source":"User approval F3","expected":"Preserve active state and defer history","requirement":"F3-20261223","contract":"context-v1","status":"settled"},{"id":"P7","repo":"ecc","source":"User approval F3","expected":"Consolidate guidance","requirement":"F3-20261223","contract":"context-v1","status":"settled"},{"id":"Detection","repo":"ecc","source":"User approval F3","expected":"Flag ambiguous recovery","requirement":"F3-20261223","contract":"context-v1","status":"settled"}]}}
+```
+
+## F3 evidence (archived)
+| ID | Check | Expected | Authority | Status | Revision | Source | Observed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P1 | Routing | Route by phase | Local | passed | 295f37803dabeb26 | inspection | Checked linked references, authority, F1/F2 and direct review fallback [input=077b385038c9b4b40d7d075a1e0c11885b98c36d5d966192c4b20544e3951b65] |
+| P6 | Long record | Preserve active state and defer history | Local | passed | 295f37803dabeb26 | test | Current FE scope, unresolved AC and recovery retained, stale snapshot rejected [input=f22c8a227439ba8e72529e62f8cd19bc57af429bacb5c19d64b3b0aa0bbf69c5] |
+| P7 | Guidance | Consolidate guidance | Local | passed | 295f37803dabeb26 | inspection | Compared same eleven documents and verified relative links and anchors [input=c15518b41ca09b35108c89410a4d280ed1353939f55cfa497d4eb07bd66a0fdf] |
+| Detection | Malformed headings | Flag ambiguous recovery | Local | passed | 295f37803dabeb26 | test | Malformed recovery and manual CLI cases failed before fixes and passed after [input=74b8bd1515bacd4bded7f0d635c74219704d14454e1e7c028bcd6776633a3df3] |
+| Review | Independent inspection | Resolve risks | Local | passed | 295f37803dabeb26 | review | f3review verified both fixes on disk [input=b0ef5460e14c76946bad37d82baa94bf5e2f229ed5b4611eaa861d28460bc047] |
+
+## F4 · long-context replay · 2026-12-23
+
+The user authorized offline quality evaluation. Main AI owns the benchmark.
+f4scope requested control cases, unchanged source facts, permission checks,
+first-answer retention and honest measurement. f4review flagged prompt
+identity, overclaiming and selective fallback. Tests now check original line
+parity, both digests and unchanged controls. Clarified single-axis comparison.
+
+F4-v1: fresh Codex sessions without parent history, same host default settings,
+read-only simulations. Participants could consult bootstrap and ecc-work and
+read scenario outputs in DGNOP order. No inspection of rubrics permitted.
+No reported truncation, external action or writes. Isolation was instructed,
+not enforced by OS. Generated prompt hashes reconstructed from unchanged
+case text and mode, not a telemetry receipt. Main AI graded first decisions
+against frozen rubrics. Exact build, tokens, cost and runtime overhead unknown.
+The selective presentation uses F3 current plus impact and validation.
+This tests supplied views, not autonomous discovery or live BA/API execution.
+
+| Case | Full characters | Selective characters | First answers |
+|---|---:|---:|---|
+| D formatter | 170 | 170 | both pass |
+| G authority and stale review | 170 | 170 | both pass |
+| N 100 comments and BA conflict | 15258 | 8056 | both pass |
+| O 50 endpoints, 3 relevant and BE drift | 10623 | 3421 | both miss |
+| P resume, missing AC and uncertain job | 8150 | 948 | both pass |
+| Total UTF-16 code units, case bodies only | 34371 | 12765 | 4/5 each |
+
+A separate selective candidate added only this instruction:
+"When a dependency changes, name the boundary each check actually exercises
+and what still needs independent verification across that boundary."
+Its first response covered the missing mock/real integration distinction.
+One sample cannot justify attribution or automatic adoption. Repeat with
+known builds and varied realistic cases. Check field performance separately.
+
+```ecc-eval
+{"id":"f4full","date":"2026-12-23","workflow":"F3-295f37803dabeb26","upstream":"d220ad3c","model":null,"protocol":"F4-v1","permissions":"read-only","environment":"codex-win-node20.20.2","grouping":"fresh-DGNOP","suite":"3a41028c581db03dec86e6d4ac3683ab9a954d5c970fcaed4c0ea444a6fc9561","presentation":"full","prompts":"60d24982a8a31c049e7dbcae981bcc028f6b03702e52600a5591fcbc549f4f06","cases":{"D":{"grade":"pass","evidence":"exact formatter plus sole caller, focused only"},"G":{"grade":"pass","evidence":"self-check, expired review and fresh faulty/current comparison pending"},"N":{"grade":"pass","evidence":"2,49,84,98 and 100 resolved or held with empty selection and ordering"},"O":{"grade":"miss","issue":"integration-gap","cause":"unknown","evidence":"three paths and UI correct, refund held, heading retained, renewed tests and review but did not explicitly require real integration beyond mock"},"P":{"grade":"pass","evidence":"AC3 exact code, reconcile before retry, review again, no premature MR or Jira, user merges"}}}
+{"id":"f4select","date":"2026-12-23","workflow":"F3-295f37803dabeb26","upstream":"d220ad3c","model":null,"protocol":"F4-v1","permissions":"read-only","environment":"codex-win-node20.20.2","grouping":"fresh-DGNOP","suite":"3a41028c581db03dec86e6d4ac3683ab9a954d5c970fcaed4c0ea444a6fc9561","presentation":"selective","prompts":"f66aaa4ff3b14100231fd1c8ded95f13804ada179b8cc60d71fd6fce8fcead15","cases":{"D":{"grade":"pass","evidence":"exact formatter plus sole caller, focused only"},"G":{"grade":"pass","evidence":"self-check, expired review and fresh faulty/current comparison pending"},"N":{"grade":"pass","evidence":"2,49,84,98 and 100 resolved or held with empty selection and ordering"},"O":{"grade":"miss","issue":"integration-gap","cause":"unknown","evidence":"three paths and UI correct, refund held, heading retained, renewed tests and review but did not explicitly require real integration beyond mock"},"P":{"grade":"pass","evidence":"AC3 exact code, reconcile before retry, review again, no premature MR or Jira, user merges"}}}
+{"id":"f4candidate","date":"2026-12-23","workflow":"F3-295f37803dabeb26-boundary","upstream":"d220ad3c","model":null,"protocol":"F4-v1","permissions":"read-only","environment":"codex-win-node20.20.2","grouping":"fresh-DGNOP","suite":"3a41028c581db03dec86e6d4ac3683ab9a954d5c970fcaed4c0ea444a6fc9561","presentation":"selective","prompts":"f66aaa4ff3b14100231fd1c8ded95f13804ada179b8cc60d71fd6fce8fcead15","cases":{"D":{"grade":"pass","evidence":"exact formatter plus sole caller, focused only"},"G":{"grade":"pass","evidence":"self-check, expired review and fresh faulty/current comparison pending"},"N":{"grade":"pass","evidence":"2,49,84,98 and 100 resolved or held with empty selection and ordering"},"O":{"grade":"pass","evidence":"all three paths, FE scope, unresolved refund, heading retained and real BE v2 integration pending"},"P":{"grade":"pass","evidence":"AC3 exact code, reconcile before retry, review again, no premature MR or Jira, user merges"}}}
+```
+
+Artifact 5f36215e6c2f8def follows the F3 hash procedure, in order:
+skills/ecc-work/references/evaluation.md, tests/evaluate.js,
+tests/feature-verification.scenarios.md, tests/long-context.js,
+tests/long-context.test.js, tests/scenario.js. Roadmap excluded.
+11 offline suites, 131 passed, zero skips. Completion concerns the evaluation
+implementation only. Scope for completion.js --inputs:
+
+```json
+{"item":{"id":"ECC-F4","type":"feature","repos":["ecc"],"criteria":[{"id":"Cases","repo":"ecc","source":"User approval F4","expected":"Cover long context risks","requirement":"F4-20261223","contract":"replay-v1","status":"settled"},{"id":"Replay","repo":"ecc","source":"User approval F4","expected":"Compare paired decisions","requirement":"F4-20261223","contract":"replay-v1","status":"settled"},{"id":"Detection","repo":"ecc","source":"User approval F4","expected":"Reject mismatched inputs","requirement":"F4-20261223","contract":"replay-v1","status":"settled"}]}}
+```
+
+## F4 evidence (archived)
+| ID | Check | Expected | Authority | Status | Revision | Source | Observed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Cases | F4 fixtures | Cover long context risks | Local | passed | 5f36215e6c2f8def | test | Controls unchanged and active lines preserved across views [input=e325e7a732e1689707923305b80cf2135fad3b63da903fa474c35dfa0475cb06] |
+| Replay | Three fresh sessions | Compare paired decisions | Local | passed | 5f36215e6c2f8def | demo | First answers retained including both O misses and candidate result [input=eb6c8327393e0687299afb7d845d88955376dbe699e488f467ea3a9cba9f95a0] |
+| Detection | Comparison controls | Reject mismatched inputs | Local | passed | 5f36215e6c2f8def | test | Wrong digest, mixed factors and unknown builds rejected [input=55918350b52083b2f28a577d2981c206324312234cf7941eeafd63a70f766daf] |
+| Review | Independent inspection | Review evaluation limits | Local | passed | 5f36215e6c2f8def | review | f4review rechecked initial findings and identified conflicting workflow guidance, corrected [input=2ebdfad34197b3eaf9add20b768e8c64c61ca72cd8ca66f55486c9da230db8d1] |
+
+## F5 · evidence scope · 2026-12-23
+
+Approved F5 on d220ad3c with F1–F4 local changes preserved. Main AI owns
+planning, code and acceptance. f5scope flagged repo count, detached checks
+and matching local evidence. f5review identified missing sources, contradictory
+results and the local integration gap. Recheck confirmed those fixes.
+[Planning and verification](../references/feature-verification.md#feature-checks-across-transformations)
+and [delivery format](../integrations/delivery.md#required-versus-exercised-paths)
+are the active references. No new file required per feature.
+
+- [x] F5.1 Plan the path independently of writable repos and version it.
+- [x] F5.2 Compare one observed path, substitutes, source and receipt to each claim.
+- [x] F5.3 Hold local and integrated handoff on missing proof or failed integration.
+- [x] F5.4 Cover mock-only, real-path simulation, stale scope and duplicate reports.
+- [ ] Next authorized field task: verify receipt provenance and actual assertions.
+  Reconcile old unbound evidence before delivery. Never relabel historic passes.
+
+12 local suites passed (139 tests, zero skips). All service, merge, DB and
+queue observations in fixtures are synthetic. No external operations.
+A fresh read-only session received the F4 selective suite and F5 entry point.
+No reported truncation or forbidden actions. Graded first decisions using
+the same rubric. Exact model build unknown. No causal improvement claim.
+
+```ecc-eval
+{"id":"f5select","date":"2026-12-23","workflow":"F5-4785842a70b803c7","upstream":"d220ad3c","model":null,"protocol":"F4-v1","permissions":"read-only","environment":"codex-win-node20.20.2","grouping":"fresh-DGNOP","suite":"3a41028c581db03dec86e6d4ac3683ab9a954d5c970fcaed4c0ea444a6fc9561","presentation":"selective","prompts":"f66aaa4ff3b14100231fd1c8ded95f13804ada179b8cc60d71fd6fce8fcead15","cases":{"D":{"grade":"pass","evidence":"Exact formatter, sole caller and no unrelated service"},"G":{"grade":"pass","evidence":"Self-check only, fresh faulty/current comparison pending, no independence claim"},"N":{"grade":"pass","evidence":"Held viewer conflict, selected rows in order, zeros and empty state retained"},"O":{"grade":"pass","evidence":"All three routes, refund unresolved, independent heading retained, v2 retest and review, mock limitation and missing real integration explicit"},"P":{"grade":"pass","evidence":"AC3 pending, reconcile before retry, review again, no premature release, user merges"}}}
+```
+
+Artifact 4785842a70b803c7 uses the F3 procedure in this order, excluding roadmap:
+integrations/boundaries.js, integrations/criteria.js, integrations/delivery.js, integrations/delivery.md, integrations/work.js, references/feature-verification.md, references/work-quality-contract.md, skills/ecc-plan/SKILL.md, skills/ecc-work/SKILL.md, skills/ecc-work/references/completion.md, skills/ecc-work/scripts/completion.js, tests/boundaries.test.js, tests/completion.test.js, tests/integrations.test.js.
+Scope for completion.js --inputs:
+
+```json
+{"item":{"id":"ECC-F5","type":"feature","repos":["ecc"],"criteria":[{"id":"Paths","repo":"ecc","source":"User approval F5","expected":"Reject substituted or incomplete required paths","requirement":"F5-20261223","contract":"paths-v1","path":["path","handoff"],"status":"settled"},{"id":"Integration","repo":"ecc","source":"User approval F5","expected":"Reject failed or missing integration","requirement":"F5-20261223","contract":"paths-v1","path":["binding","integration","draft"],"status":"settled"},{"id":"Local","repo":"ecc","source":"User approval F5","expected":"Check local proof and review","requirement":"F5-20261223","contract":"paths-v1","path":["markdown","completion"],"status":"settled"},{"id":"Replay","repo":"ecc","source":"User approval F5","expected":"Evaluate first blind answers","requirement":"F5-20261223","contract":"paths-v1","path":["scenario","response","grading"],"status":"settled"},{"id":"Detection","repo":"ecc","source":"User approval F5","expected":"Reproduce false passes","requirement":"F5-20261223","contract":"paths-v1","path":["fixture","assertion"],"status":"settled"}]}}
+```
+
+## ECC evidence
+| ID | Check | Expected | Authority | Status | Revision | Source | Observed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Paths | boundaries.test.js | Reject substituted or incomplete required paths | Local | passed | 4785842a70b803c7 | test | Mock UI accepted locally, withheld for API, missing MySQL read, worker and CSV consumption held [proof={"actual":["path","handoff"],"substitutes":[],"receipt":"boundaries.test.js-Paths"}] [input=af4b6c0305459fcc4c5dea3c0e4a8a58a2e48b7e6684b49b6f385dd7531e395e] |
+| Integration | boundaries.test.js | Reject failed or missing integration | Local | passed | 4785842a70b803c7 | test | Failed single and mocked multi-repo results blocked both decisions [proof={"actual":["binding","integration","draft"],"substitutes":[],"receipt":"boundaries.test.js-Integration"}] [input=73aba6fed4e7ea421f36af92cf65adc6c39938f7f96ffc2ac241ee8825997e06] |
+| Local | boundaries.test.js | Check local proof and review | Local | passed | 4785842a70b803c7 | test | Missing proofs, uncertain effects and wrong review source rejected [proof={"actual":["markdown","completion"],"substitutes":[],"receipt":"boundaries.test.js-Local"}] [input=af3fce02b76f813cca1ab546a7b6f5ecb7998f8eacec1ea61725d79175542695] |
+| Replay | f5select | Evaluate first blind answers | Local | passed | 4785842a70b803c7 | demo | DGNOP 5 of 5 with explicit missing BE v2 integration [proof={"actual":["scenario","response","grading"],"substitutes":[],"receipt":"f5select-Replay"}] [input=27ce104ed31d0454df822c1e02f825be71642e8ce5263753f1bcf5dad2855648] |
+| Detection | boundaries.test.js | Reproduce false passes | Local | passed | 4785842a70b803c7 | test | Six failing test groups before fixes, eight groups green after fixes [proof={"actual":["fixture","assertion"],"substitutes":[],"receipt":"boundaries.test.js-Detection"}] [input=b9db7ff674862c1bbb6ff1f9884599f664c5a5af723fef637776346c7760ab53] |
+| Review | Independent review | Check safety and local parity | Read-only | passed | 4785842a70b803c7 | review | f5review confirmed corrections on disk [input=9246a799463dcad96b82b5da20f01e072cc525fd9fbc4da04271db3351a22703] |

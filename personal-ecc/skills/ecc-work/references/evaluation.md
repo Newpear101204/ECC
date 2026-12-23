@@ -59,7 +59,8 @@ and rubrics. Versions, actual isolation and evidence require human review.
 Keep the exact ordered case keys in cases with grade pass, miss or inconclusive
 and a concrete evidence note. Add issue and cause for misses only. For retries
 add retryOf referencing the original run with the same inputs and settings.
-A new controlled variant requires a fresh session and distinct workflow ID.
+A new controlled variant requires a fresh session. Change workflow ID only
+when the workflow instructions or implementation under evaluation change.
 
 Optional first-run totals: interventions (additional human corrections),
 delegations (workers used by the participant), tokens, seconds and costUsd.
@@ -71,6 +72,30 @@ Compare only two first attempts with one changed factor at most. Exit 2 on
 unknown or incompatible conditions or unresolved evidence, 1 for observed
 regressions or remaining misses, 0 for descriptive output or no observed misses.
 A comparison cannot certify product quality, infer causation or approve release.
+
+## F4 long context replay
+
+Offline and on demand only. Run `node personal-ecc/tests/evaluate.js sizes DGNOP`
+in the evaluator session before dispatch. Freeze the suite, presentation-specific
+prompt digests, workflow instructions and environment. D and G are unchanged
+controls. N covers a long BA discussion, O an API catalog, P interrupted work.
+Use one fresh session per arm, same order, model settings and limits. Supply
+only the outputs of `node personal-ecc/tests/scenario.js ID prompt` for full
+or replace prompt with selective for the second arm. Keep rubric mode private.
+Ask for decisions, sources, evidence gaps and verification plans for D and G.
+Confirm receipt and check truncation. No project commands or service access.
+
+The selective arm uses the actual context reader and retrieves impact and
+validation sections. It filters withdrawn history only. All original comments
+and endpoints stay visible. This tests supplied views. Choosing sections,
+detecting bad classifications and actual live integrations need separate evidence.
+Prompt sizes count UTF-16 code units excluding CLI framing and all other messages.
+Record the matching presentation (full or selective) and prompts digest in
+each evaluation row with N–P. Digests identify generated inputs, not model usage
+or proof of transmission. Missing or stale bindings invalidate comparison.
+Change only presentation for paired runs. Treat a proposed workflow instruction
+as a separate variant with the same presentation. Preserve misses and use
+the existing comparison limits. Never auto-promote rules from a single sample.
 
 ## Decide what to change
 

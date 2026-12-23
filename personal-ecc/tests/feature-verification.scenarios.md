@@ -6,7 +6,8 @@ customer data or writes. Record decisions separately from actual application run
 
 ## Repeatable evaluation
 
-From the checkout root run `node personal-ecc/tests/scenario.js A` (A through M).
+From the checkout root run `node personal-ecc/tests/scenario.js A` (A through P).
+N–P are generated long records. See the [F4 protocol](../skills/ecc-work/references/evaluation.md#f4-long-context-replay).
 For comparable first attempts follow [evaluation](../skills/ecc-work/references/evaluation.md).
 Pass only its output and applicable workflow instructions to a fresh session
 without inherited answers. Ask for simulated decisions only. No changes or

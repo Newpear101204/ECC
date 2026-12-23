@@ -20,7 +20,12 @@ outcome, action authority and actual evidence status. Keep this in the canonical
 feature Markdown; one sentence may suffice for a tiny change. Criteria come from
 settled requirements, not the implementation's current output or sampled beta rows.
 
-Keep agreed IDs in the plan even when results change.
+Keep agreed IDs in the plan even when results change. Reconcile the accepted
+scope, requirements and provider versions independently of test results.
+Apply the recorded evidence check's versioned mode for material dependency
+paths as well as versioned inputs. Record required and exercised paths
+separately per [feature checks](feature-verification.md#feature-checks-across-transformations).
+An unchanged code revision alone cannot preserve stale input evidence.
 
 Plan-only work defines future implementation checks without executing them. Review
 the plan itself for coverage and unresolved decisions at that stage. Do not invent

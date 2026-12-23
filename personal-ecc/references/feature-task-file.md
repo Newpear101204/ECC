@@ -27,6 +27,49 @@ report the conflict and provide the proposed content in chat until writing is
 authorized. Do not silently perform a fileless implementation or claim a file was
 saved when permissions/path creation failed.
 
+## Reconcile inputs before planning
+
+Main AI only. Use the existing goal/decisions sections. For one simple
+request one sentence suffices. For multiple sources or a provider contract:
+
+1. Inventory relevant originals and their versions (issue field, comment ID,
+   author/date, design frame, endpoint/schema revision or dated excerpt).
+   Read in bounded portions. Preserve exceptions and negative cases. Account
+   for each material statement as current, superseded (cite replacement),
+   reference, excluded (why) or unresolved. Keep raw logs and obsolete detail
+   out of active requirements. Never infer approval from recency alone.
+2. Give every current business outcome and preservation obligation a stable
+   ID. Link each to evidence and a writable repo. Map BA intent, design states,
+   BE capabilities and FE responsibilities separately. Check both directions:
+   every original obligation has a disposition and every planned behavior
+   has support. Include relevant permissions, error, loading, empty, null,
+   enum, ordering and compatibility cases. Group identical dependencies.
+3. For FE-only, BE is a versioned input. Exclude it from write paths, workspace
+   creation and MR targets. Inspect only permitted sources. Missing enum values
+   or unsupported behavior stay blocked. Never invent a mapping, change BE,
+   or count mock success as real integration. Ask about unresolved business
+   choices and pursue unaffected work. Expand scope only with user authority.
+
+Example for an admin-only task:
+
+| ID | Outcome and source | Design | BE contract | FE responsibility | State |
+|---|---|---|---|---|---|
+| AC1 | BA #7 v2 paid | detail v3 | GET payment v1, status 1 | admin shows Paid | settled |
+| AC2 | BA #9 v1 refund | detail v3 | v1 omits refund | admin label after clarification | blocked |
+
+4. For material risks follow [scope review](feature-verification.md#scope-review-before-implementation).
+   Give the permitted independent reviewer original sources and unresolved
+   inputs without the draft or this mapping. In direct mode or without clean
+   isolation trace backward yourself and disclose pending independence. Reconcile
+   omissions first. Freeze the accepted IDs, owners, observable outcomes and
+   versions in the same record before checks. Preserve blocked rows. Record
+   explicit reasons for approved removals. Never derive scope from test output.
+5. On resume, source changes and before delivery, compare originals to this
+   baseline. Update only affected rows and their consumers. Invalidate their
+   tests, review and integration evidence even at unchanged code SHA. Reuse
+   unaffected proof only after confirming independence. Retain changed decisions
+   in brief history. Missing decisive inputs block completion.
+
 ## Self-Contained Task Context
 
 The file must let another developer/AI understand the assignment without reopening
@@ -96,9 +139,23 @@ does not enable a dashboard, require agents for small work or authorize publicat
 
 ## Resume on Another Machine or Session
 
-1. Read the identified file first as task context and load current applicable
-   instructions. Do not routinely ask for BA or old chat again when the file
-   already contains the needed requirements/decisions.
+1. Start with current state, scope, versions, decisions, blockers, authority
+   and pending effects. Confirm these against current instructions and
+   originals when changed or unclear. Avoid asking for material already present.
+   For long standard records the main AI can use the trusted read-only helper
+   from the shared checkout:
+
+   `node personal-ecc/skills/ecc-work/scripts/context.js "task.md"`
+
+   Inspect mode and section index. Before editing read deferred impact details.
+   Before verification, retries or handoff read validation, impact and actual
+   evidence. Consult history for disputes, supersession, unclear omissions
+   or recovery. Request numbered sections with the returned version, e.g.
+   `node personal-ecc/skills/ecc-work/scripts/context.js "task.md" VERSION 4 6`.
+   A changed file requires a new overview. For manual mode, legacy, ambiguous, incomplete
+   or truncated output inspect the original directly. A view is navigation
+   only. Use the full file for completion checks and preserve all sections
+   when editing. No summary replaces reviewer access to original inputs.
 2. Match repo/branch/commit and actual relevant source/diff to the recorded state.
    Locate required uncommitted files/patches/assets; never assume a Markdown copy
    brought them along. Explain missing or divergent work and reconcile without
@@ -122,12 +179,19 @@ agent or score solely for reporting. For substantive implementation use the
 quality contract's evidence table instead of duplicate verification rows.
 Keep one current table. Summarize past stages and retries in history.
 
-Adapt or combine headings while retaining the applicable information above:
+For long features use these headings. Keep active restrictions, gaps and
+uncertain operations in current sections, never solely in history, impact
+or review notes. Keep ECC evidence and ECC recovery as separate level-two
+sections where applicable. Move superseded detail to history with reason
+and replacement ID. Condense settled retries without deleting required proof.
+Small tasks and existing formats need no migration.
 
 ```markdown
 # Feature: <name and stable ID>
 Updated: <date/time>; Stage: <actual stage>; Canonical file: <relative path>
 
+## Current state
+<Stage, active IDs and versions, blockers, pending effects, next safe action>
 ## Goal, Requirements and Acceptance
 <Complete needed task details, flows/branches/UI/API cases; provenance and non-goals>
 ## Decisions, Open Questions and Permissions

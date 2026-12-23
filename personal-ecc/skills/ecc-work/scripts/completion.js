@@ -78,13 +78,48 @@ function check(markdown, revision, ids) {
   return [...gaps, ...ids.filter(id => !found.has(id)).map(id => 'Missing ' + id)];
 }
 
-module.exports = { check, visibleLines, validId, missing };
+function checkInputs(markdown, revision, item, integration) {
+  const { inputs } = require('../../../integrations/work');
+  const { proofGap, integrationGap } = require('../../../integrations/boundaries');
+  const baseline = inputs(item);
+  if (item.repos.length !== 1) return ['Use per-repo and integrated delivery evidence'];
+  const expected = baseline.checks[item.repos[0]];
+  const gaps = check(markdown, revision, Object.keys(expected));
+  if (item.uncertain !== undefined && (!Array.isArray(item.uncertain) || item.uncertain.length))
+    gaps.push('Uncertain effects');
+  const issue = integrationGap(item,[{repo:item.repos[0],revision}],baseline,integration);
+  if (issue) gaps.push(issue);
+  for (const [id,,,,,,source,observed] of readTable(markdown) || []) {
+    const suffix = ' [input=' + expected[id] + ']';
+    const observation = observed?.slice(0, -suffix.length) || '';
+    const parts = observation.split(' [proof=');
+    if (!observed?.endsWith(suffix) || missing(parts[0].trim()))
+      gaps.push('Missing or stale observation for ' + id);
+    if (id === 'Review') {
+      if (source !== 'review') gaps.push('Review requires review evidence');
+      continue;
+    }
+    const path = item.criteria.find(c => c.id === id)?.path;
+    try {
+      const proof = parts.length === 2 && parts[1].endsWith(']') && JSON.parse(parts[1].slice(0,-1));
+      const reason = proofGap(path,proof,source);
+      if (reason) gaps.push(id + ': ' + reason);
+    } catch { gaps.push('Malformed proof for ' + id); }
+  }
+  return gaps;
+}
+
+module.exports = { check, checkInputs, visibleLines, validId, missing };
 
 if (require.main === module) {
   const [file, revision, ...ids] = process.argv.slice(2);
   try {
     if (!file?.endsWith('.md') || !fs.statSync(file).isFile()) throw new Error();
-    const gaps = check(fs.readFileSync(file, 'utf8'), revision, ids);
+    const text = fs.readFileSync(file, 'utf8');
+    const bound = ids.length === 1 && ids[0] === '--inputs';
+    const data = bound && JSON.parse(fs.readFileSync(0, 'utf8'));
+    const gaps = bound ? checkInputs(text, revision, data.item, data.integration)
+      : check(text, revision, ids);
     process.stdout.write((gaps.length ? gaps.join('\n') :
       'Structure only. Verify source, scope and actual outcomes separately.') + '\n');
     process.exitCode = gaps.length ? 1 : 0;

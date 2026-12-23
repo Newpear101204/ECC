@@ -17,6 +17,23 @@ const record = [
 ].join('\n');
 const verify = text => check(text, 'rev-2', ['OLD', 'NEW']);
 
+test('F1 local checks bind observations to approved inputs independently of result IDs', () => {
+  const { checkInputs } = require('../skills/ecc-work/scripts/completion');
+  const { inputs } = require('../integrations/work');
+  const item = { id: 'local', type: 'feature', repos: ['admin'], criteria: [
+    { id: 'OLD', repo: 'admin', requirement: 'BA1', source: 'request #1', expected: 'Mai',
+      status: 'settled', contract: 'BE1', path:['sender'] }] };
+  const stamps = inputs(item).checks.admin;
+  const md = record.replace('NEW', 'Review').replace(/(OLD|Review) \| (.*) \|$/gm,
+    (_, id, cells) => id + ' | ' + (id === 'Review' ? cells.replace('| test |','| review |') : cells) +
+      (id === 'Review' ? '' : ' [proof={"actual":["sender"],"substitutes":[],"receipt":"run-1"}]') +
+      ' [input=' + stamps[id] + '] |');
+  assert.deepEqual(checkInputs(md, 'rev-2', item), []);
+  assert.ok(checkInputs(record, 'rev-2', item).length);
+  for (const change of [{ requirement: 'BA2' }, { contract: 'BE2' }])
+    assert.ok(checkInputs(md, 'rev-2', { ...item, criteria: [{ ...item.criteria[0], ...change }] }).length);
+});
+
 test('accepts matching records including CRLF and preserves declared provenance', () => {
   assert.deepEqual(verify(record.replaceAll('\n', '\r\n')), []);
   assert.deepEqual(verify(record.replace('test', 'user')), []);

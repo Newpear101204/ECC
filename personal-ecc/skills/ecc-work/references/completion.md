@@ -15,6 +15,22 @@ without pipes. Start with planned rows and replace them in place.
 ```
 
 Run from the shared checkout with the trusted script and explicit arguments.
+For substantive single-repo features with multiple sources, material
+dependencies or versioned contracts use the [input bindings](../../../integrations/delivery.md) even
+without Jira or Orca. Use a stable local item ID and repo key. Append
+` [input=<observed stamp>]` to each Observed cell at check time, including
+Review (source review). Before that suffix on every other row append
+` [proof={"actual":["ui"],"substitutes":["api"],"receipt":"fixture-17"}]`
+using the [observed path](../../../integrations/delivery.md#required-versus-exercised-paths).
+Keep a concrete observation before the proof. Supply fresh coordinator JSON
+containing item and any separate integration result via stdin to
+`node personal-ecc/skills/ecc-work/scripts/completion.js task.md revision --inputs`.
+This derives the required IDs from the reconciled item. An ID-only pass
+cannot replace this check. For multiple repos use the ordinary table check
+plus the integrated delivery check for per-repo bindings. Keep original
+evidence through recovery. Never reconstruct current stamps for old passes.
+
+For the ordinary structural check:
 Supply the actual artifact revision (include uncommitted changes, exclude the
 record itself) and IDs derived independently from reconciled requirements and
 diff, never copied from results. Give required independent review or detection

@@ -3,15 +3,47 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { issueKey, readIssue } = require('../integrations/jira');
-const { plan, handoff, mode } = require('../integrations/work');
+const { plan, handoff, mode, inputs } = require('../integrations/work');
 const { inspect, repositories, destinations, preview, snapshot } = require('../integrations/orca');
 const { draft } = require('../integrations/delivery');
 
 const key = 'DEMO-42';
 const site = 'https://jira.invalid';
+test('F2 compact Jira reading preserves ordering, provenance, gaps and exact continuation', () => {
+  const { windowFor } = require('../integrations/jira');
+  const comments = Array.from({ length: 50 }, (_, i) => ({
+    id: String(i), updated: 'v1', text: String(i).repeat(1000) + ' end'
+  }));
+  const issue = { id: key, source: { updated: 'v1' }, description: 'BA', comments, gaps: ['partial'] };
+  const first = windowFor(issue);
+  assert.ok(JSON.stringify(first).length < 12000);
+  assert.deepEqual(first.gaps, issue.gaps);
+  assert.ok(first.next);
+  const pieces = [];
+  for (let page = first; page; page = page.next && windowFor(issue, page.next))
+    pieces.push(...page.parts);
+  assert.equal(pieces[0].text, 'BA');
+  for (const c of comments)
+    assert.equal(pieces.filter(p => p.id === c.id).map(p => p.text).join(''), c.text);
+  assert.throws(() => windowFor({ ...issue, comments: comments.slice(1) }, first.next));
+  assert.throws(() => windowFor(issue, 'bad'));
+  const large = { ...issue, description: '\n'.repeat(6000), comments: [],
+    attachments: Array.from({ length: 150 }, (_, id) => ({ id, name: 'x'.repeat(100) })),
+    related: ['OTHER-1'] };
+  const files = [];
+  for (let page = windowFor(large); page; page = page.next && windowFor(large, page.next)) {
+    assert.ok(JSON.stringify(page).length <= 12000);
+    files.push(...page.parts.filter(p => p.kind === 'attachment'));
+  }
+  assert.equal(files.length, 150);
+});
 const sha = 'a'.repeat(40);
-const item = { id: key, type: 'feature', repos: ['admin'] };
-const scope = { ...item, repos: ['admin', 'edutalk-api'] };
+const criterion = (repo, id) => ({ repo, id, source: 'BA #3', requirement: 'BA-v1',
+  contract: 'API-v1', expected: 'Show label', status: 'settled', path: ['ui'] });
+const localObservation = { actual:['ui'], substitutes:['api'], receipt:'render-1' };
+const item = { id: key, type: 'feature', repos: ['admin'], criteria: [criterion('admin','AC1')] };
+const scope = { ...item, repos: ['admin', 'edutalk-api'], integrationPath:['api','ui'],
+  criteria: ['admin','edutalk-api'].map(repo => criterion(repo,'Acceptance')) };
 const state = { admin: { status: 'new', base: 'master', revision: sha } };
 
 test('D1 restricts Jira authority to the named issue on the configured site', () => {
@@ -63,6 +95,7 @@ test('D3 CLI consumes stdin and cannot issue a transition', () => {
     [require.resolve('../integrations/delivery'), action],
     { input: JSON.stringify(data), encoding: 'utf8' });
   assert.equal(run('mode', {}).stdout.trim(), 'A');
+  assert.deepEqual(JSON.parse(run('inputs', { item }).stdout), inputs(item));
   assert.equal(run('transition', {}).status, 2);
   const output = run('draft', { item, results: [] });
   assert.equal(JSON.parse(output.stdout).proposeDevDone, false);
@@ -140,21 +173,57 @@ test('D3 drafts only, all consumers, current checks, merge proof and live except
   const record = { id: key, repo: 'admin', revision: sha, target: 'develop', required: ['AC1','Review'], gaps: [],
     summary: 'Display label', tester: 'Check detail page',
     merge: { source: sha, target: 'develop', receipt: 'MR-1', verified: true },
-    checks: [{ name: 'Review', status: 'passed', revision: sha, evidence: 'reviewer observed' },
-      { name: 'AC1', status: 'passed', revision: sha, evidence: 'matched label' }] };
+    checks: [{ name: 'Review', status: 'passed', source:'review', revision: sha, evidence: 'reviewer observed' },
+      { name: 'AC1', status: 'passed', source:'test', revision: sha, evidence: 'matched label', proof:localObservation }] };
+  for (const check of record.checks) check.input = inputs(item).checks.admin[check.name];
   const draft = handoff(item, [record], destinations(item));
+  assert.equal(handoff({ ...item, criteria: [...item.criteria, criterion('admin','AC2')] },
+    [record], destinations(item)).proposeDevDone, false, 'missing AC2');
   assert.equal(draft.proposeDevDone, true);
   assert.equal(draft.draftOnly, true);
+  const beforeMerge = handoff(item, [{ ...record, merge: null }], destinations(item));
+  assert.equal(beforeMerge.readyForMR, true);
+  assert.equal(beforeMerge.proposeDevDone, false);
+  for (const criteria of [undefined, [], [...item.criteria,...item.criteria],
+    ...[{ requirement: 'BA-v2' }, { contract: 'API-v2' }, { source: '' }, { expected: 'different' },
+      { repo: 'edutalk-api' }, { status: 'blocked' }, { contract: 'unknown' },
+      { id: 'Review' }].map(change => [{ ...item.criteria[0], ...change }])]) {
+    const result = handoff({ ...item, criteria }, [record], destinations(item));
+    assert.equal(result.readyForMR, false);
+    assert.equal(result.proposeDevDone, false);
+  }
+  assert.throws(() => inputs({ ...scope, criteria: item.criteria }));
+  assert.throws(() => inputs({ ...item, gaps: ['partial'] }));
+  for (const bad of [{ gaps: { BA: 'pending' } }, { uncertain: true }, { uncertain: ['admin'] }])
+    assert.equal(handoff({ ...item, ...bad }, [record], destinations(item)).readyForMR, false);
   assert.equal(handoff(scope, [record], destinations(scope)).proposeDevDone, false);
   for (const bad of [{ merge: null }, { checks: [] }, { revision: 'bad' }, { gaps: ['blocked'] },
     { required: ['Review','consumer'] }, { id: 'DEMO-41' }, { required: ['Review'] },
     { summary: '' }, { tester: '' },
     { target: 'master', merge: { ...record.merge, target: 'master' } },
-    { checks: [{ ...record.checks[0], status: 'pending' }] },
-    { checks: [{ ...record.checks[0], revision: 'older' }] }])
+    { merge: { ...record.merge, receipt: 'pending' } },
+    ...[{ status: 'pending' }, { revision: 'older' }, { evidence: 'TBD' }, { evidence: 'N/A' },
+      { evidence: '...' }, { input: 'stale' }]
+      .map(change => ({ checks: [{ ...record.checks[0], ...change }, record.checks[1]] }))])
     assert.equal(handoff(item, [{ ...record, ...bad }], destinations(item)).proposeDevDone, false);
   const live = { ...record, target: 'master', merge: { ...record.merge, target: 'master' } };
   assert.equal(handoff(item, [live], destinations(item, true)).proposeDevDone, true);
+});
+
+test('F1/F2 FE-only: preserve unrelated checks, expire affected API, review and integration', () => {
+  const payment = criterion('admin', 'Paid');
+  const layout = { ...criterion('admin', 'Layout'), contract: 'not-applicable' };
+  const baseline = { ...item, criteria: [payment,layout] };
+  const before = inputs(baseline);
+  assert.deepEqual(before, inputs({ ...baseline, criteria: [layout,payment] }));
+  for (const bad of [{ requirement: 'latest' }, { contract: 'LATEST' }, { contract: 'https://example.invalid' },
+    { repo: 'edutalk-api' }, { status: 'blocked' }])
+    assert.throws(() => inputs({ ...baseline, criteria: [layout,{ ...payment, ...bad }] }));
+  const after = inputs({ ...baseline, criteria: [layout,{ ...payment, contract: 'API-v2' }] });
+  assert.equal(after.checks.admin.Layout, before.checks.admin.Layout);
+  assert.notEqual(after.checks.admin.Paid, before.checks.admin.Paid);
+  assert.notEqual(after.checks.admin.Review, before.checks.admin.Review);
+  assert.notEqual(after.integration, before.integration);
 });
 
 test('D4 named report to two workspaces, interruption, integrated evidence and draft only', async () => {
@@ -193,17 +262,19 @@ test('D4 named report to two workspaces, interruption, integrated evidence and d
   const results = scope.repos.map(repo => ({
     id: key, repo, revision: sha, summary: 'Show results', tester: 'Check label', gaps: [],
     target: repositories[repo].beta, required: ['Acceptance','Review'],
-    checks: ['Acceptance','Review'].map(name => ({ name, status: 'passed', revision: sha, evidence: 'receipt' })),
+    checks: ['Acceptance','Review'].map(name => ({ name, status: 'passed', revision: sha, evidence: 'receipt',
+      input: inputs(request).checks[repo][name], proof:localObservation, source:name === 'Review' ? 'review' : 'test' })),
     merge: { verified: true, source: sha, target: repositories[repo].beta, receipt: 'MR-' + repo },
   }));
   const input = { item: request, results };
   assert.equal(draft(input).proposeDevDone, false);
-  const integration = { id: key, status: 'passed', evidence: 'Observed UI and API', revisions: { admin: sha } };
+  const integration = { id: key, input: inputs(request).integration, status: 'passed', evidence: 'Observed UI and API',
+    source:'test', proof:{actual:['api','ui'], substitutes:[], receipt:'run-2'}, revisions: { admin: sha } };
   assert.equal(draft({ ...input, integration }).proposeDevDone, false);
   const output = draft({ ...input, integration: { ...integration,
     revisions: { admin: sha, 'edutalk-api': sha } } });
   assert.ok(output.draftOnly && output.proposeDevDone);
-  for (const proof of [integration, { ...output.integration, id: 'OTHER-12' }]) {
+  for (const proof of [integration, { ...output.integration, input: 'old' }, { ...output.integration, id: 'OTHER-12' }]) {
     const blocked = draft({ ...input, integration: proof });
     assert.equal(blocked.proposeDevDone, false);
     assert.doesNotMatch(blocked.text, /Observed UI and API/);
