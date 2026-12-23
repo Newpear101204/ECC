@@ -150,9 +150,9 @@ verified supervision, shared contracts and cross-repo checks. Keep providers opt
 - Within confirmed scope allow worktree creation and verified existing setup.
   Preserve execution, DB, Git and approval boundaries. No per-worktree DB.
   No unattended sessions. A workspace is not permission to access live data.
-- Delivery order: commit, push, MR, merge, then Jira Dev Done. Prepare drafts
-  only until each external action is authorized. Verify actual merge before
-  proposing Dev Done. Small changes may go directly to live only by user
+- 2026-12-23: standing approval for Edutalk task commit, push and MR creation.
+  User alone merges. Main AI may transition Jira to Dev Done after verifying
+  all required merges and checks. Direct live delivery requires a user
   decision. Never infer target or approval from size. Telegram bot deferred.
 
 Repository hints (paths relative to the user's local drive root, no machine
@@ -166,7 +166,7 @@ settings). Branches are user-supplied, not verified remote refs.
 | Internal 1 | edutalk/client-noibo | release2 | master |
 | Internal 2 | edutalk/noibo | main | develop |
 | Student tutoring | edutalk/tutor-client | main | develop |
-| Student placement test | edutalk/test-input | Pending colleague confirmation | Pending colleague confirmation |
+| Student placement test | edutalk/test-input | master | beta |
 | Teacher | edutalk/teacher | main | develop |
 
 Local Orca 1.4.299 listed edutalk-api, admin, exam-client and test-input
@@ -520,10 +520,12 @@ tests/integrations.test.js. Roadmap excluded.
 
 - [ ] Verify real issue, comment decisions and permitted attachment/history
   access. Authentication succeeded via user settings. No ticket opened.
-- [ ] Verify remote tips before use. Seven known local origin live refs
-  present. tutor-client lacks local origin/develop. User to confirm both
-  test-input branches. Check registration before using client-noibo, noibo,
-  tutor-client and teacher. No fetch or registration performed.
+- [x] 2026-12-23: user confirmed test-input master/beta and tutor-client
+  main/develop. Both test-input refs verified remotely. Orca now also lists
+  client-noibo, noibo and teacher.
+- [x] 2026-12-23: tutor-client now registered in Orca. Remote main and
+  develop verified. Local setup tested with npm ci, Vite, Vitest and vue-tsc
+  in a temporary directory. Recheck remote tips before each delivery.
 - [ ] Verify real creation, setup, reuse and interrupted resume without
   duplicates. Check C dispatch, read, stop and recovery under supervision.
 - [ ] Verify integrated behavior across real revisions, merge receipts and

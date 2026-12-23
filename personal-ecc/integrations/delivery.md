@@ -37,13 +37,17 @@ Default destination is beta. Use --live-confirmed only after the user
 explicitly selects direct live delivery for this scope. Never infer it
 from size. Unknown targets block that delivery. Confirm the Git host,
 remote and exact source/target per repo. Check existing receipts first.
-Prepare commit → push → MR → merge in dependency order. Perform each
-only within explicit authority. Never force, auto-merge or deploy.
+For full Edutalk feature and bug deliveries, the main AI has standing user
+approval to commit only the verified task changes, push the task branch
+and create the MR after required checks and review. Reuse matching MRs.
+Return MR links and stop for the user to merge personally. Never merge,
+delegate a merge, enqueue auto-merge, push directly to a target, force or
+deploy. Outside this scope keep drafts until authorized.
 
-Only after all relevant merges, checks and approvals are verified, propose
-Dev Done. Refresh the ticket, inspect available transitions, check existing
-comments and status, present the draft and await explicit approval for each
-requested external effect. Use the matching authorized Jira provider for
-comment or transition only when explicitly approved. Confirm by reading
-back. If unavailable, denied or uncertain, retain the draft, identify the
+On supervised resume verify all relevant merges, revisions, checks and
+approvals. Refresh the exact ticket and available transitions. If eligible
+and still needed, use the authorized Jira provider to transition to Dev Done
+once under the same standing approval. No repeat prompt is needed even if
+the offline draft mentions approval. Comments require separate permission.
+Confirm by reading back. If unavailable, denied or uncertain, retain the draft, identify the
 gap and do not retry blindly. No Telegram, reassignment or automatic closure.

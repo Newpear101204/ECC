@@ -32,7 +32,7 @@ environment to obtain integration credentials.
 5. Prepare workspaces only for requested development in confirmed scope.
    Choose A or C below. Enter ecc-work or bug-work at its authorized stage,
    retaining approvals already granted. A ticket request alone does not
-   approve a new plan. Return a [draft delivery](delivery.md) from evidence.
+   approve a new plan. Follow [delivery](delivery.md) within current authority.
 
 | Contract | Required information |
 |---|---|

@@ -49,6 +49,12 @@ It never grants additional app/test execution, DB, commit, push, publication or
 deployment permissions. Honor explicit plan-only, no-agent, concurrency and stage
 limits until changed. Do not silently change global configuration.
 
+Standing delivery authority (2026-12-23) applies to the main AI for completed
+Edutalk feature and bug deliveries. Follow personal-ecc/integrations/delivery.md
+for scoped commit, push, MR creation and post-merge Jira Dev Done without
+repeat approval. Only the user may merge. Never enable or delegate auto-merge.
+Respect narrower requests and all existing quality gates.
+
 ## Route the current task
 
 Read the relevant `personal-ecc/skills/<name>/SKILL.md` at entry, including

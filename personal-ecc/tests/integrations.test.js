@@ -100,7 +100,9 @@ test('D0 explicit selection, matching approval, no guessing, pending branch held
   assert.throws(() => plan(scope, state));
   assert.throws(() => plan(scope, state, ['admin','teacher']));
   assert.equal(plan(scope, state, scope.repos)[1].status, 'hold');
-  assert.equal(repositories['test-input'].live, null);
+  const students = { repos: ['test-input', 'tutor-client'] };
+  assert.deepEqual(destinations(students, true), { 'test-input': 'master', 'tutor-client': 'main' });
+  assert.deepEqual(destinations(students), { 'test-input': 'beta', 'tutor-client': 'develop' });
   assert.equal(repositories['edutalk-api'].live, 'toi-uu-admin');
   assert.equal(repositories['exam-client'].beta, 'master');
 });

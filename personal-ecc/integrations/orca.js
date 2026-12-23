@@ -11,7 +11,7 @@ const registry = [
   ['client-noibo', 'release2', 'master'],
   ['noibo', 'main', 'develop'],
   ['tutor-client', 'main', 'develop'],
-  ['test-input', null, null],
+  ['test-input', 'master', 'beta'],
   ['teacher', 'main', 'develop'],
 ];
 const repositories = Object.fromEntries(registry.map(([name, live, beta, folder = 'edutalk']) =>
