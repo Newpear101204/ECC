@@ -172,7 +172,7 @@ Plan-only work describes handoffs without dispatch or execution.
 
 ### Fresh context for every subagent
 
-In ecc-work and bug-work the main AI holds the full task, reconciles
+In newpear-work and newpear-fixbug the main AI holds the full task, reconciles
 cross-cutting effects and owns final acceptance. For every new subagent,
 including read-only roles and nested assignments when authorized, start
 without inherited conversation by default. On Codex explicitly pass

@@ -2,9 +2,9 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { makeReport } = require('../skills/ecc-work/scripts/verify');
-const { check } = require('../skills/ecc-work/scripts/completion');
-const { triage, next } = require('../skills/ecc-work/scripts/recovery');
+const { makeReport } = require('../skills/newpear-work/scripts/verify');
+const { check } = require('../skills/newpear-work/scripts/completion');
+const { triage, next } = require('../skills/newpear-work/scripts/recovery');
 
 function report(cases, revision = 'a', environment = '1') {
   const rows = Object.entries(cases).map(([id, value]) => ({

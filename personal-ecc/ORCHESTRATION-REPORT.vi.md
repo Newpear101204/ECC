@@ -237,7 +237,7 @@ hướng dẫn phần dùng được hiện tại và phân biệt rõ các bư�
 
 | Phần mới | Ý nghĩa | Cách sử dụng |
 |---|---|---|
-| [ecc-work](skills/ecc-work/SKILL.md) | Điểm vào cho công việc; chọn cách làm vừa đủ và giữ quyền đã giao | `$ecc-work Lập kế hoạch tính năng trong [BA]` hoặc `$ecc-work Triển khai [yêu cầu]` |
+| [newpear-work](skills/newpear-work/SKILL.md) | Điểm vào cho công việc; chọn cách làm vừa đủ và giữ quyền đã giao | `$newpear-work Lập kế hoạch tính năng trong [BA]` hoặc `$newpear-work Triển khai [yêu cầu]` |
 | [ecc-view](skills/ecc-view/SKILL.md) | Đọc tiến độ nhiệm vụ/run đang làm, không thay đổi state | `$ecc-view` hoặc nói “Xem tiến độ” |
 
 Sau khi cài profile có hai skill mới, mở phiên Codex mới để menu nhận diện chúng.
@@ -285,7 +285,7 @@ Hướng dẫn đã tách quickstart cho người dùng khỏi phụ lục vận
 - Bộ kiểm tra liên quan đạt **92/92**: setup, cài hai entry point, state model,
   JSON store, handoff CLI, dashboard và fake-worker/worktree.
 - Scoped ESLint đạt, không có lỗi/cảnh báo. Không chạy lại bộ test DB của ECC.
-- Đã chạy installer cá nhân; `ecc-work` và `ecc-view` là junction tới nguồn trong
+- Đã chạy installer cá nhân; `newpear-work` và `ecc-view` là junction tới nguồn trong
   checkout. Kiểm tra dry-run sau cài báo `already current`.
 - Test cài đặt dùng thư mục tạm, kiểm tra metadata/menu prompt, giữ các skill cũ
   và tính idempotent. Các scenario hành vi được lưu riêng để đánh giá; không coi
@@ -320,7 +320,7 @@ kiểm tra trong quyền được cấp và giải thích khi cần. Không hỏ
 chưa chốt, thay đổi đầu ra/phạm vi hoặc cần thêm quyền. Bản mở rộng trước đó buộc
 hỏi mọi lựa chọn kỹ thuật đã được thay thế bằng ranh giới này.
 
-Đã cập nhật bootstrap, ecc-work/ecc-plan, các quy tắc chọn kỹ thuật trong bug-plan/
+Đã cập nhật bootstrap, newpear-work/ecc-plan, các quy tắc chọn kỹ thuật trong bug-plan/
 bug-fix, tài liệu hướng dẫn và bộ đặc tả tình huống C1–C16. Kiểm tra
 setup/cài skill đạt 38/38; kiểm tra liên kết đạt. Hai mô phỏng phản hồi cho tình
 huống đầu ra đã rõ nhưng có nhiều phương án kỹ thuật và tình huống quy tắc thông
@@ -364,7 +364,7 @@ dưới sự giám sát của AI chính, không phải bộ điều phối chạ
 
 ### Cách dùng từ tính năng tiếp theo
 
-1. Dùng `$ecc-work` cùng tài liệu/mục tiêu như bình thường. Với tính năng nhiều bước,
+1. Dùng `$newpear-work` cùng tài liệu/mục tiêu như bình thường. Với tính năng nhiều bước,
    AI bắt đầu observation run từ lúc tiếp nhận, kể cả đang plan tuần tự.
 2. AI ghi plan/phiên bản, việc của chính mình và agent, giai đoạn, lý do chia việc,
    phụ thuộc, kết quả và thay đổi sau các mốc thực tế. Bạn không gõ từng lệnh nội bộ.
@@ -430,7 +430,7 @@ refill khi đủ điều kiện, ownership/worktree, dependency gate, review và
 cần cho điều phối/khôi phục. Không bỏ execution state thực sự cần dùng. AI chính
 vẫn điều phối; không thêm bộ chạy nền. Quyền DB, test, commit/push/deploy giữ nguyên.
 
-Đã cập nhật bootstrap, ecc-work/ecc-plan/ecc-view, metadata ecc-view, tài liệu
+Đã cập nhật bootstrap, newpear-work/ecc-plan/ecc-view, metadata ecc-view, tài liệu
 phase coordination, README và hướng dẫn sử dụng; đánh dấu tài liệu dashboard là
 tham khảo đã tạm dừng. Không cần cài lại các skill đang được liên kết.
 

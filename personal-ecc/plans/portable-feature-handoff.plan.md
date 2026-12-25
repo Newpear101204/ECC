@@ -71,7 +71,7 @@ an authorized Git commit/push or a separately identified patch/source bundle.
 No transfer method is executed or authorized by writing this file.
 
 Required modified files: personal-ecc/instructions.md;
-personal-ecc/skills/ecc-work/SKILL.md; personal-ecc/skills/ecc-plan/SKILL.md;
+personal-ecc/skills/newpear-work/SKILL.md; personal-ecc/skills/ecc-plan/SKILL.md;
 personal-ecc/skills/ecc-view/SKILL.md; personal-ecc/references/phase-coordination.md;
 personal-ecc/README.md; personal-ecc/FEATURE-WORKFLOW-GUIDE.vi.md;
 personal-ecc/tests/workflow-entrypoints.scenarios.md.
@@ -82,14 +82,14 @@ been exported. The destination must have these changes to use the updated behavi
 
 ## Existing Flows and Preservation
 
-Before this task, ecc-work permitted small changes directly with an inline plan;
+Before this task, newpear-work permitted small changes directly with an inline plan;
 ecc-plan returned inline plans for ordinary requirements and wrote files in PRD
 mode. The current edits route these entry points to the same feature-file contract without requiring
 extra workers or JSON runs. ecc-view must find/read the known feature file while
 remaining read-only and chat-based. Phase coordination must retain real execution
 evidence while using the Markdown as the portable task context.
 
-Consumers: personal-ecc/instructions.md; personal-ecc/skills/ecc-work/SKILL.md;
+Consumers: personal-ecc/instructions.md; personal-ecc/skills/newpear-work/SKILL.md;
 personal-ecc/skills/ecc-plan/SKILL.md; personal-ecc/skills/ecc-view/SKILL.md;
 personal-ecc/references/phase-coordination.md; personal-ecc/README.md;
 personal-ecc/FEATURE-WORKFLOW-GUIDE.vi.md. Preserve the existing skills profile and

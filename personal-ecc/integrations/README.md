@@ -33,7 +33,7 @@ environment to obtain integration credentials.
    For features apply [input reconciliation](../references/feature-task-file.md#reconcile-inputs-before-planning).
    FE-only excludes BE from workspace creation even if the API is essential.
    Prepare workspaces only for requested development in confirmed scope.
-   Choose A or C below. Enter ecc-work or bug-work at its authorized stage,
+   Choose A or C below. Enter newpear-work or newpear-fixbug at its authorized stage,
    retaining approvals already granted. A ticket request alone does not
    approve a new plan. Follow [delivery](delivery.md) within current authority.
 

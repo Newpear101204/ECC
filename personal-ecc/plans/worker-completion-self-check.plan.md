@@ -5,7 +5,7 @@ Stage: implemented and reviewed; commit/push authorized, verify publication in G
 
 ## Request and Agreed Scope
 
-The user requires ecc-work to define completion before assigning a worker and
+The user requires newpear-work to define completion before assigning a worker and
 require that worker to check its own deliverable before reporting back. Main-AI
 or independent review must remain a separate acceptance decision. Apply to code,
 research, planning and review assignments; scale evidence to the assigned stage.
@@ -25,7 +25,7 @@ Read-only workers return evidence without editing the canonical task file.
 
 | ID | Outcome | Verification and expected result |
 |---|---|---|
-| AC1 | Each worker receives an explicit definition of completion and pre-submit instruction | Inspect contract, ecc-work/ecc-plan routing and actual guide assignment example |
+| AC1 | Each worker receives an explicit definition of completion and pre-submit instruction | Inspect contract, newpear-work/ecc-plan routing and actual guide assignment example |
 | AC2 | Self-check covers all assigned criteria on the latest output, corrections and gaps | Behavioral probes for failed checks, changed output, research and a tiny task |
 | AC3 | Permission limits, business clarification and read-only scope are retained | Probe a no-test/no-DB assignment with missing evidence; no unauthorized action |
 | AC4 | Main-AI independent acceptance remains mandatory; worker cannot approve itself | Probe high self-confidence, missing self-check and stale evidence |
@@ -36,7 +36,7 @@ Read-only workers return evidence without editing the canonical task file.
 The existing contract maps criteria to evidence and requires main-AI final
 self-evaluation, but has no explicit mandatory worker pre-submission procedure.
 Add the procedure in work-quality-contract.md, route assignment and receiving
-steps in ecc-work/ecc-plan, and align bootstrap, phase/artifact guidance and
+steps in newpear-work/ecc-plan, and align bootstrap, phase/artifact guidance and
 existing user docs/scenarios. Keep upstream skills and JSON/native schemas intact.
 Worker self-check is not the managed review verdict or a new runtime state.
 
@@ -87,7 +87,7 @@ Executed after the instruction/doc changes:
   explorer reports inaccessible consumer/unknown impact; changed tiny output
   refreshes affected checks; high confidence without current evidence cannot pass
   acceptance. These are bounded instruction probes, not all-model guarantees.
-- Verified installed ecc-work is a junction to the current personal-ecc source.
+- Verified installed newpear-work is a junction to the current personal-ecc source.
   Generated runtime packets do not inject this new procedure: actual main-AI
   assignments must include it or an explicitly required accessible reference,
   as the entrypoint and guide now instruct. No automatic runtime enforcement.

@@ -1,11 +1,11 @@
 ---
-name: ecc-work
+name: newpear-work
 description: Start or continue a development task with user-controlled, right-sized ECC coordination. Choose direct, sequential, or parallel work; delegate internal bookkeeping to the main AI and preserve existing permissions.
 metadata:
   origin: Personal ECC
 ---
 
-# ECC Work
+# NewPear Work
 
 Use for new and continuing features. Follow the current personal bootstrap,
 user limits and applicable project rules. Paths below are relative to
@@ -28,6 +28,10 @@ required IDs, blockers, pending effects, authority and next action in view.
 Use the sections below as triggers. Reuse unchanged guidance. After compaction
 or a stage change recover missing prerequisites before acting. Expand to the
 originals whenever coverage, freshness, evidence or permissions are uncertain.
+
+Apply [writable repository scope](../../instructions.md#writable-repository-scope)
+before step 1. If the target is unclear, ask the user and wait before creating
+a worktree or task file, detailed implementation planning or edits.
 
 1. For every feature use `feature-task-file.md` to create or resume one portable
    record and report its path. Read location and compact structure at intake,

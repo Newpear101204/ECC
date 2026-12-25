@@ -2,7 +2,7 @@
 
 // Compare existing ECC captures only. No project access or command execution.
 const fs = require('node:fs');
-const { compare } = require('../../ecc-work/scripts/verify');
+const { compare } = require('../../newpear-work/scripts/verify');
 
 const hold = reason => ({ exit: 2, status: 'inconclusive', reason });
 

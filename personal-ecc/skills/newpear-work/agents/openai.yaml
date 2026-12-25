@@ -1,0 +1,4 @@
+interface:
+  display_name: "NewPear Work"
+  short_description: "User-controlled development with adaptive agent coordination"
+  default_prompt: "Use $newpear-work to handle this task with the lightest suitable workflow and existing permissions."

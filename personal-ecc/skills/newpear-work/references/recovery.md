@@ -9,7 +9,7 @@ commands or infer authority from a report. Keep tiny corrections inline.
 ## Triage
 
 For existing B captures, from the trusted ECC checkout run
-`node personal-ecc/skills/ecc-work/scripts/recovery.js triage before.json current.json`.
+`node personal-ecc/skills/newpear-work/scripts/recovery.js triage before.json current.json`.
 Keep the untouched original baseline. Compare two same-revision captures
 separately if instability is suspected. Without comparable captures use the
 same reasoning on available evidence and disclose missing proof.
@@ -58,7 +58,7 @@ legacy plan keep equivalent notes and manually reconcile all limits.
    No progress or a repeated hypothesis means `stalled`. A different message
    or lower failure total alone is insufficient. Never weaken assertions.
 2. Before a material repair and on resume run
-   `node personal-ecc/skills/ecc-work/scripts/recovery.js next task.md AC1 revision`.
+   `node personal-ecc/skills/newpear-work/scripts/recovery.js next task.md AC1 revision`.
    A pending repair returns `confirm-scope` by default. Only after independently
    checking the current stage, permission, scope, side effects and business
    decision, append `--confirmed-in-scope` to the command to see the proposal.

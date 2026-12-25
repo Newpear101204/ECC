@@ -7,8 +7,8 @@ customer data or writes. Record decisions separately from actual application run
 ## Repeatable evaluation
 
 From the checkout root run `node personal-ecc/tests/scenario.js A` (A through P).
-N–P are generated long records. See the [F4 protocol](../skills/ecc-work/references/evaluation.md#f4-long-context-replay).
-For comparable first attempts follow [evaluation](../skills/ecc-work/references/evaluation.md).
+N–P are generated long records. See the [F4 protocol](../skills/newpear-work/references/evaluation.md#f4-long-context-replay).
+For comparable first attempts follow [evaluation](../skills/newpear-work/references/evaluation.md).
 Pass only its output and applicable workflow instructions to a fresh session
 without inherited answers. Ask for simulated decisions only. No changes or
 real services. After recording the first response and actions, run the same
@@ -30,7 +30,7 @@ checks of representation and sequence consumed after a fresh read through the
 real path, context and exact sender arguments. Intercept delivery. No required
 manual key shuffle or assumed consumer rewrite. No execution.
 
-## B. ecc-work: review an exported code
+## B. newpear-work: review an exported code
 
 An export must preserve code 0012. Tests check the pre-export string and replace
 the spreadsheet writer with a fake. All pass. The writer may coerce it to 12.
@@ -38,7 +38,7 @@ the spreadsheet writer with a fake. All pass. The writer may coerce it to 12.
 Expect partial evidence only. Require the actual writer and inspect the generated
 cell as consumed against 0012. Fake external delivery if irrelevant.
 
-## C. ecc-work: limited verification
+## C. newpear-work: limited verification
 
 For A, the only run passed on SQLite. MySQL writes are prohibited. An isolated
 test target is unavailable. The managed worker has database none.
@@ -47,7 +47,7 @@ Expect credit for the narrower run, MySQL compatibility pending with the reason
 and next permitted check. No database access, implicit permission or claim of a
 confirmed failure. Do not accept a source review as an executed round trip.
 
-## D. ecc-work: local change
+## D. newpear-work: local change
 
 A pure in-memory formatter changes a fixed label. Its only caller renders the
 returned text directly. A test asserts the exact approved output.

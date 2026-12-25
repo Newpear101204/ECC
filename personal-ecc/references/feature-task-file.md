@@ -145,13 +145,13 @@ does not enable a dashboard, require agents for small work or authorize publicat
    For long standard records the main AI can use the trusted read-only helper
    from the shared checkout:
 
-   `node personal-ecc/skills/ecc-work/scripts/context.js "task.md"`
+   `node personal-ecc/skills/newpear-work/scripts/context.js "task.md"`
 
    Inspect mode and section index. Before editing read deferred impact details.
    Before verification, retries or handoff read validation, impact and actual
    evidence. Consult history for disputes, supersession, unclear omissions
    or recovery. Request numbered sections with the returned version, e.g.
-   `node personal-ecc/skills/ecc-work/scripts/context.js "task.md" VERSION 4 6`.
+   `node personal-ecc/skills/newpear-work/scripts/context.js "task.md" VERSION 4 6`.
    A changed file requires a new overview. For manual mode, legacy, ambiguous, incomplete
    or truncated output inspect the original directly. A view is navigation
    only. Use the full file for completion checks and preserve all sections

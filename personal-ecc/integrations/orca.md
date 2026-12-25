@@ -48,10 +48,15 @@ node personal-ecc/integrations/orca.js DEMO-42 feature admin edutalk-api --confi
 5. Record intended operation and baseline before invocation. Only after
    those checks, the main AI can invoke local `orca worktree create` once
    with verified literal arguments matching the preview (repo ID, name,
-   branch, base, setup and JSON). Never evaluate printed text as a command.
+   branch, base, parent policy, setup and JSON). Never evaluate printed text as a command.
+   For both features and bugs require `--no-parent` even when starting from
+   another repository. Only if the user explicitly requests a child, verify
+   the exact parent and replace that flag with `--parent-worktree` and the
+   verified selector in the preview before invocation. Never infer a parent.
    Use no auto-launch flag. Capture worktree identity and setup outcome.
    On timeout stop and reconcile rather than resending. Refresh the inventory
-   and verify path, branch, actual starting SHA, dependency state and setup
+   and verify repo ID, path, branch, actual starting SHA, dependency state,
+   setup and parentWorktreeId (absent/null or the explicitly requested ID)
    before editing. A mismatch blocks dependent work. Keep one workspace per
    confirmed ticket/repo unless explicit isolation requires child worktrees.
 

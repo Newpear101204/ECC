@@ -100,7 +100,7 @@ function repeated(issues) {
 }
 
 function findings(documents) {
-  const { visibleLines } = require('../skills/ecc-work/scripts/completion');
+  const { visibleLines } = require('../skills/newpear-work/scripts/completion');
   const issues = new Map();
   const tasks = new Set();
   for (const doc of documents) {

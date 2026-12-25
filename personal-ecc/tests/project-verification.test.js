@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { compare, vitest, makeReport, assertion, doctor } = require('../skills/ecc-work/scripts/verify');
+const { compare, vitest, makeReport, assertion, doctor } = require('../skills/newpear-work/scripts/verify');
 const info = { project: 'exam-client', environment: 'f'.repeat(64), revision: 'a'.repeat(64) };
 const row = (id, status = 'passed', cause = '') => ({ id, status, cause });
 const fail = (id, why = 'x') => row(id, 'failed', why.repeat(64).replaceAll('x', 'a'));
@@ -127,7 +127,7 @@ test('real CLI captures a dirty fixture twice, preserves reports and refuses uns
     'fixture',
   );
   const run = (...args) =>
-    spawnSync(process.execPath, [require.resolve('../skills/ecc-work/scripts/verify'), ...args], {
+    spawnSync(process.execPath, [require.resolve('../skills/newpear-work/scripts/verify'), ...args], {
       encoding: 'utf8',
     });
   const before = path.join(base, 'before.json');

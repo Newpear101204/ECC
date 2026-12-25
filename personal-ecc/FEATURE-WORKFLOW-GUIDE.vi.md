@@ -19,14 +19,14 @@ Trong phiên Codex mới, mở đúng project nghiệp vụ rồi gõ `$` để 
 
 | Bạn cần làm gì | Cách gọi | AI làm gì |
 |---|---|---|
-| Nhận một tính năng/công việc mới | `$ecc-work` và yêu cầu/tài liệu BA | Chọn quy trình vừa đủ, giữ phạm vi và tổ chức thực hiện |
+| Nhận một tính năng/công việc mới | `$newpear-work` và yêu cầu/tài liệu BA | Chọn quy trình vừa đủ, giữ phạm vi và tổ chức thực hiện |
 | Xem tiến độ công việc đang làm | `$ecc-view` | Bảng tiến độ ngắn trong hội thoại từ plan, evidence hoặc execution run đã có |
 | Chỉ lập kế hoạch | `$ecc-plan` và yêu cầu | Khảo sát, trả plan rồi dừng theo phạm vi đã giao |
 
 Ví dụ thông thường:
 
 ```text
-$ecc-work Lập kế hoạch tính năng trong tài liệu [đường dẫn BA].
+$newpear-work Lập kế hoạch tính năng trong tài liệu [đường dẫn BA].
 ```
 
 Sau khi đã chốt kế hoạch, bạn chỉ cần nói:
@@ -68,7 +68,7 @@ quyền commit/push/upload. File bị ignore hoặc chỉ lưu cục bộ phải
 Ở máy mới, bạn có thể gửi:
 
 ```text
-$ecc-work Tiếp tục tính năng theo file [đường dẫn file Markdown].
+$newpear-work Tiếp tục tính năng theo file [đường dẫn file Markdown].
 ```
 
 AI đọc file để nhận đủ ngữ cảnh, kiểm tra repo/branch/commit và code thực tế, đối
@@ -189,7 +189,7 @@ Mở phiên Codex mới trong project nghiệp vụ bạn muốn sửa. Checkout
 công cụ/hướng dẫn; `repoRoot` trong plan là project nghiệp vụ, không mặc định là ECC.
 
 Bootstrap và kiểm tra nguồn hướng dẫn là trách nhiệm khởi đầu của AI, không phải
-prompt dài bạn phải gửi lại. `$ecc-work` đọc nguồn Personal ECC trong checkout
+prompt dài bạn phải gửi lại. `$newpear-work` đọc nguồn Personal ECC trong checkout
 được bootstrap chỉ định và không lấy bản plugin cache cũ thay phần đã sửa.
 
 Sau khi cài hai skill mới, mở phiên Codex mới để menu nhận diện chúng. Skill đã
@@ -219,13 +219,13 @@ khi chờ BA trả lời, nhưng không tự quyết định một quy tắc ngh
 Prompt ngắn thông thường là đủ:
 
 ```text
-$ecc-work Lập kế hoạch tính năng [mục tiêu] từ [BA/ticket] trong project này.
+$newpear-work Lập kế hoạch tính năng [mục tiêu] từ [BA/ticket] trong project này.
 ```
 
 Hoặc, khi muốn giao luôn thực hiện trong phạm vi đã rõ:
 
 ```text
-$ecc-work Triển khai tính năng theo tài liệu [đường dẫn], tự chọn cách làm phù hợp.
+$newpear-work Triển khai tính năng theo tài liệu [đường dẫn], tự chọn cách làm phù hợp.
 ```
 
 Chỉ bổ sung những quyền/giới hạn khác với nhiệm vụ trước, chẳng hạn “chỉ lập plan”,
@@ -307,7 +307,7 @@ toàn repo, thêm báo cáo impact riêng hay bật dashboard. Không cần gọ
 
 ### Bước 2.2: Chốt bằng chứng hoàn thành và cách xử lý lỗi
 
-ecc-work tích hợp nguyên tắc của agent-harness-construction: trước khi làm/giao
+newpear-work tích hợp nguyên tắc của agent-harness-construction: trước khi làm/giao
 việc, AI xác định tiêu chí nào được chứng minh bằng artifact hoặc hành vi nào,
 kiểm tra ra sao, kết quả mong đợi là gì, đã có quyền chạy chưa và còn thiếu gì.
 Plan-only chỉ ghi cách kiểm tra dự kiến, không tự chạy app/test để hoàn thành plan.
@@ -796,7 +796,7 @@ nó là kho audit toàn bộ log hoặc mọi thao tác agent; không cần dash
 
 | Giai đoạn | Skill/vai trò | Kết quả phải có |
 |---|---|---|
-| Nhận BA, khảo sát, lập plan | `ecc-work`; `ecc-plan` khi chỉ cần plan; explorer khi phù hợp | AC, code paths, contract, task graph, quyền hạn |
+| Nhận BA, khảo sát, lập plan | `newpear-work`; `ecc-plan` khi chỉ cần plan; explorer khi phù hợp | AC, code paths, contract, task graph, quyền hạn |
 | Xem tiến độ | `ecc-view` | Snapshot task, worker, blocker và evidence ngay trong hội thoại |
 | Điều phối công việc độc lập | `team-agent-orchestration` | Packet, ownership, worktree, trạng thái và evidence |
 | Viết code/test | `tdd-workflow`, kiến thức backend/frontend của stack | Thay đổi theo AC, test phù hợp; RED/GREEN chỉ khi chạy thật |
@@ -834,7 +834,7 @@ ra đáng kể, xem năm trục trong phạm vi task; việc nhỏ chỉ cần e
 không thêm bảng điểm hoặc báo cáo riêng. Self-check là đánh giá thật, không có nghĩa
 mọi tiêu chí đều passed và không mở gate acceptance/integration.
 
-ecc-work tích hợp agent-self-evaluation theo mức độ công việc. Việc nhỏ chỉ cần
+newpear-work tích hợp agent-self-evaluation theo mức độ công việc. Việc nhỏ chỉ cần
 kiểm tra evidence/phần thiếu ngắn trong file tính năng, không thêm agent hay bảng
 điểm dài. Công việc đáng kể được xét đủ năm trục:
 
@@ -912,7 +912,7 @@ plan/fix/review theo đúng yêu cầu và dừng ở ranh giới từng giai đ
 ## 12. Prompt ngắn cho những lần sử dụng tiếp theo
 
 ```text
-$ecc-work Triển khai tính năng trong [BA/ticket] tại project này.
+$newpear-work Triển khai tính năng trong [BA/ticket] tại project này.
 ```
 
 Hoặc dùng “Lập kế hoạch” thay “Triển khai” nếu chỉ muốn khảo sát/plan. Sau khi

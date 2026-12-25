@@ -84,6 +84,25 @@ function linkMatches(destination, source) {
   }
 }
 
+function renamedLinks(skills, skillsDir, legacy = false) {
+  const previous = new Map([
+    ['newpear-work', 'ecc-work'],
+    ['newpear-fixbug', 'bug-work'],
+    ['newpear-retro', 'ecc-retro'],
+  ]);
+  return skills.flatMap(skill => {
+    const name = previous.get(skill.name);
+    if (!name || skills.some(item => item.name === name)) return [];
+    const destination = path.join(skillsDir, name);
+    if (!stat(destination)?.isSymbolicLink()) return [];
+    // After pulling a rename the old junction may already be dangling.
+    const actual = path.resolve(skillsDir, fs.readlinkSync(destination));
+    const expected = path.join(path.dirname(skill.source), name);
+    return path.relative(expected, actual) === ''
+      ? [{ name, destination, retire: true, legacy }] : [];
+  });
+}
+
 function inspectTargets(skills, skillsDir, codexHome, replaceExisting) {
   const links = skills.map(skill => ({ ...skill, destination: path.join(skillsDir, skill.name) }))
     .filter(skill => !linkMatches(skill.destination, skill.source));
@@ -91,7 +110,7 @@ function inspectTargets(skills, skillsDir, codexHome, replaceExisting) {
   // native user skill directory. Back them up instead of leaving stale duplicates.
   const legacyRoot = path.join(codexHome, 'skills');
   const legacy = path.resolve(legacyRoot) === skillsDir ? [] : skills
-    .map(skill => ({ ...skill, destination: path.join(legacyRoot, skill.name), retire: true }))
+    .map(skill => ({ ...skill, destination: path.join(legacyRoot, skill.name), retire: true, legacy: true }))
     .filter(skill => stat(skill.destination));
   const targets = [...links, ...legacy];
   for (const target of targets) {
@@ -99,7 +118,8 @@ function inspectTargets(skills, skillsDir, codexHome, replaceExisting) {
       throw new Error(`Existing skill requires --replace-existing (a backup will be kept): ${target.destination}`);
     }
   }
-  return targets;
+  const oldLegacy = path.relative(legacyRoot, skillsDir) === '' ? [] : renamedLinks(skills, legacyRoot, true);
+  return [...targets, ...renamedLinks(skills, skillsDir), ...oldLegacy];
 }
 
 function assertWritableLayout(codexHome, skillsDir) {
@@ -133,7 +153,7 @@ function applySetup({ codexHome, skillsDir, agentsFile, original, next, targets 
     for (const [index, target] of targets.entries()) {
       const existed = Boolean(stat(target.destination));
       const backup = path.join(backupDir, `${index}-${target.name}`);
-      const expectedRoot = target.retire ? path.join(codexHome, 'skills') : skillsDir;
+      const expectedRoot = target.legacy ? path.join(codexHome, 'skills') : skillsDir;
       if (!contained(expectedRoot, target.destination) || !contained(backupDir, backup)) {
         throw new Error('Refusing to move a skill outside the intended directories.');
       }

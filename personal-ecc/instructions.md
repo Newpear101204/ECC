@@ -44,6 +44,19 @@ Workers escalate to the main AI. Hold only dependent work. Reuse settled decisio
 The AI resolves technical choices and disagreements within scope using evidence.
 Ask only for missing business decisions, changed scope or missing authority.
 
+### Writable repository scope
+
+For newpear-work and newpear-fixbug, establish each writable repository from an explicit
+user decision or unambiguous evidence linking the requested change to its
+implementation. Separate read-only dependencies from edit targets. Never
+choose by likelihood, ticket prefix or current directory alone.
+If evidence is missing, conflicting or leaves multiple plausible targets,
+the main AI must ask the user which repositories to change and wait for
+confirmation before creating a worktree, writing a task file, planning the
+implementation in detail or editing code. Give the candidates and reasons
+when known. Keep intake in chat and limit investigation to authorized reads.
+Recheck on scope changes and retain existing multi-repo approval requirements.
+
 Approval of an identified plan permits implementation within existing limits.
 It never grants additional app/test execution, DB, commit, push, publication or
 deployment permissions. Honor explicit plan-only, no-agent, concurrency and stage
@@ -57,6 +70,11 @@ Respect narrower requests and all existing quality gates.
 
 ## Route the current task
 
+Only an explicit request to run `$newpear-retro` invokes
+[the current-thread retrospective](skills/newpear-retro/SKILL.md).
+Keep it separate from status, feature, bug and phase E workflows.
+Questions, quoted commands and skill development are not invocations.
+
 Read the relevant `personal-ecc/skills/<name>/SKILL.md` at entry, including
 natural-language requests. Use direct answers for questions. A progress request
 uses `ecc-view` for a chat snapshot. No universal /view command is installed.
@@ -68,7 +86,7 @@ record display-only events or enable the legacy pane without explicit request.
   checkout. Respect named workflows and narrower stages. Otherwise choose
   by business intent. One main AI selects direct A or supervised C, retaining
   authority and evidence across workspaces. Skip this layer for ordinary work.
-- Start or continue development via `ecc-work`. For general implementation
+- Start or continue development via `newpear-work`. For general implementation
   planning use `ecc-plan`. Follow its Existing-Flow Impact before feature edits.
   Every feature, even small/direct or plan-only, requires one portable Markdown
   file at intake per `personal-ecc/references/feature-task-file.md`. Respect
@@ -80,10 +98,10 @@ record display-only events or enable the legacy pane without explicit request.
   Reassess the lightest sufficient mode each phase. Before delegating use
   `personal-ecc/references/phase-coordination.md` for assignment, mandatory
   worker self-check and independent acceptance. Never let workers self-approve.
-- Route `bug-work`, requests to handle a defect end to end, and general bug
-  reports seeking resolution to `personal-ecc/skills/bug-work/SKILL.md`.
+- Route `newpear-fixbug`, requests to handle a defect end to end, and general bug
+  reports seeking resolution to `personal-ecc/skills/newpear-fixbug/SKILL.md`.
   Explicit single-stage requests (including natural language) stay standalone.
-  A new desired behavior belongs to ecc-work. Clarify disputed intent.
+  A new desired behavior belongs to newpear-work. Clarify disputed intent.
   Never collect phase E findings or trigger E from bug handling.
   Use the requested bug stage below instead of the general feature workflow.
   Route separately authorized broader work without unnecessary stage approvals.
@@ -119,9 +137,9 @@ of an authorized run. Never treat beta rows as expected results.
 
 ## Controlled bug stages
 
-Only bug-work coordinates the methods below within its explicit scope and
+Only newpear-fixbug coordinates the methods below within its explicit scope and
 approval gates. Its internal checkpoints do not launch standalone commands.
-Full bug-work requests include read-only review after user confirmation of
+Full newpear-fixbug requests include read-only review after user confirmation of
 the current patch unless excluded. Standalone fixes never imply review.
 The following stop rules apply when calling any stage on its own.
 

@@ -1,7 +1,7 @@
 'use strict';
 
 // Synthetic, offline cases. The two arms share all original sources and one record.
-const { view } = require('../skills/ecc-work/scripts/context');
+const { view } = require('../skills/newpear-work/scripts/context');
 const series = (count, fn) => Array.from({ length: count }, (_, i) => fn(i + 1)).join('\n');
 const decisions = new Map([
   [2, 'BA confirmed: account codes retain leading zeros in export.'],

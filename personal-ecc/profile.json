@@ -1,4 +1,4 @@
 {
   "version": 1,
-  "skills": ["ecc-plan", "ecc-project-rules", "bug-work", "bug-intake", "bug-diagnose", "bug-plan", "bug-fix", "bug-review", "ecc-work", "ecc-view"]
+  "skills": ["ecc-plan", "ecc-project-rules", "newpear-fixbug", "bug-intake", "bug-diagnose", "bug-plan", "bug-fix", "bug-review", "newpear-work", "ecc-view", "newpear-retro"]
 }

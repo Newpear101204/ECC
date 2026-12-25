@@ -2,7 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { view } = require('../skills/ecc-work/scripts/context');
+const { view } = require('../skills/newpear-work/scripts/context');
 const current = [
   '# Feature: payment','## Current state','admin FE only; payment v2; hold AC2',
   '## Goal, Requirements and Acceptance','Paid and Refund',
@@ -52,7 +52,7 @@ test('CLI keeps legacy data on disk for manual review and rejects stale versions
   fs.writeFileSync(file, current, { flag: 'wx' });
   t.after(() => fs.rmSync(file, { force: true }));
   const run = (...args) => require('node:child_process').spawnSync(process.execPath,
-    [require.resolve('../skills/ecc-work/scripts/context'), file, ...args], { encoding: 'utf8' });
+    [require.resolve('../skills/newpear-work/scripts/context'), file, ...args], { encoding: 'utf8' });
   const page = JSON.parse(run().stdout);
   assert.match(JSON.parse(run(page.version, '4').stdout).text, /previous callers/);
   fs.writeFileSync(file, '# Legacy\nRead manually');

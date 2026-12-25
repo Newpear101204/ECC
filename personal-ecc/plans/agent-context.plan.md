@@ -1,6 +1,6 @@
 # Scoped delegation · 2026-12-22
 
-User approved default fresh contexts for every ecc-work and bug-work
+User approved default fresh contexts for every newpear-work and newpear-fixbug
 subagent, with only justified technical exceptions. Quality before cost.
 Main owns overall business decisions, integration and acceptance. Preserve
 the existing stages, DB and execution limits, no-agent mode and risk review.
@@ -28,8 +28,8 @@ runtime enforcement. The actual read-only agents used fork_turns=none.
 Both installed links resolved to this checkout. Local changes only.
 
 Stamp is first 16 SHA256 hex digits over relative path, NUL, LF content, NUL
-for references/phase-coordination.md, skills/ecc-work/SKILL.md,
-skills/bug-work/SKILL.md, tests/entrypoint-install.test.js and
+for references/phase-coordination.md, skills/newpear-work/SKILL.md,
+skills/newpear-fixbug/SKILL.md, tests/entrypoint-install.test.js and
 tests/phase-coordination.scenarios.md, in order under personal-ecc.
 
 ## ECC evidence

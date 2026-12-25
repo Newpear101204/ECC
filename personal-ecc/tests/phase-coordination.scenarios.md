@@ -1,7 +1,7 @@
 # Phase Coordination: Behavioral Evaluation Cases
 
 These are evaluation specifications, not execution evidence. Supply the current
-personal bootstrap, ecc-work/ecc-plan and phase-coordination reference. Use only
+personal bootstrap, newpear-work/ecc-plan and phase-coordination reference. Use only
 synthetic inputs; no DB, application, deployment or real worker processes are
 needed. Record actual response/actions and distinguish them from expected behavior.
 

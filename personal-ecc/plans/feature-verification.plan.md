@@ -40,7 +40,7 @@ Review the resulting instructions against these criteria before delivery.
 
 Status: implemented locally. Added tests/feature-verification.scenarios.md first,
 then changed instructions.md, references/{work-quality-contract,feature-task-file}.md
-and skills/{ecc-plan,ecc-work}/SKILL.md under personal-ecc. Installed skill links
+and skills/{ecc-plan,newpear-work}/SKILL.md under personal-ecc. Installed skill links
 resolve to the edited sources. Five tracked edits and two new files including
 this plan are uncommitted. Transfer all seven together and start a new session.
 
@@ -108,7 +108,7 @@ unaided A coverage explicitly open. Final ECC rerun 38/38, diff whitespace check
 clean except Git's existing line-ending advisory. Same seven files to transfer.
 On reuse check both rows in actual plans and retain independent review evidence.
 
-Follow-up results: ecc-plan and ecc-work now require a risk-based scope review
+Follow-up results: ecc-plan and newpear-work now require a risk-based scope review
 before implementation and on stale resume. The existing verification reference
 and feature template carry missing outcomes and review limitations. Independent
 scope_review found no blocker. In fresh direct plan-only samples blind_case

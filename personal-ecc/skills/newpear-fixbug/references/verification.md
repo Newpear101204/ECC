@@ -3,7 +3,7 @@
 ## Before the fix
 
 Identify the faulty source state, existing changes and relevant package.
-Use [project verification](../../ecc-work/references/projects.md) for
+Use [project verification](../../newpear-work/references/projects.md) for
 applicable discovery and comparable baseline methods within bug permissions.
 Inspect runner, scripts, hooks, test setup, environment and indirect effects
 before any allowed run. Skip unsafe commands. Preserve existing work.
@@ -65,7 +65,7 @@ Do not copy revisions or choose successful cases from the reports to force a
 match. No capture or extra command is required for a manual handoff.
 
 ```sh
-node personal-ecc/skills/bug-work/scripts/compare.js before.json after.json FAULTY_REV CURRENT_REV "test-file::case"
+node personal-ecc/skills/newpear-fixbug/scripts/compare.js before.json after.json FAULTY_REV CURRENT_REV "test-file::case"
 ```
 
 - Exit 2 means inconclusive, including a target without a failing baseline,

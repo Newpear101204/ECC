@@ -73,7 +73,7 @@ function inspect(repo, key, name, data, git = refs, setupReviewed = false) {
       return hold('Verify existing branch or live ref');
     return { status: 'new', base: profile.live, revision: facts.revision,
       args: ['worktree','create','--environment','local','--repo','id:' + root.id,
-        '--name',key,'--branch',name,'--base-branch','origin/' + profile.live,
+        '--no-parent','--name',key,'--branch',name,'--base-branch','origin/' + profile.live,
         '--setup',setupReviewed === true ? 'inherit' : 'skip','--json'] };
   } catch { return hold('Check local Git root, origin and live ref'); }
 }

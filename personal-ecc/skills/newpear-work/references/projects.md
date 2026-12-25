@@ -8,7 +8,7 @@ repair, fallback connection or database use. A worktree and .env prove no isolat
 ## First use and worktree changes
 
 From the shared ECC root first inspect the authorized repository or package
-with `node personal-ecc/skills/ecc-work/scripts/verify.js doctor auto "<root>"`.
+with `node personal-ecc/skills/newpear-work/scripts/verify.js doctor auto "<root>"`.
 This reads Git metadata, manifests, filenames and bounded JS test sources.
 It does not source environment files, launch project commands or install anything.
 Use inventory only in authorized development. Review project rules, including
@@ -47,7 +47,7 @@ After reviewing local inputs, select one runner and explicit relative files.
 Use one report per package and runner, outside the entire Git checkout.
 
 ```sh
-node personal-ecc/skills/ecc-work/scripts/verify.js capture auto "<root>" "<before.json>" --reviewed-local node test/value.test.js
+node personal-ecc/skills/newpear-work/scripts/verify.js capture auto "<root>" "<before.json>" --reviewed-local node test/value.test.js
 ```
 
 Repeat with a fresh after path and the same selection. Use compare below.
@@ -91,11 +91,11 @@ Use the same trusted Node version both times. Set process-local ECC_PHP to
 the trusted PHP executable if absent from PATH. No version switching required.
 
 ```sh
-node personal-ecc/skills/ecc-work/scripts/verify.js doctor exam-client "<root>"
-node personal-ecc/skills/ecc-work/scripts/verify.js capture exam-client "<root>" "<before.json>" --reviewed-local
+node personal-ecc/skills/newpear-work/scripts/verify.js doctor exam-client "<root>"
+node personal-ecc/skills/newpear-work/scripts/verify.js capture exam-client "<root>" "<before.json>" --reviewed-local
 # After the scoped changes and a fresh safety review
-node personal-ecc/skills/ecc-work/scripts/verify.js capture exam-client "<root>" "<after.json>" --reviewed-local
-node personal-ecc/skills/ecc-work/scripts/verify.js compare "<before.json>" "<after.json>"
+node personal-ecc/skills/newpear-work/scripts/verify.js capture exam-client "<root>" "<after.json>" --reviewed-local
+node personal-ecc/skills/newpear-work/scripts/verify.js compare "<before.json>" "<after.json>"
 ```
 
 Doctor reports selected files, runtime, HEAD, source and environment fingerprints.

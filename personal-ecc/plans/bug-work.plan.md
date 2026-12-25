@@ -24,7 +24,7 @@ Scope reviewer flagged standalone ownership. Independent review clarified
 the MCP exception, publication limits and review timing. Added a DB-ban case.
 Artifact stamp uses SHA256 truncated to 16 hex digits over relative path,
 NUL, LF-normalized body, NUL in order: README.md, instructions.md, profile.json,
-skills/bug-work/{SKILL.md,agents/openai.yaml,references/verification.md},
+skills/newpear-fixbug/{SKILL.md,agents/openai.yaml,references/verification.md},
 tests/{entrypoint-install.test.js,workflow-entrypoints.scenarios.md}.
 
 ## ECC evidence

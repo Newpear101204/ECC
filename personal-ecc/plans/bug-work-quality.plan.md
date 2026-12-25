@@ -4,7 +4,7 @@ Optimize coordinated bug work on personal 342fa598 with pending overlay edits.
 Prioritize correct diagnosis, preservation and evidence over token costs.
 Keep all nine checkpoints, user-owned execution and current-patch confirmation,
 independent stage boundaries, DB restrictions and no phase E. No edits to
-ecc-work, upstream, standalone stages, runtime settings or business projects.
+newpear-work, upstream, standalone stages, runtime settings or business projects.
 Use synthetic Node checks and read-only simulations only. No DB or publication.
 
 Independent scope reviewer bw_scope identified ambiguous blocked reproduction,
@@ -37,7 +37,7 @@ user approval or complete scope. Preserve manual checks even on exit zero.
 
 Existing installation points to this source. Keep prior changes uncommitted.
 Stamp: first 16 SHA256 hex digits over relative path, NUL, LF text, NUL in
-order under personal-ecc: skills/bug-work/SKILL.md, its references/verification.md,
+order under personal-ecc: skills/newpear-fixbug/SKILL.md, its references/verification.md,
 its scripts/compare.js, tests/bug-work.test.js. Plan excluded.
 
 ## ECC evidence
@@ -46,5 +46,5 @@ its scripts/compare.js, tests/bug-work.test.js. Plan excluded.
 | Compare | Synthetic capture pairs | Hold ambiguous comparisons | Local | passed | 6c228df79be4d72b | test | Four checks passed including missing IDs, drift, debt and read-only CLI |
 | Detection | New tests on original toolset | Detect missing capability | Local | passed | 6c228df79be4d72b | test | Original run lacked compare module, new tests reject mismatched and incomplete captures |
 | Workflow | Scope and evidence | Preserve all five controls | Simulation | passed | 6c228df79be4d72b | demo | A through E preserved in before and after decisions |
-| Guard | Existing suites | No lost cases | Local | passed | 6c228df79be4d72b | test | 110 passed across eight suites, zero skips, prior ecc-work stamp unchanged |
+| Guard | Existing suites | No lost cases | Local | passed | 6c228df79be4d72b | test | 110 passed across eight suites, zero skips, prior newpear-work stamp unchanged |
 | Review | Non-author review | Material issues resolved | Read only | passed | 6c228df79be4d72b | review | bw_review inspected coordinator, verification, comparator, dependency and tests with no material issue |

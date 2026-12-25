@@ -1,7 +1,7 @@
 # Evidence Contracts and Final Self-Evaluation
 
 This is the Personal ECC adaptation of agent-harness-construction and
-agent-self-evaluation for ecc-work/ecc-plan. For substantial planning/coordination,
+agent-self-evaluation for newpear-work/ecc-plan. For substantial planning/coordination,
 read `skills/agent-harness-construction/SKILL.md` once from the shared ECC checkout;
 before substantive final evaluation read `skills/agent-self-evaluation/SKILL.md`
 and its evaluation-criteria reference when needed to resolve rubric meaning.
@@ -40,7 +40,7 @@ For DB-dependent work follow [database policy](database-policy.md).
 
 ## Recorded evidence check
 
-For substantive feature implementation use the [table and read-only CLI](../skills/ecc-work/references/completion.md)
+For substantive feature implementation use the [table and read-only CLI](../skills/newpear-work/references/completion.md)
 when preparing evidence and before handoff. Skip for tiny edits, plans, status
 and bug stages. Preserve legacy files with manual reconciliation. Disclose
 unavailable checks. A structural pass cannot establish business correctness.
@@ -54,7 +54,7 @@ and evidence without inventing a separate reviewer.
 
 ## 3. Recover Safely
 
-For authorized feature repairs use [bounded recovery](../skills/ecc-work/references/recovery.md)
+For authorized feature repairs use [bounded recovery](../skills/newpear-work/references/recovery.md)
 on demand. Preserve independent bug-stage limits. Classify material failures
 by likely cause (scope, workflow, project,
 environment, authority or unknown). Record the observation, what may have

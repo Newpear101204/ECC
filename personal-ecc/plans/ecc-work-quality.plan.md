@@ -1,8 +1,8 @@
-# ecc-work quality pass · 2026-12-21
+# newpear-work quality pass · 2026-12-21
 
 User priority: maximize feature correctness, preservation and independent evidence.
-Consider token savings last. Personal overlay on 342fa598 with pending bug-work
-changes excluded. Leave standalone bugs, bug-work, E collection, DB provisioning,
+Consider token savings last. Personal overlay on 342fa598 with pending newpear-fixbug
+changes excluded. Leave standalone bugs, newpear-fixbug, E collection, DB provisioning,
 Jira, Orca and upstream untouched. Local Node fixtures and read-only simulations
 only. No application, DB or external changes.
 
@@ -41,7 +41,7 @@ not measured production outcomes or savings. No exact model build comparison.
 No new dependency, deployment, real project execution or real Python runner.
 The source stamp is the first 16 SHA256 hex digits of each relative path,
 NUL, LF-normalized content, NUL in order under personal-ecc:
-skills/ecc-work/SKILL.md, its references/{completion,projects}.md,
+skills/newpear-work/SKILL.md, its references/{completion,projects}.md,
 its scripts/{completion,discovery,recovery}.js and
 tests/{completion,discovery,recovery}.test.js. This plan is excluded.
 

@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const { spawnSync } = require('node:child_process');
-const { check } = require('../skills/ecc-work/scripts/completion');
+const { check } = require('../skills/newpear-work/scripts/completion');
 
 const row = '| OLD | read old | exact names | local | passed | rev-2 | test | sender received Mai |';
 const record = [
@@ -18,7 +18,7 @@ const record = [
 const verify = text => check(text, 'rev-2', ['OLD', 'NEW']);
 
 test('F1 local checks bind observations to approved inputs independently of result IDs', () => {
-  const { checkInputs } = require('../skills/ecc-work/scripts/completion');
+  const { checkInputs } = require('../skills/newpear-work/scripts/completion');
   const { inputs } = require('../integrations/work');
   const item = { id: 'local', type: 'feature', repos: ['admin'], criteria: [
     { id: 'OLD', repo: 'admin', requirement: 'BA1', source: 'request #1', expected: 'Mai',
@@ -74,7 +74,7 @@ test('CLI is read-only and distinguishes missing file, gap and recorded pass', t
   const file = path.join(dir, 'task file.md');
   t.after(() => { fs.unlinkSync(file); fs.rmdirSync(dir); });
   const run = (...args) => spawnSync(process.execPath, [
-    require.resolve('../skills/ecc-work/scripts/completion'), file, ...args
+    require.resolve('../skills/newpear-work/scripts/completion'), file, ...args
   ], { encoding: 'utf8' });
   assert.equal(run('rev-2','OLD','NEW').status, 2);
   fs.writeFileSync(file, record);

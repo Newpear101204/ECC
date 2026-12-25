@@ -1,4 +1,4 @@
-# ECC Work: Evidence Contracts and Final Self-Evaluation
+# NewPear Work: Evidence Contracts and Final Self-Evaluation
 
 Feature ID: work-evidence-self-evaluation
 Updated: 2026-11-26
@@ -8,7 +8,7 @@ Canonical task file: personal-ecc/plans/work-evidence-self-evaluation.plan.md
 ## Complete Request and Accepted Scope
 
 The user approved integrating agent-harness-construction and agent-self-evaluation
-into the current Personal ECC ecc-work workflow. Integrate the useful practices,
+into the current Personal ECC newpear-work workflow. Integrate the useful practices,
 not their optional DB-backed work-items runtime or new background services.
 
 Before work, define completion evidence, narrow input/output/action contracts and
@@ -49,7 +49,7 @@ business intent, and recheck any revised output as appropriate.
 
 ## Existing Flow and Impact
 
-ecc-work already manages adaptive task splitting, ownership, dependencies,
+newpear-work already manages adaptive task splitting, ownership, dependencies,
 acceptance, review, old-flow impact and retries; ecc-plan already selects validation.
 The gap is explicitly mapping completion evidence before work, safe recovery and
 the final quality check. Keep those existing gates and permission boundaries.
@@ -109,7 +109,7 @@ Repo key: ecc; remote: https://github.com/Newpear101204/ECC.git
 Branch: personal
 Base/current HEAD at intake: 36c08ee5b1c4bb5b48ef3c59410e61af18d268a6
 Working tree at intake: clean. Current edits are confined to the bootstrap,
-ecc-work/ecc-plan/ecc-view, feature-task-file and phase-coordination references,
+newpear-work/ecc-plan/ecc-view, feature-task-file and phase-coordination references,
 README, Vietnamese guide, workflow-entrypoints scenarios; new files are
 personal-ecc/references/work-quality-contract.md and this plan. All are present
 locally; no upstream/runtime/profile/hook file changed.
@@ -128,7 +128,7 @@ replay completed effects, query DB or publish because a plan mentions commands.
 
 ## Material Change History
 
-- 2026-11-25: User approved adapting the two upstream skills into ecc-work with
+- 2026-11-25: User approved adapting the two upstream skills into newpear-work with
   evidence-first assignments, safe recovery and right-sized final reflection.
 - 2026-11-25: Implemented personal contract, routed work/plan/view/bootstrap and
   artifact/phase/docs/scenarios; no runtime/hook/profile changes.

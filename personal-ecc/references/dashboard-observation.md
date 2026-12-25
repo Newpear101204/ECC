@@ -1,7 +1,7 @@
 # Dashboard Observation Runbook (Deferred)
 
 Archived implementation reference only. The user deferred the browser dashboard
-and display-only recording. Do not follow this runbook in ordinary ecc-work,
+and display-only recording. Do not follow this runbook in ordinary newpear-work,
 ecc-plan or ecc-view work. Re-enabling it requires an explicit user request.
 Keep real coordination and managed execution evidence as before.
 
@@ -12,7 +12,7 @@ managed executor's worktree/review/integration gates.
 
 Resolve commands against the shared ECC checkout. Keep the explicit run path and
 any verified view URL in the task's existing context/handoff. The main AI performs
-these internal steps; users normally invoke ecc-work and ecc-view, not each command.
+these internal steps; users normally invoke newpear-work and ecc-view, not each command.
 
 ## 1. Start at Intake
 

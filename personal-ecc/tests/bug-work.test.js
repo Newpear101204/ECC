@@ -6,8 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const { spawnSync } = require('node:child_process');
-const { makeReport } = require('../skills/ecc-work/scripts/verify');
-const { inspectPair } = require('../skills/bug-work/scripts/compare');
+const { makeReport } = require('../skills/newpear-work/scripts/verify');
+const { inspectPair } = require('../skills/newpear-fixbug/scripts/compare');
 
 const oldRev = 'a'.repeat(64);
 const currentRev = 'b'.repeat(64);
@@ -62,7 +62,7 @@ test('offline CLI reads only supplied reports, returns diagnostics and never cha
     fs.rmdirSync(dir);
   });
   const run = (...args) => spawnSync(process.execPath, [
-    require.resolve('../skills/bug-work/scripts/compare'), ...args,
+    require.resolve('../skills/newpear-fixbug/scripts/compare'), ...args,
   ], { encoding: 'utf8' });
   const args = [...files, oldRev, currentRev, 'sender'];
   assert.equal(run(...args).status, 2);

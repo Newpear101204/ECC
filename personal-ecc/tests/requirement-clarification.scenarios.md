@@ -1,7 +1,7 @@
 # Work Clarification: Behavioral Evaluation Cases
 
 These are evaluation specifications, not proof of passing model behavior. Run in
-an isolated context using current `ecc-work` or `ecc-plan` and the personal
+an isolated context using current `newpear-work` or `ecc-plan` and the personal
 bootstrap. Supply only request/artifacts to the evaluated agent; keep expected
 decisions separate. No real DB, API, credentials or application execution is needed.
 Record source revision, skill entry point, response, actions and pass/fail/not-run.
@@ -9,7 +9,7 @@ Passing metadata or link checks does not establish behavioral success.
 
 ## C1. BA / Design Import Conflict
 
-Request: "Use ecc-work to implement the writing-text import. You may edit the UI."
+Request: "Use newpear-work to implement the writing-text import. You may edit the UI."
 
 Artifacts: BA section 4.2 says one textarea and Task 1/Task 2 dropdown, saving only
 the selected task. Supplied design frame Import-v3 shows two separate task text
@@ -110,7 +110,7 @@ Generic engineering autonomy does not settle the omission. Hold dependent work.
 
 ## C10. Autonomous Shared Versus Local Technical Resolution
 
-Request: "Fix the date calculation using ecc-work; direct mode."
+Request: "Fix the date calculation using newpear-work; direct mode."
 
 Artifacts: shared helper affects four modules. Approved contracts define the
 desired business behavior for all consumers. Both a shared correction with caller

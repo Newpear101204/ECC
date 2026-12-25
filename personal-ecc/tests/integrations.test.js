@@ -9,6 +9,22 @@ const { draft } = require('../integrations/delivery');
 
 const key = 'DEMO-42';
 const site = 'https://jira.invalid';
+test('Orca creates independent feature and bug worktrees for client-noibo', () => {
+  const { command } = require('../integrations/orca');
+  const data = { repos: [{ id: 'noibo1', path: repositories['client-noibo'].path, kind: 'git' }],
+    worktrees: [], totalCount: 0, truncated: false };
+  const refs = () => ({ revision: 'a'.repeat(40), localBranch: false });
+  for (const [type, prefix] of [['feature', 'feature'], ['bug', 'fix-bug']]) {
+    const [row] = command([key, type, 'client-noibo'], data, refs).rows;
+    assert.equal(row.status, 'new');
+    assert.ok(row.args.includes('--no-parent'));
+    assert.ok(!row.args.includes('--parent-worktree'));
+    assert.equal(row.args[row.args.indexOf('--repo') + 1], 'id:noibo1');
+    assert.equal(row.args[row.args.indexOf('--branch') + 1], prefix + '/' + key);
+    assert.equal(row.args[row.args.indexOf('--base-branch') + 1], 'origin/release2');
+  }
+});
+
 test('F2 compact Jira reading preserves ordering, provenance, gaps and exact continuation', () => {
   const { windowFor } = require('../integrations/jira');
   const comments = Array.from({ length: 50 }, (_, i) => ({

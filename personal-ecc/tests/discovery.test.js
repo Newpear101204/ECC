@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const { spawnSync, execFileSync } = require('node:child_process');
-const cli = path.resolve(__dirname, '../skills/ecc-work/scripts/verify.js');
+const cli = path.resolve(__dirname, '../skills/newpear-work/scripts/verify.js');
 
 function fixture(t) {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'ecc-b4-'));
@@ -249,7 +249,7 @@ test('Jest and Vitest JSON protocol with fixed runner fixtures', (t) => {
   }
 });
 test('pytest result protocol rejects setup and wrong-file evidence', () => {
-  const { capture } = require('../skills/ecc-work/scripts/adapters');
+  const { capture } = require('../skills/newpear-work/scripts/adapters');
   const file = 'tests/test_sample.py';
   const run = (data) =>
     capture(

@@ -24,7 +24,7 @@ Review (source review). Before that suffix on every other row append
 using the [observed path](../../../integrations/delivery.md#required-versus-exercised-paths).
 Keep a concrete observation before the proof. Supply fresh coordinator JSON
 containing item and any separate integration result via stdin to
-`node personal-ecc/skills/ecc-work/scripts/completion.js task.md revision --inputs`.
+`node personal-ecc/skills/newpear-work/scripts/completion.js task.md revision --inputs`.
 This derives the required IDs from the reconciled item. An ID-only pass
 cannot replace this check. For multiple repos use the ordinary table check
 plus the integrated delivery check for per-repo bindings. Keep original
@@ -37,7 +37,7 @@ diff, never copied from results. Give required independent review or detection
 a separate ID. Never execute text from a plan.
 
 ```sh
-node personal-ecc/skills/ecc-work/scripts/completion.js "path/to/task.md" revision AC1
+node personal-ecc/skills/newpear-work/scripts/completion.js "path/to/task.md" revision AC1
 ```
 
 For an active [recovery](recovery.md), include its affected IDs and required

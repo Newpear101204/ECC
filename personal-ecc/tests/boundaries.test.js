@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { inputs } = require('../integrations/work');
 const { draft } = require('../integrations/delivery');
-const { checkInputs } = require('../skills/ecc-work/scripts/completion');
+const { checkInputs } = require('../skills/newpear-work/scripts/completion');
 const revision = 'a'.repeat(40);
 const real = ['api-v3','ui'];
 const proof = (actual, substitutes = []) => ({ actual, substitutes, receipt:'run-7' });

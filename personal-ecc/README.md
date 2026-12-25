@@ -38,7 +38,7 @@ global `AGENTS.override.md` blocks setup until its precedence is resolved.
 
 For named tickets and cross-repository work see the optional
 [integration guide](integrations/README.md). Ask from any project, e.g.
-`$ecc-work Handle DEMO-42`, `$bug-work Diagnose DEMO-42 only`, or
+`$newpear-work Handle DEMO-42`, `$newpear-fixbug Diagnose DEMO-42 only`, or
 `Handle DEMO-42` for intent-based routing. No provider setup is required
 for ordinary local work. Worktree setup and Git/Jira writes have separate gates.
 
@@ -54,23 +54,34 @@ overlay instead of modifying upstream catalogs or package/install configuration.
 | `personal-ecc/rules/` (optional) | Personal rule overrides using the upstream directory layout | No; open a new session |
 | Upstream `rules/` | Shared base rules updated from upstream | No; open a new session |
 
-The profile selects `ecc-work`, `ecc-view`, `ecc-plan`, `ecc-project-rules`, `bug-work`,
+The profile selects `newpear-work`, `ecc-view`, `newpear-retro`, `ecc-plan`, `ecc-project-rules`, `newpear-fixbug`,
 `bug-intake`, `bug-diagnose`, `bug-plan`, `bug-fix`, and `bug-review`. Skill names
 resolve under `personal-ecc/skills/`. Removing a name from the profile does not
 delete an existing installed link; retire that link explicitly if needed.
 
+### Current-session retrospective
+
+Invoke [`$newpear-retro`](skills/newpear-retro/SKILL.md) explicitly in the Codex
+thread you want to review. Optionally name a task or checkpoint to focus on.
+It reads local history with Node, reports evidence and limitations in chat
+and stops. No scheduled scans, additional database or automatic edits.
+Filtered excerpts enter the current model context and may remain in normal
+provider logs. Filtering cannot guarantee removal of all sensitive data.
+Use only where sharing the session with the current model is appropriate.
+Run `node personal-ecc/setup.js` after pulling this addition on another machine.
+
 ### Coordinated bug work
 
-Use [`$bug-work`](skills/bug-work/SKILL.md) to handle a defect through
+Use [`$newpear-fixbug`](skills/newpear-fixbug/SKILL.md) to handle a defect through
 diagnosis, impact, plan approval, reproduction, repair, verification, review
 and handoff. Examples:
 
-- `$bug-work Diagnose this failed export only.`
-- `$bug-work Plan a correction for duplicated reminders. Stop before edits.`
-- `$bug-work Handle this crash.` Expect a plan first, then approve the fix.
-  By default you run checks. Full bug-work includes a request for read-only
+- `$newpear-fixbug Diagnose this failed export only.`
+- `$newpear-fixbug Plan a correction for duplicated reminders. Stop before edits.`
+- `$newpear-fixbug Handle this crash.` Expect a plan first, then approve the fix.
+  By default you run checks. Full newpear-fixbug includes a request for read-only
   review after you confirm the current patch, unless you exclude review.
-- `$bug-work Diagnose and fix this crash now. Run only the offline parser test.`
+- `$newpear-fixbug Diagnose and fix this crash now. Run only the offline parser test.`
   This authorizes scoped editing and that test. Other execution stays restricted.
 
 ### Standalone bug stages
@@ -207,7 +218,7 @@ re-enabling them requires an explicit user request. This does not change adaptiv
 planning, parallel dispatch/refill, dependencies, review, recovery or permissions.
 Prepared is not dispatched, and a raw running claim is not proof of a live agent.
 
-Start with `$ecc-work` and a task or BA reference; use `$ecc-view` to inspect the
+Start with `$newpear-work` and a task or BA reference; use `$ecc-view` to inspect the
 current task/run. The user can choose auto, direct/no-agent, or team work for the
 task. "Approved, implement it" continues the agreed plan without repeating its
 permissions or database rules. Publication and execution remain within the scope
@@ -221,7 +232,7 @@ and the same file across sessions. See the [portable feature file contract](refe
 The file transfers task context, not uncommitted code or native-agent sessions.
 No additional JSON run, dashboard, agents or publication permission follows from it.
 
-ecc-work also adapts agent-harness-construction and agent-self-evaluation through
+newpear-work also adapts agent-harness-construction and agent-self-evaluation through
 the [work quality contract](references/work-quality-contract.md). Define completion
 evidence and safe result/recovery contracts before work. Every worker receives a
 definition of completion and must self-check criteria, current evidence and gaps,

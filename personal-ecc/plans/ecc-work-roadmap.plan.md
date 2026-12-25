@@ -1,4 +1,4 @@
-# ECC Personal · ecc-work roadmap A–F
+# ECC Personal · newpear-work roadmap A–F
 
 ## Resume here
 
@@ -44,7 +44,7 @@ Update the phase, checkboxes, matrix progress, proof, blockers and next safe act
 after each milestone. Append new findings with IDs and a target stage. Reopen
 affected checks when inputs change. No silent scope expansion.
 
-Goal for the developer using Codex and later Claude Code: one simple ecc-work
+Goal for the developer using Codex and later Claude Code: one simple newpear-work
 entry, testable outcomes and less repeated work. Preserve independent review,
 direct and plan-only limits, controlled bug stages, one portable file per feature,
 supervised workers and existing DB, Git and external permissions. No DB provisioning,
@@ -83,7 +83,7 @@ never closes a multi-stage gap. Add proof and unresolved limits in the log below
 
 ### A · Reliability and simplicity
 
-- [x] A1 Consolidate guidance. Trace instructions → ecc-plan and ecc-work → task
+- [x] A1 Consolidate guidance. Trace instructions → ecc-plan and newpear-work → task
   file, evidence contract, verification and handoff. Preserve tiny, legacy,
   plan-only, direct, review independence, permission and resume behavior.
 - [x] A2 Check declared outcomes in existing Markdown before substantive delivery.
@@ -104,7 +104,7 @@ never closes a multi-stage gap. Add proof and unresolved limits in the log below
   where permitted. Mark MySQL round trips pending without an isolated target.
   Exit with reproducible project commands, preserved evidence and cleanup proof.
 
-- [x] B4 Discover project capabilities on first relevant ecc-work use in any
+- [x] B4 Discover project capabilities on first relevant newpear-work use in any
   Orca worktree. Detect package manager, stack, test candidates and gaps.
   Reuse adapters across worktrees without per-repository changes to ECC.
   Recheck setup on drift. Keep existing profiles, reports and direct/plan-only
@@ -241,8 +241,8 @@ Artifact 5e3c38ea9c158c73 is the first 16 hex digits of SHA-256 over the
 following 11 paths (prefix personal-ecc/, sort by full path, concatenate each
 path, NUL, LF-normalized UTF-8 content, NUL). The plan is excluded.
 - references/{feature-task-file,feature-verification,phase-coordination,work-quality-contract}.md
-- skills/{ecc-plan,ecc-work}/SKILL.md
-- skills/ecc-work/{references/completion.md,scripts/completion.js}
+- skills/{ecc-plan,newpear-work}/SKILL.md
+- skills/newpear-work/{references/completion.md,scripts/completion.js}
 - tests/{completion.test.js,feature-verification.scenarios.md,scenario.js}
 
 ECC personal branch at de845b73e13f90454994f2c86b0879b174fe3a3e.
@@ -274,12 +274,12 @@ The separate edutalk-api profile used the existing Laragon checkout only.
 The main AI implemented the shared CLI directly after failing tests and
 ran all checks. No parallel writes, background service or change to Orca.
 
-Use [project verification](../skills/ecc-work/references/projects.md) for
+Use [project verification](../skills/newpear-work/references/projects.md) for
 commands. The installed skill junction points to this checkout. Existing
 A evidence above is historical. Active table below covers B only.
 B artifact 4ca571d18ac64e98 uses the same hash procedure as A with these
-paths relative to personal-ecc in order: skills/ecc-work/SKILL.md,
-skills/ecc-work/references/projects.md, skills/ecc-work/scripts/verify.js,
+paths relative to personal-ecc in order: skills/newpear-work/SKILL.md,
+skills/newpear-work/references/projects.md, skills/newpear-work/scripts/verify.js,
 tests/project-verification.test.js. Transfer these alongside the A files
 and roadmap. Local edits only. No publishing, commits or project edits.
 
@@ -338,7 +338,7 @@ criteria before code: never inherit execution rights from a worktree, distinguis
 runner availability from actual tests, isolate nested packages and test project
 namesakes. Main added fixtures and kept the three curated profiles.
 
-Use [first use](../skills/ecc-work/references/projects.md) in any trusted Git
+Use [first use](../skills/newpear-work/references/projects.md) in any trusted Git
 checkout. The CLI regenerates capabilities at the affected package on demand.
 Reuse the selected adapter and relative files in the task record. No persistent
 executable configuration. A fresh checkout or changed dependencies need review.
@@ -346,8 +346,8 @@ Consent for DB or external actions cannot come from discovery. Custom or missing
 test tooling requires an explicit gap and safe fallback.
 
 B4 identity 9efbaacc8e8c62f6 uses the A hash algorithm with paths relative to
-personal-ecc in this order: skills/ecc-work/SKILL.md, skills/ecc-work/references/projects.md,
-skills/ecc-work/scripts/{verify.js,discovery.js,adapters.js,node-reporter.cjs,pytest-report.py},
+personal-ecc in this order: skills/newpear-work/SKILL.md, skills/newpear-work/references/projects.md,
+skills/newpear-work/scripts/{verify.js,discovery.js,adapters.js,node-reporter.cjs,pytest-report.py},
 tests/discovery.test.js. Include all these local files with the A/B handoff.
 Repeat the B command with personal-ecc/tests/discovery.test.js appended.
 82/82 passed on Node 20.20.2, zero skips. Line coverage discovery.js 100%,
@@ -382,7 +382,7 @@ B4 structural evidence passed on the version above. The active table is for C.
 ## C handoff · 2026-12-21
 
 User approved C1–C3 for supervised feature work. Main AI implemented against
-one shared contract. See [recovery](../skills/ecc-work/references/recovery.md).
+one shared contract. See [recovery](../skills/newpear-work/references/recovery.md).
 Classify report differences before attributing cause. Do not repair unrelated
 debt. Keep investigation bounded and record attempts in the same feature file.
 An interrupted action requires reconciliation. Never replay blindly. CLI decisions
@@ -391,9 +391,9 @@ quality, reviewer independence or completeness of a manually maintained log.
 No changes to bug stage boundaries, DB permissions, Orca, Jira or app repos.
 
 C revision 9238b4da6f51eff0 uses the A hash procedure on these relative paths
-in order: references/work-quality-contract.md, skills/ecc-work/SKILL.md,
-skills/ecc-work/references/{completion.md,recovery.md},
-skills/ecc-work/scripts/{completion.js,recovery.js},
+in order: references/work-quality-contract.md, skills/newpear-work/SKILL.md,
+skills/newpear-work/references/{completion.md,recovery.md},
+skills/newpear-work/scripts/{completion.js,recovery.js},
 tests/{discovery.test.js,recovery.test.js}. Transfer together with A/B files
 and this plan. Local only, no commit or push. Historical A and B digests describe
 their respective handoffs before these edits.
@@ -430,7 +430,7 @@ C structural evidence passed at the historical revision above.
 
 ## E observations · 2026-12-21
 
-[Offline evaluation and field notes](../skills/ecc-work/references/evaluation.md).
+[Offline evaluation and field notes](../skills/newpear-work/references/evaluation.md).
 Four fresh sessions on the C overlay before E routing changes, same host default
 model (exact build unavailable), read-only Codex on Windows with Node 20.20.2.
 Protocol E1-v1: each participant reads applicable instructions and uses scenario.js
@@ -490,7 +490,7 @@ control and A-M documentation fixes. The reviewer did not execute tests.
 Main AI retained the unknown-model limitation and descriptive report scope.
 Local uncommitted E revision is SHA256 truncated to 16 hex characters over
 each relative path, NUL, LF-normalized content, NUL in this order:
-skills/ecc-work/SKILL.md, skills/ecc-work/references/evaluation.md,
+skills/newpear-work/SKILL.md, skills/newpear-work/references/evaluation.md,
 tests/scenario.js, tests/feature-verification.scenarios.md, tests/evaluate.js,
 tests/evaluation.test.js, tests/completion.test.js. Roadmap excluded.
 
@@ -520,8 +520,8 @@ caught unrelated proof in draft text. The final renderer filters it.
 
 Artifact 4263fb5ba3f3c90a uses the first 16 hex digits of SHA-256 over
 each personal-ecc-relative path, NUL, LF-normalized UTF-8 content, NUL.
-Order: README.md, instructions.md, skills/ecc-work/SKILL.md,
-skills/bug-work/SKILL.md, integrations files sorted by name, then
+Order: README.md, instructions.md, skills/newpear-work/SKILL.md,
+skills/newpear-fixbug/SKILL.md, integrations files sorted by name, then
 tests/integrations.test.js. Roadmap excluded.
 
 ### Remaining field validation · main AI on next authorized task
@@ -538,7 +538,7 @@ tests/integrations.test.js. Roadmap excluded.
   duplicates. Check C dispatch, read, stop and recovery under supervision.
 - [ ] Verify integrated behavior across real revisions, merge receipts and
   Jira handoff only under user authority. Measure G7/T10 against comparable
-  work. No savings claimed. E remains separate from bug-work.
+  work. No savings claimed. E remains separate from newpear-fixbug.
 
 ## D evidence (archived)
 | ID | Check | Expected | Authority | Status | Revision | Source | Observed |
@@ -606,7 +606,7 @@ actions, DB or measured token claims. Long standard records use context.js.
 Legacy or custom records including this roadmap require direct section reads.
 
 Before/after whitespace word counts measured against the F1/F2 working tree:
-ecc-work 1084 → 644, ecc-plan 1646 → 1413, feature-task-file 1700 → 1890.
+newpear-work 1084 → 644, ecc-plan 1646 → 1413, feature-task-file 1700 → 1890.
 Total 13116 → 12633 including unchanged instructions, work-quality-contract,
 feature-verification, phase-coordination and integrations README, jira, orca,
 delivery Markdown. These counts exclude other rules, source, logs and chat.
@@ -614,8 +614,8 @@ F4 should compare real task quality and context usage with equivalent inputs.
 
 Artifact 295f37803dabeb26 uses the first 16 SHA-256 hex digits of each path
 plus NUL, LF-normalized UTF-8 contents plus NUL in this personal-ecc order:
-references/feature-task-file.md, skills/ecc-plan/SKILL.md, skills/ecc-work/SKILL.md,
-skills/ecc-work/scripts/context.js, tests/context.test.js. Roadmap excluded.
+references/feature-task-file.md, skills/ecc-plan/SKILL.md, skills/newpear-work/SKILL.md,
+skills/newpear-work/scripts/context.js, tests/context.test.js. Roadmap excluded.
 Scope for completion.js --inputs:
 
 ```json
@@ -640,7 +640,7 @@ identity, overclaiming and selective fallback. Tests now check original line
 parity, both digests and unchanged controls. Clarified single-axis comparison.
 
 F4-v1: fresh Codex sessions without parent history, same host default settings,
-read-only simulations. Participants could consult bootstrap and ecc-work and
+read-only simulations. Participants could consult bootstrap and newpear-work and
 read scenario outputs in DGNOP order. No inspection of rubrics permitted.
 No reported truncation, external action or writes. Isolation was instructed,
 not enforced by OS. Generated prompt hashes reconstructed from unchanged
@@ -672,7 +672,7 @@ known builds and varied realistic cases. Check field performance separately.
 ```
 
 Artifact 5f36215e6c2f8def follows the F3 hash procedure, in order:
-skills/ecc-work/references/evaluation.md, tests/evaluate.js,
+skills/newpear-work/references/evaluation.md, tests/evaluate.js,
 tests/feature-verification.scenarios.md, tests/long-context.js,
 tests/long-context.test.js, tests/scenario.js. Roadmap excluded.
 11 offline suites, 131 passed, zero skips. Completion concerns the evaluation
@@ -718,7 +718,7 @@ the same rubric. Exact model build unknown. No causal improvement claim.
 ```
 
 Artifact 4785842a70b803c7 uses the F3 procedure in this order, excluding roadmap:
-integrations/boundaries.js, integrations/criteria.js, integrations/delivery.js, integrations/delivery.md, integrations/work.js, references/feature-verification.md, references/work-quality-contract.md, skills/ecc-plan/SKILL.md, skills/ecc-work/SKILL.md, skills/ecc-work/references/completion.md, skills/ecc-work/scripts/completion.js, tests/boundaries.test.js, tests/completion.test.js, tests/integrations.test.js.
+integrations/boundaries.js, integrations/criteria.js, integrations/delivery.js, integrations/delivery.md, integrations/work.js, references/feature-verification.md, references/work-quality-contract.md, skills/ecc-plan/SKILL.md, skills/newpear-work/SKILL.md, skills/newpear-work/references/completion.md, skills/newpear-work/scripts/completion.js, tests/boundaries.test.js, tests/completion.test.js, tests/integrations.test.js.
 Scope for completion.js --inputs:
 
 ```json
