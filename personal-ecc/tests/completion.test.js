@@ -8,7 +8,7 @@ const os = require('node:os');
 const { spawnSync } = require('node:child_process');
 const { check } = require('../skills/newpear-work/scripts/completion');
 
-const row = '| OLD | read old | exact names | local | passed | rev-2 | test | sender received Mai |';
+const row = '| OLD | read old | exact names | local | passed | rev-2 | test | sender received Mai [execution=executed] |';
 const record = [
   '# Work', '## ECC evidence',
   '| ID | Check | Expected | Authority | Status | Revision | Source | Observed |',
@@ -24,14 +24,16 @@ test('F1 local checks bind observations to approved inputs independently of resu
     { id: 'OLD', repo: 'admin', requirement: 'BA1', source: 'request #1', expected: 'Mai',
       status: 'settled', contract: 'BE1', path:['sender'] }] };
   const stamps = inputs(item).checks.admin;
-  const md = record.replace('NEW', 'Review').replace(/(OLD|Review) \| (.*) \|$/gm,
+  const md = record.replaceAll(' [execution=executed]', '').replace('NEW', 'Review').replace(/(OLD|Review) \| (.*) \|$/gm,
     (_, id, cells) => id + ' | ' + (id === 'Review' ? cells.replace('| test |','| review |') : cells) +
-      (id === 'Review' ? '' : ' [proof={"actual":["sender"],"substitutes":[],"receipt":"run-1"}]') +
+      (id === 'Review' ? '' : ' [proof={"actual":["sender"],"substitutes":[],"receipt":"run-1","execution":"executed"}]') +
       ' [input=' + stamps[id] + '] |');
-  assert.deepEqual(checkInputs(md, 'rev-2', item), []);
+  assert.ok(checkInputs(md, 'rev-2', item).includes('OLD Expected differs from approved criterion'));
+  const aligned = md.replace('exact names', 'Mai');
+  assert.deepEqual(checkInputs(aligned, 'rev-2', item), []);
   assert.ok(checkInputs(record, 'rev-2', item).length);
-  for (const change of [{ requirement: 'BA2' }, { contract: 'BE2' }])
-    assert.ok(checkInputs(md, 'rev-2', { ...item, criteria: [{ ...item.criteria[0], ...change }] }).length);
+  for (const change of [{ requirement: 'BA2' }, { contract: 'BE2' }, { verification: 'fixture2' }])
+    assert.ok(checkInputs(aligned, 'rev-2', { ...item, criteria: [{ ...item.criteria[0], ...change }] }).length);
 });
 
 test('accepts matching records including CRLF and preserves declared provenance', () => {
@@ -117,4 +119,18 @@ test('scenario CLI separates the answer key and rejects bad inputs', () => {
   assert.match(run('D', 'rubric').stdout, /focused check/);
   assert.equal(run('Z').status, 1);
   assert.equal(run('D', 'bad').status, 1);
+});
+
+test('plain runtime rows need one explicit execution marker', () => {
+  for (const source of ['test','user','demo'])
+    for (const tag of ['', ' [execution=cached]', ' [execution=unknown]', ' [execution=cached] [execution=executed]'])
+      assert.ok(verify(record.replace('test',source).replace(' [execution=executed]',tag)).length);
+});
+
+test('standalone static evidence must be explicit', () => {
+  for (const source of ['inspection','review']) {
+    const rowSet = record.replace('test',source).replace(' [execution=executed]', '');
+    assert.ok(verify(rowSet).length);
+    assert.deepEqual(verify(rowSet.replace('Mai', 'Mai [static]')), []);
+  }
 });

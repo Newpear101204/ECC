@@ -7,6 +7,7 @@ const os = require('node:os');
 const { createHash } = require('node:crypto');
 const { TextDecoder } = require('node:util');
 
+const { observeTool, summarize } = require('./tool-outcomes');
 const PAGE = 20;
 const LIMIT = 16 * 1024 * 1024;
 const decoder = new TextDecoder('utf-8', { fatal: true });
@@ -129,8 +130,8 @@ function record(state, row, id) {
   if (row.type === 'event_msg') return countEvent(c, p.type);
   if (row.type !== 'response_item') return;
   if (p.type === 'message') message(state, p, row.timestamp);
-  if (['function_call', 'custom_tool_call'].includes(p.type)) c.calls++;
-  if (['function_call_output', 'custom_tool_call_output'].includes(p.type)) c.outputs++;
+  if (['function_call','custom_tool_call','function_call_output','custom_tool_call_output'].includes(p.type))
+    observeTool(state, p);
 }
 
 function consume(state, line, id) {
@@ -178,13 +179,13 @@ async function read(opts) {
     check(stat.isFile() && bytes > 0 && bytes <= stat.size, 'invalid-snapshot');
     const counts = { user: 0, assistant: 0, compactions: 0, malformed: 0, calls: 0, outputs: 0,
       started: 0, completed: 0, aborted: 0, rollbacks: 0, omittedParts: 0, empty: 0, withheld: 0, clipped: 0 };
-    const state = { counts, lines: 0, bytes: 0, page: opts.page, items: [] };
+    const state = { pairs:new Map(), counts, lines: 0, bytes: 0, page: opts.page, items: [] };
     const digest = await scan(handle, bytes, state, id);
     check(!opts.digest || digest === opts.digest, 'snapshot-changed');
     const pages = Math.ceil((counts.user + counts.assistant) / PAGE);
     check(!opts.page || opts.page <= pages, 'page-out-of-range');
     const partial = counts.malformed || counts.rollbacks || counts.empty || !pages;
-    return { status: partial ? 'partial' : 'ok', bytes, digest, lines: state.lines, counts, pages,
+    return { status: partial ? 'partial' : 'ok', bytes, digest, lines: state.lines, counts, pages, ...summarize(state, PAGE),
       ...(opts.page ? { page: opts.page, items: state.items, nextPage: opts.page < pages ? opts.page + 1 : null } : {}) };
   } finally { await handle.close(); }
 }

@@ -9,6 +9,7 @@ const { triage, next } = require('../skills/newpear-work/scripts/recovery');
 function report(cases, revision = 'a', environment = '1') {
   const rows = Object.entries(cases).map(([id, value]) => ({
     id,
+    execution: value === '-' ? 'not-run' : 'executed',
     status: value === '-' ? 'skipped' : value ? 'failed' : 'passed',
     cause: value === '-' ? '' : value.repeat(64),
   }));
@@ -68,12 +69,12 @@ const record = (events, source = 'review', rev = 'v2') =>
   events +
   '\n\n## ECC evidence\n| ID | Check | Expected | Authority | Status | Revision | Source | Observed |\n' +
   '|---|---|---|---|---|---|---|---|\n' +
-  '| AC1 | sender check | correct code | local | passed | v2 | test | expected code |\n' +
+  '| AC1 | sender check | correct code | local | passed | v2 | test | expected code [execution=executed] |\n' +
   '| R1 | inspect | old and new | local | passed | ' +
   rev +
   ' | ' +
   source +
-  ' | non-author verified |';
+  ' | non-author verified [static] |';
 const decide = (events, v = 'v1') => next(events, 'AC1', v).action;
 
 test('C2 only explicit fresh cause, scope and authority permit a bounded attempt', () => {

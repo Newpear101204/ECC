@@ -42,10 +42,18 @@ function readTable(markdown) {
   return section.slice(0, stop < 0 ? section.length : stop).map(cells);
 }
 
-function issuesForRow(row, revision) {
+function issuesForRow(row, revision, bound) {
   const [id, , , , status, checked, source] = row;
   if (row.length !== columns.length || !validId(id)) return ['Malformed evidence row'];
+  const runtime = ['test', 'user', 'demo'].includes(source);
+  const observation = row[7].split('[execution=');
+  const suffix = runtime ? ' [execution=executed]' : ' [static]';
+  const detail = row[7].slice(0, -suffix.length).trim();
+  const valid = bound
+    ? observation.length === 1 && !row[7].includes('[static]')
+    : row[7].endsWith(suffix) && !missing(detail) && !/\[(?:proof=|execution=|static\])/.test(detail);
   return [
+    ...(valid ? [] : [id + ' missing observation or conflicting execution evidence']),
     ...columns.filter((_, i) => missing(row[i])).map(name => id + ' missing ' + name),
     ...(status === 'passed' ? [] : [id + ' has no recorded pass']),
     ...(revision === checked ? [] : [id + ' revision mismatch']),
@@ -55,6 +63,10 @@ function issuesForRow(row, revision) {
 
 /** Compare recorded structure with independently supplied scope and artifact identity. */
 function check(markdown, revision, ids) {
+  return checkTable(markdown, revision, ids, false);
+}
+
+function checkTable(markdown, revision, ids, bound) {
   if (missing(revision) || !ids.length || ids.some(id => !validId(id)) ||
       new Set(ids).size !== ids.length) return ['Supply current revision and unique expected IDs'];
   const rows = readTable(markdown);
@@ -67,7 +79,7 @@ function check(markdown, revision, ids) {
     if (!expected.has(id)) gaps.push('Unexpected criterion');
     if (found.has(id)) gaps.push('Duplicate criterion');
     found.add(id);
-    gaps.push(...issuesForRow(row, revision));
+    gaps.push(...issuesForRow(row, revision, bound));
   }
   try {
     // The history parser also detects detached events and malformed headings.
@@ -78,18 +90,27 @@ function check(markdown, revision, ids) {
   return [...gaps, ...ids.filter(id => !found.has(id)).map(id => 'Missing ' + id)];
 }
 
+function parseProof(parts) {
+  const raw = parts.length === 2 && parts[1].endsWith(']') ? parts[1].slice(0,-1) : '';
+  // Proof keys are plain ASCII. Reject ambiguous overrides before JSON.parse.
+  const keys = [...raw.matchAll(/"([^"]*)"\s*:/g)].map(match => match[1]);
+  if (keys.some(key => key.includes('\\')) || new Set(keys).size !== keys.length)
+    throw Error('Ambiguous proof');
+  return JSON.parse(raw);
+}
+
 function checkInputs(markdown, revision, item, integration) {
   const { inputs } = require('../../../integrations/work');
   const { proofGap, integrationGap } = require('../../../integrations/boundaries');
   const baseline = inputs(item);
   if (item.repos.length !== 1) return ['Use per-repo and integrated delivery evidence'];
   const expected = baseline.checks[item.repos[0]];
-  const gaps = check(markdown, revision, Object.keys(expected));
+  const gaps = checkTable(markdown, revision, Object.keys(expected), true);
   if (item.uncertain !== undefined && (!Array.isArray(item.uncertain) || item.uncertain.length))
     gaps.push('Uncertain effects');
   const issue = integrationGap(item,[{repo:item.repos[0],revision}],baseline,integration);
   if (issue) gaps.push(issue);
-  for (const [id,,,,,,source,observed] of readTable(markdown) || []) {
+  for (const [id,,expectedCell,,,,source,observed] of readTable(markdown) || []) {
     const suffix = ' [input=' + expected[id] + ']';
     const observation = observed?.slice(0, -suffix.length) || '';
     const parts = observation.split(' [proof=');
@@ -99,9 +120,12 @@ function checkInputs(markdown, revision, item, integration) {
       if (source !== 'review') gaps.push('Review requires review evidence');
       continue;
     }
-    const path = item.criteria.find(c => c.id === id)?.path;
+    const criterion = item.criteria.find(c => c.id === id);
+    if (expectedCell !== criterion?.expected)
+      gaps.push(id + ' Expected differs from approved criterion');
+    const path = criterion?.path;
     try {
-      const proof = parts.length === 2 && parts[1].endsWith(']') && JSON.parse(parts[1].slice(0,-1));
+      const proof = parseProof(parts);
       const reason = proofGap(path,proof,source);
       if (reason) gaps.push(id + ': ' + reason);
     } catch { gaps.push('Malformed proof for ' + id); }

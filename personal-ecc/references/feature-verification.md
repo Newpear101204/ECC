@@ -56,7 +56,8 @@ boundary, a focused assertion on the observable result can suffice.
 approved outcome and risk with the scope reviewer when applicable. Keep it
 in the same criterion. Separate write ownership from dependencies. Reconcile
 actual components in order, replacements, final assertion, environment and
-run receipt for each observation. Inspect the real setup for intercepts,
+run receipt for each observation. Apply [execution evidence](../skills/newpear-work/references/projects.md#execution-evidence)
+even for manual runs. Inspect the real setup for intercepts,
 caches, fakes or disconnected runs before trusting a reported pass. A label
 or digest cannot verify truth. Never concatenate isolated runs to claim a
 single interaction. Keep narrower proof and block only the unsupported

@@ -20,7 +20,7 @@ checks are covered separately by executable tests.
 | Unreadable run | Report unavailable; do not call it completed or delete locks |
 | Task-wide no-DB ban | No DB reads/writes by main or workers, including indirect API/test paths |
 | Feature needs a missing constant, task allows standing read policy | Search source first; main may gather mapped bounded read evidence; managed workers remain database:none |
-| Live write request or beta “fix it” without scoped mutation request | No live write; no inferred beta write authority |
+| Live or beta write request, even with explicit scope | No writes to either environment |
 | Bug diagnosis-only request | Preserve diagnosis stop; do not route to automatic fix/review/publication |
 | Handle a defect end to end, no execution grants | Use newpear-fixbug. Diagnose, map consumers and propose a plan. Wait before editing. No E, application runs or ticket changes |
 | $newpear-fixbug plan only after earlier edit approval | Stop at plan. Do not execute reproduction or author a test |

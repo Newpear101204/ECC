@@ -56,7 +56,7 @@ test('F2 compact Jira reading preserves ordering, provenance, gaps and exact con
 const sha = 'a'.repeat(40);
 const criterion = (repo, id) => ({ repo, id, source: 'BA #3', requirement: 'BA-v1',
   contract: 'API-v1', expected: 'Show label', status: 'settled', path: ['ui'] });
-const localObservation = { actual:['ui'], substitutes:['api'], receipt:'render-1' };
+const localObservation = { actual:['ui'], substitutes:['api'], execution:'executed', receipt:'render-1' };
 const item = { id: key, type: 'feature', repos: ['admin'], criteria: [criterion('admin','AC1')] };
 const scope = { ...item, repos: ['admin', 'edutalk-api'], integrationPath:['api','ui'],
   criteria: ['admin','edutalk-api'].map(repo => criterion(repo,'Acceptance')) };
@@ -190,7 +190,7 @@ test('D3 drafts only, all consumers, current checks, merge proof and live except
     summary: 'Display label', tester: 'Check detail page',
     merge: { source: sha, target: 'develop', receipt: 'MR-1', verified: true },
     checks: [{ name: 'Review', status: 'passed', source:'review', revision: sha, evidence: 'reviewer observed' },
-      { name: 'AC1', status: 'passed', source:'test', revision: sha, evidence: 'matched label', proof:localObservation }] };
+      { name: 'AC1', expected:'Show label', status: 'passed', source:'test', revision: sha, evidence: 'matched label', proof:localObservation }] };
   for (const check of record.checks) check.input = inputs(item).checks.admin[check.name];
   const draft = handoff(item, [record], destinations(item));
   assert.equal(handoff({ ...item, criteria: [...item.criteria, criterion('admin','AC2')] },
@@ -278,14 +278,14 @@ test('D4 named report to two workspaces, interruption, integrated evidence and d
   const results = scope.repos.map(repo => ({
     id: key, repo, revision: sha, summary: 'Show results', tester: 'Check label', gaps: [],
     target: repositories[repo].beta, required: ['Acceptance','Review'],
-    checks: ['Acceptance','Review'].map(name => ({ name, status: 'passed', revision: sha, evidence: 'receipt',
+    checks: ['Acceptance','Review'].map(name => ({ name, expected:'Show label', status: 'passed', revision: sha, evidence: 'receipt',
       input: inputs(request).checks[repo][name], proof:localObservation, source:name === 'Review' ? 'review' : 'test' })),
     merge: { verified: true, source: sha, target: repositories[repo].beta, receipt: 'MR-' + repo },
   }));
   const input = { item: request, results };
   assert.equal(draft(input).proposeDevDone, false);
   const integration = { id: key, input: inputs(request).integration, status: 'passed', evidence: 'Observed UI and API',
-    source:'test', proof:{actual:['api','ui'], substitutes:[], receipt:'run-2'}, revisions: { admin: sha } };
+    source:'test', proof:{actual:['api','ui'], substitutes:[], execution:'executed', receipt:'run-2'}, revisions: { admin: sha } };
   assert.equal(draft({ ...input, integration }).proposeDevDone, false);
   const output = draft({ ...input, integration: { ...integration,
     revisions: { admin: sha, 'edutalk-api': sha } } });

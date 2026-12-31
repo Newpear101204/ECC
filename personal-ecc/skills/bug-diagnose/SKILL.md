@@ -29,11 +29,8 @@ specific blocker and request only what is necessary. Do not mutate live data to
 make a hypothesis easier to test.
 
 Read [Database Evidence](references/database-evidence.md) when a hypothesis depends
-on stored data or the user requests a beta data operation. It defines environment
-routing, permitted reads, and the live/beta write boundaries. A scoped read-only
-MCP query is evidence collection, not permission to execute the application or
-alter data. A separately requested beta mutation must remain within that explicit
-request; diagnosis itself never authorizes it, and live remains read-only.
+on stored data. Resolve the environment first. Beta and live are read-only.
+A scoped MCP query does not authorize application or test execution.
 
 Do not develop an implementation plan, apply a fix, commit, deploy, mutate remote
 tickets, or invoke a later workflow from this stage. Return the diagnosis in the

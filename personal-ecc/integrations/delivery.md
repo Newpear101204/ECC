@@ -42,8 +42,8 @@ or blocked rows, including when old results exist.
     "summary":"What changed","tester":"Steps and expected results",
     "required":["AC1","Review"],"gaps":["Review pending"],
     "checks":[{"name":"AC1","input":"<observed AC1 stamp>","status":"passed","revision":"<exact source commit>",
-      "source":"test","evidence":"Rendered Paid for supplied 1",
-      "proof":{"actual":["ui"],"substitutes":["payment-api-v1"],"receipt":"fixture-run-17"}}],
+      "expected":"Show Paid for status 1","source":"test","evidence":"Rendered Paid for supplied 1",
+      "proof":{"actual":["ui"],"substitutes":["payment-api-v1"],"receipt":"fixture-run-17","execution":"executed"}}],
     "merge":null
   }]
 }
@@ -58,7 +58,12 @@ through UI use ["payment-api-v1","ui"]. The example above passes only the
 local UI check. Changing the required path expires old stamps. No defaults
 for legacy records. Reconcile against original sources and reverify.
 
-For every non-Review check supply source (test, demo or user), evidence,
+For every non-Review check record expected from the actual test or inspection
+contract at verification time. It must match the settled criterion verbatim.
+Check the assertion and observed behavior independently. Missing or changed
+expected values block handoff even with matching input stamps. Reconcile old
+records from original evidence and rerun if necessary. Never backfill blindly.
+Supply source (test, demo or user), evidence,
 and proof with actual ordered steps from one observation, substitutes
 (empty array when none), and a traceable nonsecret receipt. Use inspection
 only for an explicitly static ["inspection"] criterion. Review requires
@@ -70,6 +75,12 @@ Declare item.integrationPath (two or more steps) for multiple writable
 repos or a separate required integration check on one repo. Single-repo
 checks can otherwise cover external dependencies directly in criterion.path.
 An unexpected integration result must be reconciled, never silently dropped.
+For test, demo and user observations require proof.execution = executed.
+Record cached, unknown or not-run results as gaps. When fixtures, assertions
+or runtime inputs are external to the revision, include a concrete version
+or digest in each affected criterion's verification field before deriving
+stamps. Refresh it on change to invalidate dependent Review and integration.
+
 Use the same proof and source shape on integration. Missing, substituted,
 failed or stale required proof holds MR and Dev Done. Resolve active failures
 with fresh evidence and preserve history. No new execution authority.

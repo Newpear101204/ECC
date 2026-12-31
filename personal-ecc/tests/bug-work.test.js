@@ -14,7 +14,7 @@ const currentRev = 'b'.repeat(64);
 const env = 'e'.repeat(64);
 function report(revision, cases, environment = env) {
   const rows = Object.entries(cases).map(([id, status]) => ({
-    id, status, cause: status === 'failed' ? 'c'.repeat(64) : '',
+    id, status, execution: status === 'skipped' ? 'not-run' : 'executed', cause: status === 'failed' ? 'c'.repeat(64) : '',
   }));
   return makeReport({ project: 'admin', revision, environment }, rows,
     [Number(rows.some(row => row.status === 'failed'))]);

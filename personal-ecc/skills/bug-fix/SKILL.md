@@ -33,10 +33,8 @@ and stage-transition defaults for this personal workflow.
 Bounded read-only MCP inspection of the established bug environment is permitted
 to check data-dependent prerequisites or investigate feedback; it does not run
 the application or tests. Read [Database Evidence](../bug-diagnose/references/database-evidence.md)
-before DB inspection or a requested beta data operation. Live is always read-only.
-Beta is read-only unless the user proactively requests a specific record mutation
-and an authorized supported capability exists. An approved code-fix plan does not
-grant that permission. Keep this separate from application/test execution rights.
+before DB inspection. Live and beta are always read-only. Keep application and
+test execution permissions separate.
 
 Running a requested check does not authorize further external actions. Preserve
 the runtime's permission boundaries. Do not commit, push, deploy, mutate live

@@ -3,6 +3,11 @@
 ## Before the fix
 
 Identify the faulty source state, existing changes and relevant package.
+Apply [execution evidence](../../newpear-work/references/projects.md#execution-evidence)
+to reproduction and verification separately. A cached red or green leaves
+the pair inconclusive. Confirm the same failing behavior and assertion on
+both revisions before claiming recovery.
+
 Use [project verification](../../newpear-work/references/projects.md) for
 applicable discovery and comparable baseline methods within bug permissions.
 Inspect runner, scripts, hooks, test setup, environment and indirect effects

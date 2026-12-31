@@ -27,7 +27,7 @@ For the user's application confirmed to use these connections:
 | User-established environment | MCP server | Data permission |
 |---|---|---|
 | live / production | `mysql_live` | Read only, always |
-| beta / the application's beta testing environment | `mysql_beta` | Read only by default |
+| beta / the application's beta testing environment | `mysql_beta` | Read only, always |
 | Missing or conflicting environment | None selected | Resolve before querying |
 
 Reuse an explicit environment for the same task across stages and feedback.
@@ -48,29 +48,10 @@ or use a shell/direct driver/API to bypass a missing or read-only MCP capability
 
 ## Data Mutation Boundaries
 
-Live data is strictly read only, even if the user requests a write. This includes
-indirect writes through APIs, scripts, jobs, procedures, or transactions later
-rolled back. Do not propose a different access path to evade this rule.
-
-Beta `INSERT`, `UPDATE`, or `DELETE` requires a proactive, explicit user request
-for that operation, a clear target/scope and intended values, plus an available
-authorized write-capable tool. "Fix the beta bug", approval of a code plan, or
-permission to diagnose/test does not authorize data writes. A proposed data repair
-in a plan is not execution permission. Intake/planning/review do not become write
-stages; treat an explicitly requested beta data operation as separately authorized
-work without silently advancing the bug workflow.
-
-Before an authorized beta write, read the target/preconditions and bound the
-expected affected rows. Resolve missing action, predicate, values, or scope before
-mutation. Use supported transactions/conditional predicates and recovery measures
-appropriate to the operation. Check affected-row counts and read back only the
-relevant result. Stop on precondition drift, unexpected scope/counts, or uncertain
-outcomes; do not automatically retry a potentially completed write. Preserve
-original incident evidence separately from any user-authorized altered state.
-
-An explicit request does not create tool capability: if `execute_query` is read
-only, report that limitation without bypassing it. Do not change credentials,
-permissions, schema, or run migrations under permission for record-level DML.
+Live and beta are strictly read-only even for explicit requests. This includes
+indirect writes via APIs, scripts, procedures, migrations, fixtures, jobs and
+rolled-back transactions. Report the boundary without switching tools,
+credentials or environments. Do not change grants or MCP configuration.
 Skill instructions govern agent behavior, not DB grants; technical read-only
 enforcement must come from the configured server and database account.
 
@@ -96,9 +77,7 @@ a hardcoded constant. If meaning remains uncertain, keep the decision open and
 seek the requirement/owner's clarification.
 
 Before any read, establish the affected application's authorized MCP and intended
-environment; do not default to beta or use live as a fallback. Live is strictly
-read-only; beta is read-only unless the user explicitly requests a scoped record
-mutation and a permitted capability exists. Planning itself never mutates data.
+environment. Never default to beta or use live as a fallback. Both are read-only.
 Use a safe, bounded read with necessary columns only. Report the unresolved
 question, source searches, environment/time, observation, and limits. If access
 is missing, continue independent planning with the dependent fact marked unknown.

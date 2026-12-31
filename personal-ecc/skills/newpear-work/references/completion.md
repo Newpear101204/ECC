@@ -20,17 +20,24 @@ dependencies or versioned contracts use the [input bindings](../../../integratio
 without Jira or Orca. Use a stable local item ID and repo key. Append
 ` [input=<observed stamp>]` to each Observed cell at check time, including
 Review (source review). Before that suffix on every other row append
-` [proof={"actual":["ui"],"substitutes":["api"],"receipt":"fixture-17"}]`
+` [proof={"actual":["ui"],"substitutes":["api"],"receipt":"fixture-17","execution":"executed"}]`
 using the [observed path](../../../integrations/delivery.md#required-versus-exercised-paths).
 Keep a concrete observation before the proof. Supply fresh coordinator JSON
 containing item and any separate integration result via stdin to
 `node personal-ecc/skills/newpear-work/scripts/completion.js task.md revision --inputs`.
-This derives the required IDs from the reconciled item. An ID-only pass
+Copy each non-Review Expected cell verbatim from the settled criterion's
+expected value (one line without pipes). The bound check rejects any difference,
+including missing leading zeros. If they differ, reconcile against the original
+source and verify the actual assertion and observation before recording a pass.
+Never rewrite the requirement to match observed output. An ID-only pass
 cannot replace this check. For multiple repos use the ordinary table check
 plus the integrated delivery check for per-repo bindings. Keep original
 evidence through recovery. Never reconstruct current stamps for old passes.
 
-For the ordinary structural check:
+For the ordinary structural check, end each passed test, user or demo
+observation with exactly one marker, e.g. `reopened code 0012 [execution=executed]`.
+Use only the proof field for --inputs. For ordinary inspection and review append ` [static]` instead. These cannot prove runtime behavior.
+Apply [execution evidence](projects.md#execution-evidence) before marking passed.
 Supply the actual artifact revision (include uncommitted changes, exclude the
 record itself) and IDs derived independently from reconciled requirements and
 diff, never copied from results. Give required independent review or detection

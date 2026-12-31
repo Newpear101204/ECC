@@ -4,20 +4,57 @@ const { execFileSync } = require('node:child_process');
 const path = require('node:path');
 const { branch, plan } = require('./work');
 
-const registry = [
-  ['edutalk-api', 'toi-uu-admin', 'beta-toi-uu-admin', 'laragon/www'],
-  ['admin', 'master', 'develop'],
-  ['exam-client', 'main', 'master'],
-  ['client-noibo', 'release2', 'master'],
-  ['noibo', 'main', 'develop'],
-  ['tutor-client', 'main', 'develop'],
-  ['test-input', 'master', 'beta'],
-  ['teacher', 'main', 'develop'],
-];
-const repositories = Object.fromEntries(registry.map(([name, live, beta, folder = 'edutalk']) =>
-  [name, { live, beta, path: (process.env.SystemDrive || 'C:') + '/' + folder + '/' + name }]));
 const hold = reason => ({ status: 'hold', reason });
-const norm = value => path.win32.normalize(value).toLowerCase();
+const norm = value => path.win32.normalize(value).replace(/\\$/, '').toLowerCase();
+
+function validBranch(value) {
+  return typeof value === 'string' && /^[\w][\w./-]*$/.test(value) && !value.includes('..') &&
+    value.split('/').every(part => part && !part.startsWith('.') && !part.endsWith('.lock')) &&
+    !value.endsWith('.') && value !== 'HEAD';
+}
+
+function buildRegistry(entries) {
+  const profiles = entries.map(({ repo, path: relative, live, beta }) => {
+    if (typeof repo !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(repo) ||
+        typeof relative !== 'string' || !relative.split('/').every(p => /^[\w-][\w.-]*$/.test(p) && !p.endsWith('.')) ||
+        !validBranch(live) || !validBranch(beta)) throw Error('Invalid Orca mapping');
+    return [repo, { live, beta, path: (process.env.SystemDrive || 'C:') + '/' + relative }];
+  });
+  if (new Set(profiles.map(([repo]) => repo)).size !== profiles.length ||
+      new Set(profiles.map(([, p]) => norm(p.path))).size !== profiles.length)
+    throw Error('Duplicate Orca mapping');
+  return Object.fromEntries(profiles);
+}
+
+const repositories = buildRegistry(require('./orca-repositories.json'));
+
+function registration(repo, profile, repos) {
+  const matches = repos.filter(r => norm(r.path) === norm(profile.path));
+  const [root] = matches;
+  if (matches.length !== 1 || root.kind !== 'git' || !root.id || (root.hostId && root.hostId !== 'local') ||
+      repos.some(r => r !== root && r.id === root.id)) return null;
+  const names = r => [path.win32.basename(r.path), r.displayName, r.name]
+    .filter(Boolean).map(name => name.toLowerCase());
+  const aliases = new Set([repo, ...names(root)]);
+  if (repos.some(r => r !== root && names(r).some(name => aliases.has(name)))) return null;
+  return root;
+}
+
+function inventory(repos) {
+  const configured = Object.entries(repositories).map(([repo, profile]) => ({
+    repo, ...profile, configured: true, registered: !!registration(repo, profile, repos),
+  }));
+  const paths = new Set(configured.map(row => norm(row.path)));
+  const discovered = repos.filter(r => r.kind === 'git' && !paths.has(norm(r.path)))
+    .map(root => {
+      const repo = path.win32.basename(root.path).toLowerCase();
+      return { repo, id: root.id, path: root.path, displayName: root.displayName,
+        live: null, beta: null, configured: false,
+        registered: !Object.hasOwn(repositories, repo) && !!registration(repo, root, repos) };
+    });
+  return [...configured, ...discovered];
+}
+
 function run(binary, args) {
   return execFileSync(binary, args, { encoding: 'utf8', timeout: 15000, windowsHide: true,
     shell: false, maxBuffer: 8 * 1024 * 1024, stdio: ['ignore','pipe','pipe'] });
@@ -31,7 +68,9 @@ function snapshot(execute = run) {
         data.result.hostScope?.omittedHostIds?.length) throw Error('Incomplete inventory');
     return data.result;
   }
-  const { repos } = list('repo');
+  const { repos, totalCount: repoCount } = list('repo');
+  if (!Array.isArray(repos) || (repoCount !== undefined && repoCount !== repos.length))
+    throw Error('Incomplete repository inventory');
   const { worktrees, totalCount, truncated } = list('worktree');
   return { repos, worktrees, totalCount, truncated };
 }
@@ -50,12 +89,11 @@ function refs(root, live, name, execute = run) {
 
 function inspect(repo, key, name, data, git = refs, setupReviewed = false) {
   const profile = Object.hasOwn(repositories, repo) && repositories[repo];
-  if (!profile?.live) return hold('Unknown repository or live base');
+  if (!profile?.live) return hold('Ask the user to confirm repository, live and beta branches before configuration');
   if (data.truncated !== false || data.totalCount !== data.worktrees.length)
     return hold('Incomplete workspace inventory');
-  const matches = data.repos.filter(r => norm(r.path) === norm(profile.path) && r.kind === 'git');
-  if (matches.length !== 1 || !matches[0].id) return hold('Verify Orca registration and exact root');
-  const root = matches[0];
+  const root = registration(repo, profile, data.repos);
+  if (!root) return hold('Verify unique Orca registration, name and exact root');
   const expected = 'refs/heads/' + name;
   const marker = new RegExp('(^|[^A-Z0-9_])' + key + '(?![A-Z0-9])', 'i');
   const trees = data.worktrees.filter(t => t.repoId === root.id &&
@@ -91,12 +129,7 @@ function destinations(item, live = false) {
 }
 
 function command([id,type,...args], data = snapshot(), git = refs) {
-  if (id === '--inventory') {
-    return Object.entries(repositories).map(([repo,p]) => ({
-      repo, live: p.live, beta: p.beta,
-      registered: data.repos.some(r => norm(r.path) === norm(p.path)),
-    }));
-  }
+  if (id === '--inventory') return inventory(data.repos);
   const repos = [], approved = [], setupReviewed = [], uncertain = [];
   let group = repos;
   for (const arg of args) {
@@ -110,7 +143,7 @@ function command([id,type,...args], data = snapshot(), git = refs) {
   return { previewOnly: true, multiRepo: repos.length > 1, rows };
 }
 
-module.exports = { repositories, snapshot, inspect, preview, destinations, refs, command };
+module.exports = { buildRegistry, repositories, snapshot, inspect, preview, destinations, refs, command };
 if (require.main === module) {
   try {
     const result = command(process.argv.slice(2));

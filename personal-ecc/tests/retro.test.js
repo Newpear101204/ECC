@@ -163,3 +163,60 @@ test('R4 never emits stray image paths, including wrapper whitespace', t => {
   assert.equal(page.items[0].text, 'Safe caption');
   assert.equal(page.items[1].withheld, true);
 });
+
+function tool(type, id, extra = {}) {
+  return { type: 'response_item', payload: { type, call_id: id, ...extra } };
+}
+const call = id => tool('function_call', id, { name:'exec_command', arguments:'secret-marker' });
+const output = (id, value) => tool('function_call_output', id, { output:value });
+const shell = code => 'Exit code: ' + code + '\nWall time: 1 seconds\nOutput:\nhidden-marker';
+
+test('N2 pairs interleaved calls without disclosing data or treating retries as recovery', t => {
+  const { read } = fixture(t, [message('user','start'), call('secret-marker'), call('b'),
+    output('b',shell(0)), output('secret-marker',shell(1)),
+    tool('custom_tool_call','c'), tool('custom_tool_call_output','c',{status:'interrupted'}),
+    call('d'),output('d','hidden-marker error Exit code: 1'),call('e')]);
+  const s = read();
+  assert.deepEqual(s.tools, { failed:1, interrupted:1, succeeded:1, wrapperCompleted:0, unknown:1, unmatchedCalls:1, unmatchedOutputs:0 });
+  const page = read('--page','1','--bytes',String(s.bytes),'--digest',s.digest);
+  assert.deepEqual(page.incidents, [
+    { callLine:3, outputLine:6, outcome:'failed' },
+    { callLine:7, outputLine:8, outcome:'interrupted' }
+  ]);
+});
+
+test('N2 rejects ambiguous pairs, untrusted output and duplicate IDs', t => {
+  const { read } = fixture(t, [message('user','start'), output('x',shell(1)),call('x'),
+    call('a'),output('a',shell(1)),output('a',shell(0)),call('b'),call('b'),output('b',shell(1)),
+    tool('function_call','c',{name:'hidden-marker'}),output('c',shell(1)),
+    call('d'),tool('custom_tool_call_output','d',{status:'failed'})]);
+  assert.deepEqual(read().tools, { failed:0, interrupted:0, succeeded:0, wrapperCompleted:0, unknown:1, unmatchedCalls:5, unmatchedOutputs:5 });
+});
+
+test('N2 bounds details per message page and excludes appended outputs', t => {
+  const rows = Array.from({length:20},()=>message('assistant','step'));
+  const pairs = Array.from({length:22},(_,i)=>[call(String(i)),output(String(i),shell(2))]).flat();
+  const { read,file } = fixture(t,[...rows,message('user','again'),...pairs,call('later')]);
+  const s = read();
+  fs.appendFileSync(file,JSON.stringify(output('later',shell(1)))+'\n');
+  const page = n => read('--page',n,'--bytes',String(s.bytes),'--digest',s.digest);
+  assert.deepEqual(page('1').incidents,[]);
+  assert.equal(page('2').incidents.length,20);
+  assert.equal(page('2').omittedIncidents,2);
+  assert.equal(page('2').tools.failed,22);
+});
+
+test('N2 Codex script envelopes describe the wrapper only, conflicts stay unknown', t => {
+  const script = id => tool('custom_tool_call',id,{ name:'exec' });
+  const scriptOutput = (id,value) => tool('custom_tool_call_output',id,{ output:value });
+  const envelope = status => [{ type:'input_text', text:status+'\nhidden-marker' },
+    { type:'input_text', text:'Script failed\nsecret-marker' }];
+  const { read } = fixture(t,[message('user','go'),
+    script('a'),scriptOutput('a',envelope('Script failed')),
+    script('b'),scriptOutput('b',envelope('Script completed')),
+    script('c'),scriptOutput('c',envelope('Script running')),
+    call('d'),tool('function_call_output','d',{ exit_code:0, is_interrupt:true }),
+    tool('custom_tool_call','e',{name:'exec_command'}),tool('custom_tool_call_output','e',{output:shell(1)})]);
+  assert.deepEqual(read().tools,{failed:1,interrupted:0,succeeded:0,unknown:3,wrapperCompleted:1,
+    unmatchedCalls:0,unmatchedOutputs:0});
+});

@@ -48,7 +48,7 @@ function fixture(t) {
   };
   git('init', '-q');
   commit();
-  const { NODE_TEST_CONTEXT, ...env } = process.env;
+  const { NODE_TEST_CONTEXT: _context, ...env } = process.env;
   const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8', env });
   const doctor = (dir = root) => JSON.parse(run('doctor', 'auto', dir).stdout);
   const capture = (dir, out, ...args) =>
@@ -341,10 +341,10 @@ test('feature recovery across CLI sessions preserves the consumer assertion and 
     '|---|---|---|---|---|---|---|---|\n' +
     '| AC1 | send | 007 | local | passed | ' +
     good +
-    ' | test | got 007 |\n' +
+    ' | test | got 007 [execution=executed] |\n' +
     '| R1 | inspect | preserved | local | passed | ' +
     rev +
-    ' | review | fixture reviewer |\n';
+    ' | review | fixture reviewer [static] |\n';
   const history = fs.readFileSync(task, 'utf8');
   const completion = () => command('completion', task, good, 'AC1', 'R1');
   fs.writeFileSync(task, history + table(bad));

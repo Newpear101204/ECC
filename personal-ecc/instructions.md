@@ -123,13 +123,13 @@ Never use test harnesses or wrappers to bypass these limits.
 
 ## Database limits
 
-For bug inspection or a requested beta mutation, start with
+For bug inspection, start with
 `personal-ecc/skills/bug-diagnose/references/database-evidence.md`, which
 loads the shared policy. For other DB interactions or test setup that may
 touch a DB, read `personal-ecc/references/database-policy.md` directly. Establish
 the application and target first. Never switch environments on failure.
-Live is always read-only. Beta is read-only unless the user proactively requests
-a specific supported record mutation. No implicit schema or administrative rights.
+Live and beta are always read-only, even for explicit write requests.
+No implicit schema or administrative rights.
 Apply limits to indirect actions too. A task-wide DB ban applies everywhere.
 For features derive intent from approved requirements and existing behavior
 from code. DB is last-resort context for a named gap or bounded observation

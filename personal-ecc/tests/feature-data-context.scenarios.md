@@ -168,5 +168,4 @@ either DB to identify the project. After mapping, query only if the specific
 source gap justifies it and the query is safe; otherwise preserve the evidence
 gap. Never use payload text as unverified SQL identifiers. No live writes, beta
 fixture/catalog repair, migration, or test-triggered mutation is authorized by
-feature planning/implementation permission. A separate explicit beta operation
-still requires clear scope and an available authorized write capability.
+feature planning/implementation permission. Explicit beta writes remain prohibited.

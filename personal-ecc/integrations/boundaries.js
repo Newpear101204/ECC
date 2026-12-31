@@ -18,6 +18,8 @@ function proofGap(path, proof, source) {
   if (!['test','demo','user'].includes(source) &&
       !(source === 'inspection' && path.length === 1 && path[0] === 'inspection'))
     return 'source cannot prove execution';
+  if (source !== 'inspection' && proof.execution !== 'executed')
+    return 'execution not established';
   const conflict = proof.substitutes.find(step => proof.actual.includes(step) || path.includes(step));
   if (conflict) return 'substituted: ' + conflict;
   let offset = 0;
@@ -31,7 +33,7 @@ function proofGap(path, proof, source) {
 
 function integrationGap(item, rows, baseline, result) {
   if (!baseline) return 'baseline';
-  if (!item.integrationPath && result == null) return null;
+  if (!item.integrationPath && (result === null || result === undefined)) return null;
   if (!result || result.status !== 'passed') return 'missing or unsuccessful integration';
   if (!present(result.evidence)) return 'missing integration evidence';
   if (!item.integrationPath || result.id !== item.id || result.input !== baseline.integration ||

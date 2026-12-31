@@ -1,12 +1,38 @@
 # Orca adapter · main AI
 
 Use local Orca only on the intended host. From the trusted ECC root run
-`node personal-ecc/integrations/orca.js --inventory`. The registry in orca.js
+`node personal-ecc/integrations/orca.js --inventory`. The portable
+[repository registry](orca-repositories.json)
 maps API, admin, student exams (exam-client), internal portals (client-noibo,
 noibo), tutoring (tutor-client), placement (test-input) and teacher. Verify
 actual paths on this machine. Missing registration, uncertain identity and
 unknown live base stop automatic creation. Never substitute beta. Do not
 silently register repos or change global defaults.
+
+## Discover and confirm a project
+
+Inventory is read-only. It includes configured entries even when missing locally
+and lists other local Git roots with `configured: false` and null branches.
+For example, finding `student-video-lesson` only establishes a candidate.
+The directory name, Orca label, default branch, current checkout, ticket and
+other projects never establish scope or the live/beta mapping.
+
+1. For a relevant unconfigured project, show the candidate name, local ID and
+   exact path. Check Git root and origin. Resolve missing or ambiguous names,
+   IDs, paths and partial inventories first. Ask the user to confirm the repo,
+   the exact live and beta branch names and saving this mapping. Wait before
+   configuring, creating a worktree or routing delivery. Do not prompt for
+   unrelated discoveries.
+2. After explicit confirmation, verify both branch refs by authorized reads.
+   The main AI adds one object to `personal-ecc/integrations/orca-repositories.json`
+   with `repo` (unique lowercase key), `path` (unique path relative to SystemDrive,
+   forward slashes), `live` and `beta` (short names without an origin prefix).
+   Preserve other entries. Never store machine IDs, credentials or absolute
+   paths. Hold unsupported layouts or conflicting mappings for reconciliation.
+3. Run inventory again in a fresh process and verify the saved branches and
+   exact registered root. Reuse this mapping on subsequent runs. Require user
+   confirmation for changes. Saving it grants no scope, creation, setup,
+   commit or delivery authority. Apply the normal gates below.
 
 ## Resolve and resume
 

@@ -42,6 +42,25 @@ function ready(row, dest) {
     c.revision === row.revision && present(c.evidence));
 }
 
+function checkEvidence(criteria, result, inputGaps) {
+  const checks = Array.isArray(result?.checks) ? result.checks : [];
+  const pathGaps = [];
+  const gaps = new Set(inputGaps);
+  if (checks.some(c => c?.name === 'Review' && c.source !== 'review')) gaps.add('Review');
+  for (const criterion of criteria) {
+    const check = checks.find(c => c?.name === criterion.id);
+    if (check?.expected !== criterion.expected) gaps.add(criterion.id);
+    const reason = proofGap(criterion.path,check?.proof,check?.source);
+    if (reason) pathGaps.push({id:criterion.id,reason});
+  }
+  return {inputGaps:[...gaps],pathGaps};
+}
+
+function merged(result, target) {
+  return result.merge?.verified === true && result.merge.source === result.revision &&
+    result.merge.target === target && present(result.merge.receipt);
+}
+
 function handoff(item, results, destinations, integration) {
   validate(item);
   let baseline;
@@ -49,19 +68,12 @@ function handoff(item, results, destinations, integration) {
   const rows = item.repos.map(repo => {
     const matches = results.filter(r => r?.id === item.id && r.repo === repo);
     const result = matches.length === 1 ? matches[0] : undefined;
-    const inputGaps = mismatch(result, baseline?.checks[repo]);
+    const criteria = baseline ? item.criteria.filter(c => c.repo === repo) : [];
+    const {inputGaps,pathGaps} = checkEvidence(criteria,result,mismatch(result,baseline?.checks[repo]));
     if (matches.length > 1) inputGaps.push('duplicate result');
-    if (Array.isArray(result?.checks) && result.checks.some(c => c?.name === 'Review' && c.source !== 'review'))
-      inputGaps.push('Review');
-    const pathGaps = !baseline ? [] : item.criteria.filter(c => c.repo === repo).flatMap(c => {
-      const check = Array.isArray(result?.checks) && result.checks.find(x => x?.name === c.id);
-      const reason = proofGap(c.path,check?.proof,check?.source);
-      return reason ? [{ id:c.id, reason }] : [];
-    });
     const verified = matches.length === 1 && !inputGaps.length && !pathGaps.length && ready(result, destinations[repo]) &&
       Array.isArray(result.gaps) && !result.gaps.length;
-    const complete = verified && result.merge?.verified === true && result.merge.source === result.revision &&
-      result.merge.target === destinations[repo] && present(result.merge.receipt);
+    const complete = verified && merged(result,destinations[repo]);
     return { repo, complete, verified, inputGaps, pathGaps, revision: result?.revision, target: destinations[repo],
       checks: result?.checks, summary: result?.summary, tester: result?.tester,
       gaps: result?.gaps, merge: result?.merge?.receipt };

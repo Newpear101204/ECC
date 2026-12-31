@@ -1,0 +1,10 @@
+[
+  { "repo": "edutalk-api", "path": "laragon/www/edutalk-api", "live": "toi-uu-admin", "beta": "beta-toi-uu-admin" },
+  { "repo": "admin", "path": "edutalk/admin", "live": "master", "beta": "develop" },
+  { "repo": "exam-client", "path": "edutalk/exam-client", "live": "main", "beta": "master" },
+  { "repo": "client-noibo", "path": "edutalk/client-noibo", "live": "release2", "beta": "master" },
+  { "repo": "noibo", "path": "edutalk/noibo", "live": "main", "beta": "develop" },
+  { "repo": "tutor-client", "path": "edutalk/tutor-client", "live": "main", "beta": "develop" },
+  { "repo": "test-input", "path": "edutalk/test-input", "live": "master", "beta": "beta" },
+  { "repo": "teacher", "path": "edutalk/teacher", "live": "main", "beta": "develop" }
+]

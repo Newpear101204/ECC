@@ -6,7 +6,7 @@ const { draft } = require('../integrations/delivery');
 const { checkInputs } = require('../skills/newpear-work/scripts/completion');
 const revision = 'a'.repeat(40);
 const real = ['api-v3','ui'];
-const proof = (actual, substitutes = []) => ({ actual, substitutes, receipt:'run-7' });
+const proof = (actual, substitutes = []) => ({ actual, substitutes, execution:'executed', receipt:'run-7' });
 
 function sample(path = real, observed = proof(path), multi = false, integrationPath) {
   const repos = multi ? ['admin','edutalk-api'] : ['admin'];
@@ -17,7 +17,7 @@ function sample(path = real, observed = proof(path), multi = false, integrationP
   const results = repos.map(repo => {
     const target = repo === 'admin' ? 'develop' : 'beta-toi-uu-admin';
     const checks = Object.entries(stamps.checks[repo]).map(([name,input]) => ({
-      name,input,revision,status:'passed',source:name === 'Review' ? 'review' : 'test',evidence:'Compared code 0007',
+      name,input,revision,expected:'Exact 0007',status:'passed',source:name === 'Review' ? 'review' : 'test',evidence:'Compared code 0007',
       proof: name === 'AC1' ? observed : undefined
     }));
     return { id:item.id,repo,revision,target,checks,required:['AC1','Review'],gaps:[],
@@ -36,6 +36,17 @@ function verify(data, allowed) {
   assert.equal(result.proposeDevDone,allowed);
   return result;
 }
+
+test('delivery rejects missing or changed expected values even with matching stamps', () => {
+  for (const multi of [false,true]) {
+    for (const expected of [undefined,'Exact 7']) {
+      const data = multi ? integrated(sample(['ui'],proof(['ui']),true,real)) : sample();
+      data.results.at(-1).checks.find(c => c.name === 'AC1').expected = expected;
+      const report = verify(data,false);
+      assert.ok(report.rows.at(-1).inputGaps.includes('AC1'));
+    }
+  }
+});
 
 test('FE-only: a mock may prove rendering, never the real API', () => {
   const mock = proof(['ui'], ['api-v3']);
@@ -104,6 +115,10 @@ test('local completion checks path, source and real evidence independently of in
   assert.ok(run(null).length);
   assert.ok(run(proof(real),'inspection').length);
   const record = markdown(' [proof='+JSON.stringify(proof(real))+']','test');
+  assert.deepEqual(checkInputs(record.replace('Exact 0007','Exact 7'),revision,data.item),
+    ['AC1 Expected differs from approved criterion']);
+  const duplicate = record.replace('"execution":', '"execution":"cached","execution":');
+  assert.ok(checkInputs(duplicate,revision,data.item).length);
   assert.ok(checkInputs(record,revision,data.item,{status:'failed'}).length);
   const cross = sample(real,proof(real),false,real);
   const bound = record.replace(inputs(data.item).checks.admin.Review,inputs(cross.item).checks.admin.Review);
@@ -144,4 +159,12 @@ test('F5 stdin draft cannot approve a mock or stale integration via the actual C
   assert.notEqual(inputs(changed).integration,inputs(declared.item).integration);
   assert.notEqual(inputs(changed).checks.admin.Review,inputs(declared.item).checks.admin.Review);
   assert.equal(run({...stale,item:changed}).readyForMR,false);
+});
+
+test('runtime evidence requires execution on both local and integrated paths', () => {
+  for (const execution of [undefined,'unknown','cached','not-run']) {
+    const stale = {...proof(real), execution};
+    verify(sample(real,stale),false);
+    verify(integrated(sample(real,proof(real),false,real),{proof:stale}),false);
+  }
 });

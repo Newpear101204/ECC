@@ -4,7 +4,7 @@ Use this reference when an investigation, impact assessment, fix iteration, or
 review depends on stored data. Database evidence supplements source analysis;
 it does not replace explaining the causal mechanism or prove that an API ran.
 
-Before inspection or a requested beta operation read the shared checkout's
+Before inspection read the shared checkout's
 [database policy](../../../references/database-policy.md) for connection selection,
 mutation limits and the separate feature rules. Keep the established target.
 The following hypothesis-driven procedure applies only to authorized bug stages.

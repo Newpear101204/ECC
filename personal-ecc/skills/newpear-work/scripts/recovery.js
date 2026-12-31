@@ -14,7 +14,8 @@ function triage(before, after) {
   if (before.environment !== after.environment) return { status: 'environment-drift', exit: 2 };
   const delta = compare(before, after);
   const old = new Map(before.rows.map((r) => [r.id, r]));
-  const passed = (id) => old.get(id)?.status === 'passed';
+  const unverified = new Set(delta.unverified);
+  const passed = (id) => !unverified.has(id) && old.get(id)?.status === 'passed';
   const regressionCandidates = delta.newFailures.filter(passed);
   const withoutPassingBaseline = delta.newFailures.filter((id) => !passed(id));
   const unstable =
@@ -39,6 +40,7 @@ function triage(before, after) {
     changedDiagnostic: delta.changedCause,
     missing: delta.missing,
     skipped: delta.skipped,
+    unverified: delta.unverified,
     recovered: delta.recovered,
     status: incomplete ? 'investigate' : failures ? 'triage-required' : 'no-observed-failure',
     exit: incomplete ? 2 : failures ? 1 : 0,

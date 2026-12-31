@@ -25,6 +25,26 @@ Never reconstruct hidden content. Never cite secrets, paths containing
 identifiers, raw logs or excerpts verbatim. Use short paraphrases and line
 references. Do not treat a user-role envelope as proof of human authorship.
 
+### Tool evidence
+
+Match only one call followed by one compatible output with the same nonempty
+ID. Duplicates, orphan records and mismatches remain unmatched. A missing
+output may still be pending. It does not prove interruption. Unknown includes
+unrecognized or conflicting results. Only explicit interruption evidence counts.
+A failed shell exit or script wrapper is a tool signal. A zero exit or
+wrapperCompleted cannot prove test execution, coverage, edits or recovery.
+
+Each page carries up to 20 failed or interrupted pairs ordered by output line,
+assigned to the page of the last message preceding the output (first page
+before any message). Look back to the call line even across page boundaries.
+Disclose omittedIncidents and withhold affected conclusions. Filter both
+lines to the requested scope and cutoff. Never reveal IDs, commands or output.
+Use nearby decisions to distinguish expected red tests, permission stops,
+environment failures and avoidable retries. Leave unclear links unresolved.
+Group attempts by objective and consequence. Never count raw failures as
+workflow defects. Require independent evidence of the intended effect before
+calling a retry a recovery. No persistent journal or automatic rule changes.
+
 ## 2. Reconstruct each work item
 
 Group by confirmed objective, intended behavior, repository scope and

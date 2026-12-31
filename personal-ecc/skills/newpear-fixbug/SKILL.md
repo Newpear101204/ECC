@@ -45,8 +45,8 @@ the same bug context. A workspace request never authorizes app or test runs.
   queries already authorized by bug policy. Honor any stricter user limit.
   Before any direct or indirect DB action follow [bug data evidence](../bug-diagnose/references/database-evidence.md)
   and [database policy](../../references/database-policy.md). Preserve the
-  established environment. No fallback. Live is read-only. Beta mutation
-  requires a separately requested eligible operation. Workers have no DB.
+  established environment. No fallback. Live and beta are always read-only.
+  Workers have no DB.
   For DB tests require an authorized isolated runtime with effective
   connections verified before execution. A worktree or .env is insufficient.
 

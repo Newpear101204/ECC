@@ -26,7 +26,7 @@ function inspectPair(before, after, faulty, current, targets) {
   const remaining = failed(after);
   const evidence = { targets, noRed, remaining, delta };
   if (noRed.length || delta.exit === 2) {
-    return { ...evidence, ...hold('Check baseline failures, missing IDs and skips') };
+    return { ...evidence, ...hold('Check baseline failures, missing IDs, skips and unverified execution') };
   }
   return remaining.length
     ? { ...evidence, exit: 1, status: 'triage-required' }

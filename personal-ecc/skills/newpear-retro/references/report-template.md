@@ -16,6 +16,10 @@ private paths or secret values. Use local task aliases and snapshot line numbers
    Separate confirmed defects from user reports and process failures.
    Mark hypotheses explicitly. Distinguish where a failure began from where
    it was caught. State which owner corrections were avoidable and why.
+   For material tool failures or interruptions, cite call/output lines,
+   observed consequence, retry and recovery evidence. State any gaps in
+   pairing or omitted details affecting that conclusion. Omit raw totals
+   for unrelated work and never equate a completed wrapper with a test pass.
 3. **Other evidence.** Briefly distinguish changes of scope, working controls
    and unresolved claims. Name the minimum missing evidence. If there are
    no substantiated issues, say so within scope. Never invent improvements.

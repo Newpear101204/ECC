@@ -49,9 +49,18 @@ function ensure(ok, message = 'Incomplete or invalid evidence') {
   if (!ok) throw new Error(message);
 }
 
+const executionTypes = ['executed', 'cached', 'unknown', 'not-run'];
+const runExecution = (status) => (status === 'skipped' ? 'not-run' : 'executed');
+
+function countExecution(rows) {
+  return Object.fromEntries(
+    executionTypes.map((type) => [type, rows.filter((row) => row.execution === type).length]),
+  );
+}
+
 function validate(r) {
   ensure(
-    r?.schema === 1 &&
+    [1, 2].includes(r?.schema) &&
       (Object.hasOwn(projects, r.project) || /^auto-[a-f0-9]{64}$/.test(r.project)) &&
       digest(r.revision) &&
       digest(r.environment),
@@ -62,31 +71,56 @@ function validate(r) {
   for (const item of r.rows) {
     ensure(typeof item?.id === 'string' && item.id.trim() && !seen.has(item.id));
     ensure(['passed', 'failed', 'skipped'].includes(item.status));
+    if (r.schema === 2) {
+      ensure(executionTypes.includes(item.execution));
+      ensure((item.status === 'skipped') === (item.execution === 'not-run'));
+    }
     ensure(item.status === 'failed' ? digest(item.cause) : item.cause === '');
     seen.add(item.id);
   }
   ensure(r.rows.some((t) => t.status === 'failed') === r.exits.includes(1));
   const { checksum, ...payload } = r;
   ensure(checksum === hash(JSON.stringify(payload)), 'Report changed or incomplete');
-  return r;
+  // Check the original payload before interpreting legacy observations.
+  const rows =
+    r.schema === 1
+      ? r.rows.map((row) => ({ ...row, execution: row.status === 'skipped' ? 'not-run' : 'unknown' }))
+      : r.rows;
+  const counts = countExecution(rows);
+  if (r.schema === 2) ensure(executionTypes.every((key) => counts[key] === r.executionCounts?.[key]));
+  return { rows, counts };
 }
 
-function makeReport(info, rows, exits) {
-  const payload = { schema: 1, ...info, at: new Date().toISOString(), rows, exits };
-  return validate({ ...payload, checksum: hash(JSON.stringify(payload)) });
+// Only for fresh runner observations. Read persisted evidence through validate.
+function makeReport(info, observations, exits) {
+  const rows = observations.map((row) => ({ execution: row.status === 'skipped' ? 'not-run' : 'unknown', ...row }));
+  const payload = {
+    ...info,
+    schema: 2,
+    at: new Date().toISOString(),
+    rows,
+    exits,
+    executionCounts: countExecution(rows),
+  };
+  const report = { ...payload, checksum: hash(JSON.stringify(payload)) };
+  validate(report);
+  return report;
 }
 
 function compare(before, after) {
-  validate(before);
-  validate(after);
+  const baseline = validate(before);
+  const current = validate(after);
   ensure(
     before.project === after.project && before.environment === after.environment,
     'Incomparable project, scope, dependencies, configuration or runtime',
   );
-  const old = new Map(before.rows.map((r) => [r.id, r]));
-  const now = new Map(after.rows.map((r) => [r.id, r]));
+  const old = new Map(baseline.rows.map((r) => [r.id, r]));
+  const now = new Map(current.rows.map((r) => [r.id, r]));
+  const observed = [...baseline.rows, ...current.rows];
+  const uniqueIds = (predicate) => [...new Set(observed.filter(predicate).map((r) => r.id))].sort();
+  const unverified = uniqueIds((r) => r.execution !== 'executed');
   const select = (predicate) =>
-    after.rows
+    current.rows
       .filter((r) => predicate(r, old.get(r.id)))
       .map((r) => r.id)
       .sort();
@@ -94,10 +128,10 @@ function compare(before, after) {
   const newFailures = select((r, b) => failed(r) && !failed(b));
   const changedCause = select((r, b) => failed(r) && failed(b) && r.cause !== b.cause);
   const missing = [...old.keys()].filter((id) => !now.has(id)).sort();
-  const skipped = [
-    ...new Set([...before.rows, ...after.rows].filter((r) => r.status === 'skipped').map((r) => r.id)),
-  ].sort();
+  const skipped = uniqueIds((r) => r.status === 'skipped');
   return {
+    executionCounts: { before: baseline.counts, after: current.counts },
+    unverified,
     newFailures,
     changedCause,
     missing,
@@ -105,20 +139,30 @@ function compare(before, after) {
     assessment:
       'Observed differences only. Check environment equivalence and causes before attribution.',
     sameSignature: select((r, b) => failed(r) && r.cause === b?.cause),
-    recovered: select((r, b) => r.status === 'passed' && failed(b)),
+    recovered: select(
+      (r, b) => r.status === 'passed' && failed(b) && r.execution === 'executed' && b.execution === 'executed',
+    ),
     added: select((r, b) => !b),
-    exit: missing.length || skipped.length ? 2 : newFailures.length || changedCause.length ? 1 : 0,
+    exit: missing.length || unverified.length ? 2 : newFailures.length || changedCause.length ? 1 : 0,
   };
 }
 
 function result(id, status, diagnostic = '') {
   ensure(status !== 'failed' || diagnostic.trim());
   const summary = diagnostic.replaceAll('\r', '').trim();
-  return { id, status, cause: status === 'failed' ? hash(summary) : '' };
+  return { id, status, execution: runExecution(status), cause: status === 'failed' ? hash(summary) : '' };
 }
 
 function normalize(text, root) {
   return text.replaceAll(root, '<root>').replaceAll(root.split(path.sep).join('/'), '<root>');
+}
+
+function runnerExecution(status, levels) {
+  if (status === 'skipped') return 'not-run';
+  if (levels.some(r => r.cached === true || r.execution === 'cached')) return 'cached';
+  if (levels.some(r => (r.execution !== undefined && r.execution !== 'executed') ||
+      (r.cached !== undefined && r.cached !== false))) return 'unknown';
+  return 'executed';
 }
 
 function vitest(data, root, exit) {
@@ -135,7 +179,8 @@ function vitest(data, root, exit) {
     const items = suite.assertionResults.map((a) => {
       ensure(a.fullName && ['passed', 'failed', 'pending', 'skipped', 'todo'].includes(a.status));
       const status = ['passed', 'failed'].includes(a.status) ? a.status : 'skipped';
-      return result(file + '::' + a.fullName, status, normalize(a.failureMessages.join('\n'), root));
+      const row = result(file + '::' + a.fullName, status, normalize(a.failureMessages.join('\n'), root));
+      return { ...row, execution: runnerExecution(status, [data, suite, a]) };
     });
     ensure((suite.status === 'failed') === items.some((t) => t.status === 'failed'));
     return items;
@@ -335,8 +380,10 @@ function main([action, arg, target, out, approval, ...selection]) {
   fs.writeFileSync(file, JSON.stringify(report, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
   const failed = rows.filter((t) => t.status === 'failed').length;
   const skipped = rows.filter((t) => t.status === 'skipped').length;
-  process.stdout.write(JSON.stringify({ ...info, total: rows.length, failed, skipped }) + '\n');
-  return skipped ? 2 : failed ? 1 : 0;
+  const { executionCounts } = report;
+  const summary = { ...info, total: rows.length, failed, skipped, executionCounts };
+  process.stdout.write(JSON.stringify(summary) + '\n');
+  return executionCounts.executed !== rows.length ? 2 : failed ? 1 : 0;
 }
 
 if (require.main === module) {

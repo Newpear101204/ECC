@@ -7,6 +7,13 @@ are read from the checkout's `rules/`.
 
 ## Install on a New Machine
 
+The [Orca repository mappings](integrations/orca-repositories.json) travel with
+the checkout. Verify local registration using the [discovery procedure](integrations/orca.md)
+before using them. New roots have no inferred branches. The optional
+[NewPear Guard](hooks/README.md) needs separate local configuration and trust.
+Check that the complete hooks directory, registry and regression tests are
+tracked and present on the destination before relying on a transferred version.
+
 Clone this fork, check out the `personal` branch, and run from the ECC root:
 
 ```sh
@@ -64,7 +71,9 @@ delete an existing installed link; retire that link explicitly if needed.
 Invoke [`$newpear-retro`](skills/newpear-retro/SKILL.md) explicitly in the Codex
 thread you want to review. Optionally name a task or checkpoint to focus on.
 It reads local history with Node, reports evidence and limitations in chat
-and stops. No scheduled scans, additional database or automatic edits.
+and stops. It correlates tool failure and interruption signals by line number.
+Unmatched or ambiguous outputs cannot prove a defect or recovery.
+No scheduled scans, additional database or automatic edits.
 Filtered excerpts enter the current model context and may remain in normal
 provider logs. Filtering cannot guarantee removal of all sensitive data.
 Use only where sharing the session with the current model is appropriate.

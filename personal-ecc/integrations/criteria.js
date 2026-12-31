@@ -6,6 +6,13 @@ const { validPath, present } = require('./boundaries');
 const versioned = value => present(value) && !/^(?:latest|current|https?:\/\/\S+)$/i.test(value);
 const stamp = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
+function criterionStamp(item, c) {
+  const versions = c.verification === undefined ? [] : [c.verification];
+  if (![c.source,c.expected].every(present) || ![c.requirement,c.contract,...versions].every(versioned))
+    throw Error('Check criterion scope, decisions and input versions');
+  return stamp([item.id,item.type,c.repo,c.id,c.source,c.expected,c.requirement,c.contract,c.path,...versions]);
+}
+
 function bindings(item) {
   const { criteria, repos } = item;
   if ((repos.length > 1 || item.integrationPath !== undefined) &&
@@ -18,10 +25,9 @@ function bindings(item) {
   for (const c of criteria) {
     const group = groups.get(c?.repo);
     if (!group || !validPath(c.path) || !present(c.id) || !/^[a-z0-9][a-z0-9_.-]*$/i.test(c.id) ||
-        /^review$/i.test(c.id) || group.has(c.id) || c.status !== 'settled' ||
-        ![c.source,c.expected].every(present) || ![c.requirement,c.contract].every(versioned))
+        /^review$/i.test(c.id) || group.has(c.id) || c.status !== 'settled')
       throw Error('Check criterion scope, decisions and input versions');
-    group.set(c.id, stamp([item.id,item.type,c.repo,c.id,c.source,c.expected,c.requirement,c.contract,c.path]));
+    group.set(c.id, criterionStamp(item, c));
   }
   const checks = Object.fromEntries([...groups].sort().map(([repo, group]) => {
     if (!group.size) throw Error('Uncovered repository');

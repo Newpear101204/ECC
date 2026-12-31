@@ -104,6 +104,22 @@ Confirm the scope actually covers the change. Supplement with feature-specific
 checks. Prefer a new baseline before editing. Reuse only with matching source
 identity and comparable conditions. Never reset a dirty checkout for comparison.
 
+### Execution evidence
+
+Schema 2 records execution per check and executionCounts. Report mixed counts
+separately. Only executed means the check ran. Cached means a reused result,
+not-run covers skipped checks, and unknown covers ambiguous or legacy results.
+Compare returns 2 for unverified IDs on either side. Never upgrade old rows.
+Direct adapters rely on fresh runner output. Inspect wrappers and receipts
+for replay. A cache flag or a successful process alone cannot prove execution.
+Build caches are compatible with freshly executed assertions.
+
+Keep the observed revision and input versions. After changes to code,
+fixtures, assertions, contracts or environment, hold affected conclusions
+and dependent integration or review until rechecked under existing permissions.
+Preserve unaffected current checks and all mandatory checks. Never close a
+failure with replayed output or combine isolated runs into one business path.
+
 - Capture 0 means selected checks passed, 1 means failures with evidence,
   2 means gaps or invalid input. Preserve failures. An interrupted multi-command
   run can emit partial rows on stderr. Keep these separate from complete reports.
